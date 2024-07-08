@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import hamburger from "../../assets/images/hamburger.svg";
 import logo from "../../assets/images/logo.png";
 import externalLink from "../../assets/images/externalLink.svg";
+import { SheetTrigger } from "@/components/ui/sheet";
 
 const Navbar = () => {
 	return (
@@ -15,7 +16,9 @@ const Navbar = () => {
 					</h2>
 					<div className="h-[1px] w-full bg-[#1f2b5b]"></div>
 				</Link>
-				<img src={hamburger} alt="hamburgur icon" />
+				<SheetTrigger className="cursor-pointer" asChild>
+					<img src={hamburger} alt="hamburgur icon " />
+				</SheetTrigger>
 			</div>
 		</header>
 	);
