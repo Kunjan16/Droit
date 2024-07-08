@@ -1,0 +1,24 @@
+import { Link } from "react-router-dom";
+import hamburger from "../../assets/images/hamburger.svg";
+import logo from "../../assets/images/logo.png";
+import externalLink from "../../assets/images/externalLink.svg";
+
+const Navbar = () => {
+	return (
+		<header className="flex w-full items-center justify-between px-6 py-5">
+			<img src={logo} alt="logo" className="w-28 h-6" />
+			<div className="flex items-center justify-end gap-4">
+				<Link to="/home" className="outline-none">
+					<h2 className="text-[#1F2B5B] font-semibold flex items-center">
+						<span>LET&apos;S TALK</span>
+						<img src={externalLink} alt="link " />
+					</h2>
+					<div className="h-[1px] w-full bg-[#1f2b5b]"></div>
+				</Link>
+				<img src={hamburger} alt="hamburgur icon" />
+			</div>
+		</header>
+	);
+};
+
+export default Navbar;

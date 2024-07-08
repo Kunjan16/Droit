@@ -1,0 +1,11 @@
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <g id="arrow-down-right" transform="rotate(135 14 14)">
+       <path id="Icon" d="M10.1805 8.67789L19.4864 8.67776M19.4864 8.67776L19.4864 17.8513M19.4864 8.67776L8.6763 19.4878" stroke="url(#paint0_linear_0_762)" stroke-linecap="round" stroke-linejoin="round"/>
+     </g>
+     <defs>
+       <linearGradient id="paint0_linear_0_762" x1="8.64325" y1="19.4548" x2="22.0371" y2="6.68388" gradientUnits="userSpaceOnUse">
+         <stop stop-color="#5FD7ED"/>
+         <stop offset="1" stop-color="#2369A9"/>
+       </linearGradient>
+     </defs>
+   </svg>

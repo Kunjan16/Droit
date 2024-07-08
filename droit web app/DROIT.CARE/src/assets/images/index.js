@@ -1,0 +1,113 @@
+import doc1 from "./doc1.png";
+import doc2 from "./doc2.png";
+import doc3 from "./doc3.png";
+import doc4 from "./doc4.png";
+import doc5 from "./doc5.png";
+import dp1 from "./dp1.png";
+import dp2 from "./dp2.png";
+import dp3 from "./dp3.png";
+import ellipse6 from "./Ellipse 6.png";
+import ellipse1 from "./Ellipse1.svg";
+import externalLink from "./externalLink.svg";
+import hamburgur from "./hamburger.svg";
+import logo from "./logo.png";
+import plus from "./plus.svg";
+import polygon1 from "./polygon1.svg";
+import polygon2 from "./polygon2.svg";
+import polygon3 from "./polygon3.svg";
+import searchIcon from "./searchIcon.svg";
+import star from "./star.svg";
+import vector1 from "./Vector1.png";
+import vector2 from "./Vector2.png";
+import vector3 from "./Vector3.svg";
+import vector4 from "./Vector4.png";
+import vector5 from "./Vector5.png";
+import women1 from "./women1.png";
+import women2 from "./women2.png";
+import union1 from "./Union1.svg";
+import union2 from "./Union2.svg";
+import union3 from "./Union3.svg";
+import union4 from "./Union4.svg";
+import mission from "./mission.svg";
+import vision from "./vision.svg";
+import values from "./values.svg";
+import arrowup from "./arrowup.svg";
+import service1 from "./service1.png";
+import why1 from "./why1.svg";
+import why2 from "./why2.svg";
+import why3 from "./why3.svg";
+import why4 from "./why4.svg";
+import women3 from "./women3.png";
+import women4 from "./women4.png";
+import reviewimg1 from "./reviewimg1.png";
+import meditatingWomen1 from "./meditatingWomen1.png";
+import wellness1 from "./wellness1.png";
+import arrowleft from "./arrowleft.png";
+import star2 from "./star2.png";
+import ellipse3 from "./Ellipse3.png";
+import ellipse4 from "./Ellipse4.png";
+import linkedin from "./linkedin.png";
+import instagram from "./instagram.png";
+import x from "./x.png";
+import facebook from "./facebook.png";
+import phone from "./phone.png";
+import email from "./email.png";
+import location from "./location.png";
+
+export {
+	wellness1,
+	linkedin,
+	instagram,
+	facebook,
+	phone,
+	email,
+	location,
+	x,
+	doc1,
+	doc2,
+	doc3,
+	doc4,
+	doc5,
+	star2,
+	dp1,
+	dp2,
+	dp3,
+	ellipse6,
+	ellipse3,
+	ellipse4,
+	ellipse1,
+	externalLink,
+	hamburgur,
+	logo,
+	plus,
+	polygon1,
+	polygon2,
+	polygon3,
+	searchIcon,
+	star,
+	vector1,
+	vector2,
+	vector3,
+	vector4,
+	vector5,
+	women1,
+	women2,
+	women3,
+	women4,
+	meditatingWomen1,
+	union1,
+	union2,
+	union3,
+	union4,
+	mission,
+	vision,
+	values,
+	arrowup,
+	service1,
+	why1,
+	why2,
+	why3,
+	why4,
+	reviewimg1,
+	arrowleft,
+};
