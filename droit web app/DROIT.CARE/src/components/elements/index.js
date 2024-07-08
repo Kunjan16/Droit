@@ -13,11 +13,13 @@ import { WellnessCorousel } from "./WellnessCorousel";
 import ServiceFinder from "./ServiceFinder";
 import QuestionCard from "./QuestionCard";
 import QuestionCardList from "./QuestionCardList";
+import Sidebar from "./Sidebar";
 import Footer from "./Footer";
 
 export {
 	Navbar,
 	HealthServiceCallout,
+	Sidebar,
 	SearchBar,
 	HowDroitWorks,
 	HowDroitWorksBanner,

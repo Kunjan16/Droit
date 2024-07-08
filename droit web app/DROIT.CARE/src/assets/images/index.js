@@ -11,6 +11,7 @@ import ellipse1 from "./Ellipse1.svg";
 import externalLink from "./externalLink.svg";
 import hamburgur from "./hamburger.svg";
 import logo from "./logo.png";
+import logowhite from "./logowhite.png";
 import plus from "./plus.svg";
 import polygon1 from "./polygon1.svg";
 import polygon2 from "./polygon2.svg";
@@ -79,6 +80,7 @@ export {
 	externalLink,
 	hamburgur,
 	logo,
+	logowhite,
 	plus,
 	polygon1,
 	polygon2,
