@@ -7,7 +7,7 @@ import { NavLink } from "react-router-dom";
 const Sidebar = () => {
 	return (
 		<nav>
-			<SheetContent className="w-[25%] bg-[#E4EBF2] ">
+			<SheetContent className=" w-full  lg:w-[30%] xl:w-[25%] bg-[#E4EBF2] ">
 				<SheetHeader className="w-full bg-[#1F2B5B] rounded-xl flex items-center justify-between px-3 pl-6 py-3  flex-row">
 					<img src={logowhite} alt="logo" className="w-20" />
 					<SheetClose asChild>
