@@ -1,0 +1,80 @@
+/* eslint-disable no-mixed-spaces-and-tabs */
+/* eslint-disable react/prop-types */
+import { useEffect, useState } from "react";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel"; // Adjust the import paths based on your project structure
+import { Card, CardContent } from "../ui/card"; // Adjust the import paths based on your project structure
+import { specialtiesimg1 } from "@/assets/images";
+import { Link } from "react-router-dom";
+
+const GalleryCarousel = ({ data }) => {
+	const [api, setApi] = useState(null);
+	const [current, setCurrent] = useState(Math.floor(data.length / 2)); // Start from the center
+	// eslint-disable-next-line no-unused-vars
+	const [count, setCount] = useState(0);
+
+	useEffect(() => {
+		if (!api) {
+			return;
+		}
+
+		setCount(api.scrollSnapList().length);
+		api.scrollTo(Math.floor(data.length / 2)); // Scroll to the center item initially
+		setCurrent(api.selectedScrollSnap() + 1);
+
+		api.on("select", () => {
+			setCurrent(api.selectedScrollSnap() + 1);
+		});
+	}, [api, data.length]);
+
+	return (
+		<section className="w-full my-6 select-none">
+			<Carousel setApi={setApi} className="w-full mx-auto max-w-md py-4 px-2">
+				<CarouselContent className="mx-auto w-10/12">
+					{data?.map((item, index) => (
+						<CarouselItem
+							key={index} // Use index as key to avoid warnings
+							className="bg-[#393E56] mr-2 ml-2 flex items-center justify-start py-4 px-4 rounded-xl w-full flex-col"
+						>
+							<Card className="border-none bg-transparent">
+								<img src={item?.img || specialtiesimg1} alt={item?.heading} className="w-full" />
+								<CardContent className="p-4 text-left flex flex-col items-start justify-start gap-2">
+									<div className="flex items-center gap-2 flex-wrap justify-start">
+										{item?.tags?.length > 0
+											? item?.tags?.map((i) => {
+													return (
+														<span
+															key={i}
+															className="bg-[#5fd8ed51] py-1 px-2 rounded-md text-white font-medium text-base"
+														>
+															{i}
+														</span>
+													);
+											  })
+											: null}
+									</div>
+									<h2 className="text-3xl text-left font-bold text-white">{item?.heading || ""}</h2>
+									<p className="text-white text-base font-medium mt-2">{item?.description || ""}</p>
+									<Link to={item?.btnUrl || "/"}>
+										<button className="mt-4 text-base font-bold px-4 py-2 blue-gradient text-white rounded-full">
+											{item?.btnText || "Discover Our Specialties"}
+										</button>
+									</Link>
+								</CardContent>
+							</Card>
+						</CarouselItem>
+					))}
+				</CarouselContent>
+			</Carousel>
+			<div className="w-full mt-4 flex items-center justify-center gap-2">
+				{Array.from({ length: data.length }).map((_, index) => (
+					<div
+						key={index}
+						className={`h-1 rounded-full transition-all duration-1000 w-6 ${current > index ? "bg-blue-500" : "bg-gray-400"}`}
+					></div>
+				))}
+			</div>
+		</section>
+	);
+};
+
+export default GalleryCarousel;

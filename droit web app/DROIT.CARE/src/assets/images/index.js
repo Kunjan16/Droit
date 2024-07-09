@@ -54,9 +54,11 @@ import facebook from "./facebook.png";
 import phone from "./phone.png";
 import email from "./email.png";
 import location from "./location.png";
+import specialtiesimg1 from "./specialtiesimg1.png";
 
 export {
 	wellness1,
+	specialtiesimg1,
 	linkedin,
 	instagram,
 	facebook,

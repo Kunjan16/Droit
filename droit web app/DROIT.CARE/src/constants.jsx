@@ -29,6 +29,7 @@ import {
 	meditatingWomen1,
 	reviewimg1,
 	wellness1,
+	specialtiesimg1,
 } from "@/assets/images";
 
 export const homeData = {
@@ -253,3 +254,62 @@ export const HeroSectionImage = () => (
 		</div>
 	</div>
 );
+
+export const SpecialtiesData = {
+	corouselData: [
+		{
+			heading: "Expert Care in Every Specialty",
+			description: "Comprehensive Services for Your Unique Health Needs",
+			btnText: "Discover Our Specialties",
+			btnUrl: "/contact",
+			img: specialtiesimg1,
+		},
+		{
+			heading: "Expert Care in Every Specialty",
+			description: "Comprehensive Services for Your Unique Health Needs",
+			btnText: "Discover Our Specialties",
+			btnUrl: "/contact",
+		},
+		{
+			heading: "Expert Care in Every Specialty",
+			description: "Comprehensive Services for Your Unique Health Needs",
+			btnText: "Discover Our Specialties",
+			btnUrl: "/contact",
+		},
+		{
+			heading: "Expert Care in Every Specialty",
+			description: "Comprehensive Services for Your Unique Health Needs",
+			btnText: "Discover Our Specialties",
+			btnUrl: "/contact",
+		},
+	],
+};
+
+export const ResourcesData = {
+	corouselData: [
+		{
+			heading: "Top 10 Tips for Healthy Skin",
+			description: "We offer comprehensive healthcare services, from routine check-ups to specialized treatments...",
+			btnText: "Know More",
+			btnUrl: "/contact",
+			img: specialtiesimg1,
+			tags: ["Blogs"],
+		},
+		{
+			heading: "Top 10 Tips for Healthy Skin",
+			description: "We offer comprehensive healthcare services, from routine check-ups to specialized treatments...",
+			btnText: "Know More",
+			btnUrl: "/contact",
+			img: specialtiesimg1,
+			tags: ["Blogs"],
+		},
+		{
+			heading: "Top 10 Tips for Healthy Skin",
+			description: "We offer comprehensive healthcare services, from routine check-ups to specialized treatments...",
+			btnText: "Know More",
+			btnUrl: "/contact",
+			img: specialtiesimg1,
+			tags: ["Blogs"],
+		},
+	],
+};
