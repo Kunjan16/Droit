@@ -127,25 +127,13 @@
 	box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1); /* Adjust this to match your design */
 }
 
-/* .questionCard {
-	&::after {
-		content: "";
-		position: absolute;
-		border-bottom-left-radius: 10%;
-		border-bottom-right-radius: 10%;
-		z-index: 0;
-		transform: translateX(-50%);
-		bottom: -8%;
-		left: 50%;
-		height: 8%;
-		width: 90%;
-		background: #151728;
-	}
-} */
-
 .undercard {
 	border-bottom-right-radius: 31%;
 	border-top-right-radius: 53%;
 	border-bottom-left-radius: 28%;
 	border-top-left-radius: 53%;
+}
+
+.active {
+	color: salmon;
 }

@@ -7,7 +7,9 @@ import { SheetTrigger } from "@/components/ui/sheet";
 const Navbar = () => {
 	return (
 		<header className="flex w-full items-center justify-between px-6 py-5">
-			<img src={logo} alt="logo" className="w-28 h-6" />
+			<Link to="/">
+				<img src={logo} alt="logo" className="w-28 h-6" />
+			</Link>
 			<div className="flex items-center justify-end gap-4">
 				<Link to="/home" className="outline-none">
 					<h2 className="text-[#1F2B5B] font-semibold flex items-center">
