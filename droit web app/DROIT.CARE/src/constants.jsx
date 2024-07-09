@@ -30,6 +30,15 @@ import {
 	reviewimg1,
 	wellness1,
 	specialtiesimg1,
+	specialtiesimg2,
+	dp11,
+	dp12,
+	specialtiesimg3,
+	dp21,
+	dp22,
+	dp31,
+	dp32,
+	specialtiesimg4,
 } from "@/assets/images";
 
 export const homeData = {
@@ -281,6 +290,32 @@ export const SpecialtiesData = {
 			description: "Comprehensive Services for Your Unique Health Needs",
 			btnText: "Discover Our Specialties",
 			btnUrl: "/contact",
+		},
+	],
+	serviceOptionsData: [
+		{
+			title: "Dermatology",
+			description:
+				"Experience comprehensive skin care solutions at Droit Care. Our expert dermatologists provide treatments for acne, eczema, psoriasis, and skin cancer, alongside cosmetic procedures and personalized skincare regimens. Whether you need routine skincare or advanced treatments, we are here to help you achieve healthy, radiant skin.",
+			btnUrl: "/specialties/dermatology",
+			img: specialtiesimg2,
+			dpimg: [dp11, dp12],
+		},
+		{
+			title: "Maternity Care",
+			description:
+				"From prenatal care to postpartum support, Droit Care offers compassionate care for expectant mothers. Our services include prenatal screenings, labor and delivery support, breastfeeding assistance, and educational classes. We prioritize your comfort and safety throughout every stage of your pregnancy journey.",
+			btnUrl: "/specialties/maternitycare",
+			img: specialtiesimg3,
+			dpimg: [dp21, dp22],
+		},
+		{
+			title: "Critical Care",
+			description:
+				"Trust Droit Care for expert critical care services. Our intensive care unit (ICU) provides 24/7 monitoring, advanced life support, and management of complex medical conditions with a multidisciplinary approach to patient care. Our dedicated team ensures prompt and effective intervention for critical health situations, focusing on your recovery and well-being.",
+			btnUrl: "/specialties/criticalcare",
+			img: specialtiesimg4,
+			dpimg: [dp31, dp32],
 		},
 	],
 };

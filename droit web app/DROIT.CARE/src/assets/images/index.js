@@ -55,10 +55,28 @@ import phone from "./phone.png";
 import email from "./email.png";
 import location from "./location.png";
 import specialtiesimg1 from "./specialtiesimg1.png";
+import specialtiesimg2 from "./specialtiesimg2.png";
+import specialtiesimg3 from "./specialtiesimg3.png";
+import specialtiesimg4 from "./specialtiesimg4.png";
+import dp11 from "./dp11.png";
+import dp12 from "./dp12.png";
+import dp21 from "./dp21.png";
+import dp22 from "./dp22.png";
+import dp31 from "./dp31.png";
+import dp32 from "./dp32.png";
 
 export {
 	wellness1,
 	specialtiesimg1,
+	specialtiesimg2,
+	specialtiesimg3,
+	specialtiesimg4,
+	dp11,
+	dp12,
+	dp21,
+	dp22,
+	dp31,
+	dp32,
 	linkedin,
 	instagram,
 	facebook,

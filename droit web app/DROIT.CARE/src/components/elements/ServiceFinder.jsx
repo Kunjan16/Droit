@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { QuestionCard, QuestionCardList } from ".";
+import { QuestionCardList } from ".";
 import { Button } from "../ui/button";
-import { doc5, ellipse3, ellipse4, star2, vector4, vector5 } from "@/assets/images";
+import { doc5, ellipse3, ellipse4, star2, vector4 } from "@/assets/images";
 
 const ServiceFinder = () => {
 	return (
