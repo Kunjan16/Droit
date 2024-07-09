@@ -1,6 +1,5 @@
 // import "../styles/Home.css";
 import {
-	SearchBar,
 	HealthServiceCallout,
 	HowDroitWorks,
 	OurMission,
@@ -17,8 +16,8 @@ import { HeroSectionImage, homeData } from "@/constants";
 const Home = () => {
 	return (
 		<main className="homepage-UI">
-			<Separator className="my-4 w-[90%]  bg-[#1F2B5B] h-[1px]  mx-auto" />
-			<SearchBar />
+			{/* <Separator className="my-4 w-[90%]  bg-[#1F2B5B] h-[1px]  mx-auto" />
+			<SearchBar /> */}
 			<HealthServiceCallout data={homeData.heroSection}>{<HeroSectionImage />}</HealthServiceCallout>
 			<h2 className="mt-5 text-xl px-5 text-[#1F2B5B] font-normal">About us</h2>
 			<HowDroitWorks />

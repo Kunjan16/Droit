@@ -15,10 +15,12 @@ import QuestionCard from "./QuestionCard";
 import QuestionCardList from "./QuestionCardList";
 import Sidebar from "./Sidebar";
 import Footer from "./Footer";
+import GalleryCorousel from "./GalleryCorousel";
 
 export {
 	Navbar,
 	HealthServiceCallout,
+	GalleryCorousel,
 	Sidebar,
 	SearchBar,
 	HowDroitWorks,

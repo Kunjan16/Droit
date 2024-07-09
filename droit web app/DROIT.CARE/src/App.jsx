@@ -1,7 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Home } from "./pages";
-import { Footer, Navbar, Sidebar } from "@/components/elements";
+import { Home, Resource, Specialties } from "@/pages";
+import { Footer, Navbar, SearchBar, Sidebar } from "@/components/elements";
 import { Sheet } from "@/components/ui/sheet";
+import { Separator } from "@/components/ui/separator";
 
 function App() {
 	return (
@@ -9,9 +10,13 @@ function App() {
 			<Sheet>
 				<BrowserRouter>
 					<Navbar />
+					<Separator className="my-4 w-[90%]  bg-[#1F2B5B] h-[1px]  mx-auto" />
+					<SearchBar />
 					<Sidebar />
 					<Routes>
 						<Route path="/" element={<Home />} />
+						<Route path="/specialities" element={<Specialties />} />
+						<Route path="/resource" element={<Resource />} />
 					</Routes>
 					<Footer />
 				</BrowserRouter>
