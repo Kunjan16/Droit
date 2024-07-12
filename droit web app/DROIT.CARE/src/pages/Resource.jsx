@@ -1,10 +1,116 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { GalleryCorousel } from "@/components/elements";
 import { ResourcesData } from "@/constants";
+import { resourcesPaginationData } from "@/assets/resource";
+import { useState, useMemo } from "react";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { arrowLink, arrowright } from "@/assets/images";
+import { Link } from "react-router-dom";
 
 const Resource = () => {
+	const itemsPerPage = 10;
+	const [currentPage, setCurrentPage] = useState(1);
+	const [activeTab, setActiveTab] = useState("all");
+
+	const filteredData = useMemo(() => {
+		if (activeTab === "all") return resourcesPaginationData;
+		return resourcesPaginationData.filter((item) => item.type.toLowerCase().replace(/\s+/g, "") === activeTab.toLowerCase());
+	}, [activeTab]);
+
+	const pageCount = Math.ceil(filteredData.length / itemsPerPage);
+
+	const paginatedData = useMemo(() => {
+		const startIndex = (currentPage - 1) * itemsPerPage;
+		return filteredData.slice(startIndex, startIndex + itemsPerPage);
+	}, [currentPage, filteredData]);
+
+	const handlePageChange = (newPage) => {
+		setCurrentPage(newPage);
+	};
+
+	const handleTabChange = (value) => {
+		setActiveTab(value);
+		setCurrentPage(1);
+	};
+
 	return (
 		<main className="w-full">
 			<GalleryCorousel data={ResourcesData.corouselData} />
+			<Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
+				<TabsList className="grid bg-transparent w-full grid-cols-4">
+					<TabsTrigger
+						className="text-base font-semibold data-[state=active]:whitespace-break-spaces whitespace-break-spaces data-[state=active]:bg-transparent data-[state=active]:shadow-none  data-[state=active]:underline "
+						value="all"
+					>
+						ALL
+					</TabsTrigger>
+					<TabsTrigger
+						className="text-base font-semibold data-[state=active]:whitespace-break-spaces whitespace-break-spaces  data-[state=active]:bg-transparent data-[state=active]:shadow-none   data-[state=active]:underline "
+						value="blogs"
+					>
+						BLOGS
+					</TabsTrigger>
+					<TabsTrigger
+						className="text-base font-semibold data-[state=active]:whitespace-break-spaces whitespace-break-spaces  data-[state=active]:bg-transparent data-[state=active]:shadow-none   data-[state=active]:underline "
+						value="articles"
+					>
+						ARTICLES
+					</TabsTrigger>
+					<TabsTrigger
+						className="text-base font-semibold data-[state=active]:whitespace-break-spaces whitespace-break-spaces  data-[state=active]:bg-transparent data-[state=active]:shadow-none   data-[state=active]:underline "
+						value="news&media"
+					>
+						NEWS & MEDIA
+					</TabsTrigger>
+				</TabsList>
+			</Tabs>
+
+			<section className="mt-16 mb-12 px-5 w-full grid gap-4 select-none lg:grid-cols-2">
+				{paginatedData.map((item, index) => (
+					<Card key={index} className="overflow-hidden py-4 px-4 lg:py-2 lg:px-2 relative rounded-2xl">
+						<CardHeader className="p-0">
+							<img src={item.imageUrl} alt={item.title} className="w-full  rounded-2xl object-cover" />
+						</CardHeader>
+						<CardContent className="p-4">
+							<CardTitle className="text-sm font-normal bg-gray-200 inline-block px-2 py-1 rounded">{item.type}</CardTitle>
+							<h3 className="text-lg font-semibold mt-2">{item.title}</h3>
+							<p className="text-sm text-gray-600 mt-1">{item.description}</p>
+						</CardContent>
+						<Link to={`/resource/${item?.id}`}>
+							<div className="p-3 flex items-center scale-125 float-right blue-gradient w-fit rounded-full">
+								<img src={arrowLink} alt="link" />
+							</div>
+						</Link>
+					</Card>
+				))}
+			</section>
+
+			{pageCount > 1 && (
+				<div className="flex justify-between px-8 items-center gap-4 mt-4 mb-12 select-none">
+					<div>
+						<h2 className="text-2xl font-semibold text-[#5FD7ED]">
+							{currentPage < 10 ? "0" + currentPage : currentPage} <span className="text-black font-medium">/ {pageCount}</span>
+						</h2>
+					</div>
+					<div className="flex items-center justify-center gap-2">
+						<button
+							onClick={() => handlePageChange(currentPage - 1)}
+							disabled={currentPage === 1}
+							className="p-4 border-2 border-slate-400 hover:border-black flex items-center justify-center hover:scale-105 duration-300 rounded-full transition-all cursor-pointer"
+						>
+							<img src={arrowright} alt="previous page" className="w-6 rotate-180" />
+						</button>
+						<button
+							onClick={() => handlePageChange(currentPage + 1)}
+							disabled={currentPage === pageCount}
+							className="p-4 border-2 border-slate-400 hover:border-black flex items-center justify-center hover:scale-105 duration-300 rounded-full transition-all cursor-pointer"
+						>
+							<img src={arrowright} alt="next page" className="w-6" />
+						</button>
+					</div>
+				</div>
+			)}
 		</main>
 	);
 };

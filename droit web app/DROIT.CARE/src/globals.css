@@ -137,3 +137,8 @@
 .active {
 	color: salmon;
 }
+
+.activeTab {
+	background-color: red !important;
+	columns: green !important;
+}

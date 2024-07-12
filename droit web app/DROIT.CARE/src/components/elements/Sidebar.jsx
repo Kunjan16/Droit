@@ -32,17 +32,12 @@ const Sidebar = () => {
 					</SheetClose>
 					<ul className="flex my-3 gap-2 items-start justify-center flex-col pl-3">
 						<SheetClose asChild>
-							<NavLink to="/specialities/dermatology">
+							<NavLink to="/specialties/dermatology">
 								<li className="text-base font-normal">Dermatology</li>
 							</NavLink>
 						</SheetClose>
 						<SheetClose asChild>
-							<NavLink to="/specialities/critical">
-								<li className="text-base font-normal">Critical Care</li>
-							</NavLink>
-						</SheetClose>
-						<SheetClose asChild>
-							<NavLink to="/specialities/maternity">
+							<NavLink to="/specialties/maternitycare">
 								<li className="text-base font-normal">Maternity Care</li>
 							</NavLink>
 						</SheetClose>

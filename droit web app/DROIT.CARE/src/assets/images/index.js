@@ -23,8 +23,6 @@ import vector2 from "./Vector2.png";
 import vector3 from "./Vector3.svg";
 import vector4 from "./Vector4.png";
 import vector5 from "./Vector5.png";
-import women1 from "./women1.png";
-import women2 from "./women2.png";
 import union1 from "./Union1.svg";
 import union2 from "./Union2.svg";
 import union3 from "./Union3.svg";
@@ -32,18 +30,27 @@ import union4 from "./Union4.svg";
 import mission from "./mission.svg";
 import vision from "./vision.svg";
 import values from "./values.svg";
-import arrowup from "./arrowup.svg";
 import service1 from "./service1.png";
+import service2 from "./service2.png";
+import service3 from "./service3.png";
+import service4 from "./service4.png";
 import why1 from "./why1.svg";
 import why2 from "./why2.svg";
 import why3 from "./why3.svg";
 import why4 from "./why4.svg";
+import women1 from "./women1.png";
+import women2 from "./women2.png";
 import women3 from "./women3.png";
 import women4 from "./women4.png";
+import women5 from "./women5.png";
+import women6 from "./women6.png";
+import women7 from "./women7.png";
 import reviewimg1 from "./reviewimg1.png";
 import meditatingWomen1 from "./meditatingWomen1.png";
 import wellness1 from "./wellness1.png";
 import arrowleft from "./arrowleft.png";
+import arrowright from "./arrowright.png";
+import arrowup from "./arrowup.svg";
 import star2 from "./star2.png";
 import ellipse3 from "./Ellipse3.png";
 import ellipse4 from "./Ellipse4.png";
@@ -64,9 +71,17 @@ import dp21 from "./dp21.png";
 import dp22 from "./dp22.png";
 import dp31 from "./dp31.png";
 import dp32 from "./dp32.png";
+import blog1 from "./blog1.png";
+import arrowLink from "./arrorLink.png";
+import resource1 from "./resource1.png";
+import resource2 from "./resource2.png";
 
 export {
 	wellness1,
+	blog1,
+	resource1,
+	resource2,
+	arrowLink,
 	specialtiesimg1,
 	specialtiesimg2,
 	specialtiesimg3,
@@ -74,6 +89,7 @@ export {
 	dp11,
 	dp12,
 	dp21,
+	arrowright,
 	dp22,
 	dp31,
 	dp32,
@@ -116,6 +132,9 @@ export {
 	women2,
 	women3,
 	women4,
+	women5,
+	women6,
+	women7,
 	meditatingWomen1,
 	union1,
 	union2,
@@ -126,6 +145,9 @@ export {
 	values,
 	arrowup,
 	service1,
+	service2,
+	service3,
+	service4,
 	why1,
 	why2,
 	why3,
