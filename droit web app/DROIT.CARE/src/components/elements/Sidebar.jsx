@@ -14,8 +14,8 @@ const Sidebar = () => {
 							<img src={logowhite} alt="logo" className="w-20" />
 						</Link>
 					</SheetClose>
-					<SheetClose asChild>
-						<IoIosClose className="text-red-600 text-4xl cursor-pointer" />
+					<SheetClose asChild className="mt-0 m-0">
+						<IoIosClose style={{ margin: 0 }} className="text-red-600 -mt-5 text-4xl cursor-pointer" />
 					</SheetClose>
 				</SheetHeader>
 				<div className="w-full px-3 py-6 mt-4">
@@ -32,17 +32,12 @@ const Sidebar = () => {
 					</SheetClose>
 					<ul className="flex my-3 gap-2 items-start justify-center flex-col pl-3">
 						<SheetClose asChild>
-							<NavLink to="/specialities/dermatology">
+							<NavLink to="/specialties/dermatology">
 								<li className="text-base font-normal">Dermatology</li>
 							</NavLink>
 						</SheetClose>
 						<SheetClose asChild>
-							<NavLink to="/specialities/critical">
-								<li className="text-base font-normal">Critical Care</li>
-							</NavLink>
-						</SheetClose>
-						<SheetClose asChild>
-							<NavLink to="/specialities/maternity">
+							<NavLink to="/specialties/maternitycare">
 								<li className="text-base font-normal">Maternity Care</li>
 							</NavLink>
 						</SheetClose>

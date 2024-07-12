@@ -6,7 +6,9 @@ import { homeData } from "@/constants";
 const HowDroitWorks = () => {
 	return (
 		<>
-			<HealthServiceCallout data={homeData.howDroitWorks}>{<HowDroitWorksBanner />}</HealthServiceCallout>
+			<HealthServiceCallout data={homeData.howDroitWorks}>
+				{<HowDroitWorksBanner images={homeData?.howDroitWorks?.images} />}
+			</HealthServiceCallout>
 			<section className="flex flex-col px-5 flex-wrap items-center justify-start gap-5">
 				{homeData?.droitCardData.map((data) => (
 					<DroitWorksCard data={data} key={data.title} />

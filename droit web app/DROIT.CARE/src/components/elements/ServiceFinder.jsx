@@ -1,19 +1,24 @@
+/* eslint-disable react/prop-types */
 import { Link } from "react-router-dom";
 import { QuestionCardList } from ".";
 import { Button } from "../ui/button";
 import { doc5, ellipse3, ellipse4, star2, vector4 } from "@/assets/images";
 
-const ServiceFinder = () => {
+const ServiceFinder = ({ isFAQsHOWN = true }) => {
 	return (
 		<section className="px-5 purple-gradient relative  py-12 w-full">
-			<img src={vector4} alt="vector 5" className="absolute top-0 left-0 rotate-180" />
-			<img src={vector4} alt="vector 5" className="absolute bottom-0 right-0 " />
-			<h2 className="text-center text-balance text-3xl font-bold text-white">Find the Right Service for You</h2>
-			<p className="text-balance w-11/12 mx-auto text-sm font-normal text-center text-white my-4">
-				Discover Your Ideal Healthcare Service with Our Recommendation Tool.
-			</p>
-			<QuestionCardList />
-			<div className="mt-20 h-96 py-6 relative">
+			{isFAQsHOWN && (
+				<>
+					<img src={vector4} alt="vector 5" className="absolute top-0 left-0 rotate-180" />
+					<img src={vector4} alt="vector 5" className="absolute bottom-0 right-0 " />
+					<h2 className="text-center text-balance text-3xl font-bold text-white">Find the Right Service for You</h2>
+					<p className="text-balance w-11/12 mx-auto text-sm font-normal text-center text-white my-4">
+						Discover Your Ideal Healthcare Service with Our Recommendation Tool.
+					</p>
+					<QuestionCardList />
+				</>
+			)}
+			<div className={isFAQsHOWN ? "mt-20 h-96 py-6 relative" : "mt-0 relative h-96 py-6"}>
 				<h2 className="text-balance mb-8 text-4xl font-bold text-white">Ready to Start your Journey?</h2>
 				<p className="text-sm font-normal text-[#C6C6C6] text-balance tracking-wider w-9/12">
 					Book your first consultation today and discover the convenience of expert care at home.

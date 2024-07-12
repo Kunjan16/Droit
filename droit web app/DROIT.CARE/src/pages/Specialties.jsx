@@ -12,9 +12,9 @@ const Specialties = () => {
 			<GalleryCorousel data={SpecialtiesData.corouselData} />
 			<section className="mt-12 px-5">
 				<h2 className="text-3xl font-bold text-center">Our Specialties</h2>
-				<p className="text-sm font-normal text-balance text-center my-6">
-					Discover Droit Care&apos;s specialized healthcare services tailored to your unique needs, including dermatology, maternity care,
-					and critical care.
+				<p className="text-sm px-6 font-normal text-balance text-center my-6">
+					Discover Droit Care&apos;s specialized healthcare services tailored to your unique needs. Our approach combines expert online
+					consultations with skilled in-home nursing care, bringing quality healthcare directly to you
 				</p>
 				<Separator className="my-6 w-[100%]  bg-[#000000] opacity-30  h-[1.7px]  mx-auto" />
 			</section>

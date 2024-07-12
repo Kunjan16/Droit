@@ -16,10 +16,14 @@ import QuestionCardList from "./QuestionCardList";
 import Sidebar from "./Sidebar";
 import Footer from "./Footer";
 import GalleryCorousel from "./GalleryCorousel";
+import ServicesIncluded from "./ServicesIncluded";
+import OurPartnersCorousel from "./OurPartnersCorousel";
 
 export {
 	Navbar,
 	HealthServiceCallout,
+	OurPartnersCorousel,
+	ServicesIncluded,
 	GalleryCorousel,
 	Sidebar,
 	SearchBar,

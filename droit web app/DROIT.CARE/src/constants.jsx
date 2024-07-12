@@ -39,6 +39,16 @@ import {
 	dp31,
 	dp32,
 	specialtiesimg4,
+	doc4,
+	vector2,
+	vector3,
+	women2,
+	polygon2,
+	women1,
+	women6,
+	women7,
+	women5,
+	service2,
 } from "@/assets/images";
 
 export const homeData = {
@@ -53,6 +63,14 @@ export const homeData = {
 		description: "Droit Care offers comprehensive medical services tailored to our community's diverse needs.",
 		btnText: "Know More",
 		btnAction: "/contact",
+		images: {
+			img1: women1,
+			img2: women2,
+			img3: polygon2,
+			img4: doc4,
+			img5: vector2,
+			img6: vector3,
+		},
 	},
 	droitCardData: [
 		{
@@ -267,28 +285,24 @@ export const HeroSectionImage = () => (
 export const SpecialtiesData = {
 	corouselData: [
 		{
-			heading: "Expert Care in Every Specialty",
-			description: "Comprehensive Services for Your Unique Health Needs",
-			btnText: "Discover Our Specialties",
+			heading: "Specialised Care, Delivered to You",
+			description: "Expert Maternity and Dermatology Services in the Comfort of Your Home",
 			btnUrl: "/contact",
 			img: specialtiesimg1,
 		},
 		{
-			heading: "Expert Care in Every Specialty",
-			description: "Comprehensive Services for Your Unique Health Needs",
-			btnText: "Discover Our Specialties",
+			heading: "Specialised Care, Delivered to You",
+			description: "Expert Maternity and Dermatology Services in the Comfort of Your Home",
 			btnUrl: "/contact",
 		},
 		{
-			heading: "Expert Care in Every Specialty",
-			description: "Comprehensive Services for Your Unique Health Needs",
-			btnText: "Discover Our Specialties",
+			heading: "Specialised Care, Delivered to You",
+			description: "Expert Maternity and Dermatology Services in the Comfort of Your Home",
 			btnUrl: "/contact",
 		},
 		{
-			heading: "Expert Care in Every Specialty",
-			description: "Comprehensive Services for Your Unique Health Needs",
-			btnText: "Discover Our Specialties",
+			heading: "Specialised Care, Delivered to You",
+			description: "Expert Maternity and Dermatology Services in the Comfort of Your Home",
 			btnUrl: "/contact",
 		},
 	],
@@ -309,15 +323,166 @@ export const SpecialtiesData = {
 			img: specialtiesimg3,
 			dpimg: [dp21, dp22],
 		},
-		{
-			title: "Critical Care",
-			description:
-				"Trust Droit Care for expert critical care services. Our intensive care unit (ICU) provides 24/7 monitoring, advanced life support, and management of complex medical conditions with a multidisciplinary approach to patient care. Our dedicated team ensures prompt and effective intervention for critical health situations, focusing on your recovery and well-being.",
-			btnUrl: "/specialties/criticalcare",
-			img: specialtiesimg4,
-			dpimg: [dp31, dp32],
-		},
 	],
+	services: {
+		dermatology: {
+			heroSection: {
+				heading: "Shine: Expert Skin Care at Your Doorstep",
+				description:
+					"From acne treatments to advanced skin therapies, our specialists ensure your skin health with personalised care in the comfort of your home.",
+				btnText: "Book Now",
+				btnAction: "/contact",
+				img: service1,
+			},
+			serviceDetailsData: {
+				heading: "Transform Your Skin with Shine at Home",
+				description:
+					"Experience revolutionary dermatological care with Droit Care's 'Shine' program. Our unique blend of online doctor consultations and in-home treatments brings professional skincare to your doorstep. Choose your preferred dermatologist for personalised advice, while our skilled nurses perform treatments in your living room. No travel, no waiting rooms – just expert care tailored to your schedule and space.",
+				images: {
+					img1: women6,
+					img2: women7,
+					img3: polygon2,
+					img4: women5,
+					img5: vector2,
+					img6: vector3,
+				},
+			},
+			whyChooseTherapy: {
+				heading: "Why Choose Us?",
+				cards: [
+					{
+						title: "Comfort",
+						description:
+							"Experience top-tier dermatological care without stepping out of your home. Our innovative approach brings expert treatments directly to your living room, saving you time and hassle",
+						img: dp1,
+					},
+					{
+						title: "Choice",
+						description:
+							"Take control of your skincare journey by selecting a dermatologist who aligns with your preferences and needs. Build a relationship with a specialist you trust, all through our user-friendly platform",
+						img: dp1,
+					},
+					{
+						title: "Verified, Skilled Nurses",
+						description:
+							"Rest easy knowing that all our in-home treatments are performed by thoroughly vetted, highly trained nurses. They bring clinical expertise right to your doorstep, ensuring safe and effective care",
+						img: dp1,
+					},
+					{
+						title: "Comprehensive",
+						description:
+							"Enjoy seamless, end-to-end skin care management. From initial online consultations to in-home treatments and follow-ups, we provide a holistic approach to your dermatological needs",
+						img: dp1,
+					},
+				],
+			},
+			servicesIncluded: [
+				{
+					name: "Eczema and Psoriasis Management",
+					img: service2,
+				},
+				{
+					name: "Acne Treatment",
+					img: service2,
+				},
+				{
+					name: "Eczema and Psoriasis Management",
+					img: service2,
+				},
+			],
+		},
+
+		maternitycare: {
+			heroSection: {
+				heading: "Maa: Comprehensive Maternity Care for Motherhood",
+				description: "Expert prenatal and postnatal support, delivered with compassion in the comfort of your home",
+				btnText: "Book Now",
+				btnAction: "/contact",
+				img: service1,
+			},
+			serviceDetailsData: {
+				heading: "Experience Seamless Maternity Care with 'Maa",
+				description:
+					"Embrace motherhood with confidence through Droit Care's 'Maa' program. Our comprehensive package starts at 32 weeks of pregnancy and continues until your baby is 4 weeks old, ensuring continuous support during this crucial period. Enjoy the perfect blend of online consultations with experienced obstetricians and in-home visits from skilled nurses, bringing expert care directly to you.",
+				images: {
+					img1: women6,
+					img2: women7,
+					img3: polygon2,
+					img4: women5,
+					img5: vector2,
+					img6: vector3,
+				},
+			},
+			whyChooseTherapy: {
+				heading: "Why Choose IV Therapy at Droit Care?",
+				description: "IV Therapy is a cutting-edge treatment that can benefit your skin in multiple ways:",
+				cards: [
+					{
+						title: "comfort",
+						description:
+							"Experience professional maternity care without the stress of travel or hospital wait times. Our services come directly to you, allowing you to relax in familiar surroundings. Enjoy expert care while maintaining your routine and conserving energy for the important moments ahead",
+						img: dp1,
+					},
+					{
+						title: "comprehensive care",
+						description:
+							"Receive complete prenatal and postnatal care with our extensive package. Enjoy 13 scheduled nurse visits in the comfort of your home, coupled with regular online consultations with experienced obstetricians. Our holistic approach ensures thorough monitoring and support throughout your journey.",
+						img: dp1,
+					},
+					{
+						title: "Personalised attention",
+						description:
+							"Enjoy a care plan meticulously tailored to your unique needs and preferences. With the flexibility to choose your healthcare providers, you can build a trusted relationship with your team. We adapt our approach to align with your birth plan and parenting philosophy.",
+						img: dp1,
+					},
+					{
+						title: "Continuous Support ",
+						description:
+							"From late pregnancy through the crucial first weeks of motherhood, our dedicated team is there to support you every step of the way. We provide round-the-clock access to expert advice, ensuring you never feel alone in your journey to motherhood.",
+						img: dp1,
+					},
+				],
+			},
+			servicesIncluded: [
+				{
+					name: "Eczema and Psoriasis Management",
+					img: service2,
+				},
+				{
+					name: "Acne Treatment",
+					img: service2,
+				},
+				{
+					name: "Eczema and Psoriasis Management",
+					img: service2,
+				},
+			],
+		},
+
+		ourPartnersCards: [
+			{
+				name: "Jennifer Miller",
+				position: "dermatologist | Mercy Hospital",
+				img: doc1,
+				description:
+					"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sd do eiusmod tempor incididunt ut labore et dolore magna aliqhyqhouqyuua Lorem .",
+			},
+			{
+				name: "Jennifer Miller",
+				position: "dermatologist | Mercy Hospital",
+				img: doc1,
+				description:
+					"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sd do eiusmod tempor incididunt ut labore et dolore magna aliqhyqhouqyuua Lorem .",
+			},
+			{
+				name: "Jennifer Miller",
+				position: "dermatologist | Mercy Hospital",
+				img: doc1,
+				description:
+					"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sd do eiusmod tempor incididunt ut labore et dolore magna aliqhyqhouqyuua Lorem .",
+			},
+		],
+	},
 };
 
 export const ResourcesData = {

@@ -1,5 +1,64 @@
+import { polygon3 } from "@/assets/images";
+import { HealthServiceCallout, HowDroitWorksBanner, OurPartnersCorousel, ServiceFinder, ServicesIncluded } from "@/components/elements";
+import { SpecialtiesData } from "@/constants";
+import { Link, useParams } from "react-router-dom";
+
 const SpecialtiesDetails = () => {
-	return <div>Specialties details</div>;
+	const params = useParams();
+
+	return (
+		<main className="">
+			<HealthServiceCallout data={SpecialtiesData?.services[params?.service]?.heroSection}>
+				<div className="w-full mb-6 mt-2">
+					<img
+						className="w-full"
+						src={SpecialtiesData?.services[params?.service]?.heroSection?.img}
+						alt={SpecialtiesData?.services[params?.service]?.heroSection?.heading}
+					/>
+				</div>
+			</HealthServiceCallout>
+			<HealthServiceCallout btnShow={false} data={SpecialtiesData?.services[params?.service]?.serviceDetailsData}>
+				{<HowDroitWorksBanner images={SpecialtiesData?.services[params?.service]?.serviceDetailsData?.images} />}
+			</HealthServiceCallout>
+			<section className="w-full py-12 bg-[#1F2B5B] text-white">
+				<h2 className="text-3xl font-bold text-center text-balance ">
+					{SpecialtiesData?.services[params?.service]?.whyChooseTherapy?.heading || ""}
+				</h2>
+				<div className="w-full my-12 flex items-start justify-center px-9 flex-col gap-9">
+					{SpecialtiesData?.services[params?.service]?.whyChooseTherapy?.cards?.map((data) => {
+						return (
+							<div key={data?.title} className="flex items-center justify-start w-full flex-col gap-4">
+								<div className="flex items-center justify-start w-full gap-5 w-full">
+									<img src={data?.img} alt={data?.title} className="h-16 w-16" />
+									<h3 className="text-xl uppercase font-bold">{data?.title}</h3>
+								</div>
+								<p className="text-sm font-normal">{data?.description}</p>
+							</div>
+						);
+					})}
+				</div>
+			</section>
+			<section className="py-16 w-full relative">
+				<h2 className="my-10 text-3xl font-bold text-center ">Services Included</h2>
+				<ServicesIncluded />
+				<Link to="/contact">
+					<button className="my-12 mx-auto block rounded-full blue-gradient relative z-40 py-4 text-white px-16 text-xl font-bold">
+						Book Now
+					</button>
+				</Link>
+				<img src={polygon3} alt="polygon shape" className="absolute w-28 -right-1 bottom-0" />
+				<img src={polygon3} alt="polygon shape" className="absolute right-32 w-8 bottom-32" />
+			</section>
+			<section className="py-8 w-full relative">
+				<h2 className="my-4 px-5 text-3xl font-bold text-center ">Our Partners</h2>
+				<p className="text-base mb-6 px-5 text-center text-balance font-normal">
+					We are proud to collaborate with a network of partners, including hospitals, research institutions, and community organizations.
+				</p>
+				<OurPartnersCorousel />
+			</section>
+			<ServiceFinder />
+		</main>
+	);
 };
 
 export default SpecialtiesDetails;
