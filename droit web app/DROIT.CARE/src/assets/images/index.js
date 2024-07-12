@@ -75,8 +75,14 @@ import blog1 from "./blog1.png";
 import arrowLink from "./arrorLink.png";
 import resource1 from "./resource1.png";
 import resource2 from "./resource2.png";
+import testinomail1 from "./testinomial1.png";
+import testinomail2 from "./testinomial2.png";
+import quotes from "./quotes.svg";
 
 export {
+	quotes,
+	testinomail1,
+	testinomail2,
 	wellness1,
 	blog1,
 	resource1,

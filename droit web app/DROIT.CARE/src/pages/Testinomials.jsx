@@ -1,0 +1,95 @@
+import { useState, useRef, useEffect } from "react";
+import { testinomails } from "@/assets/testinomials";
+import { arrowright, quotes } from "@/assets/images";
+import { ServiceFinder } from "@/components/elements";
+
+const Testinomials = () => {
+	const [currentPage, setCurrentPage] = useState(1);
+	const testimonialsPerPage = 3;
+	const totalPages = Math.ceil(testinomails.length / testimonialsPerPage);
+	const sectionRef = useRef(null);
+
+	const nextPage = () => {
+		if (currentPage < totalPages) {
+			setCurrentPage(currentPage + 1);
+		}
+	};
+
+	const prevPage = () => {
+		if (currentPage > 1) {
+			setCurrentPage(currentPage - 1);
+		}
+	};
+
+	const getCurrentTestimonials = () => {
+		const startIndex = (currentPage - 1) * testimonialsPerPage;
+		const endIndex = startIndex + testimonialsPerPage;
+		return testinomails.slice(startIndex, endIndex);
+	};
+
+	useEffect(() => {
+		if (sectionRef.current) {
+			sectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+		}
+	}, [currentPage]);
+
+	return (
+		<main className="w-full">
+			<section ref={sectionRef} className="w-full px-5">
+				<h2 className="text-3xl mb-1 mt-8 text-balance font-bold text-center">The Honest Review From Our Client</h2>
+				<p className="text-base font-normal text-center text-balance w-11/12 mx-auto my-4">
+					Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget{" "}
+				</p>
+			</section>
+			<section className="w-full max-w-xl mx-auto mt-8 px-5">
+				{getCurrentTestimonials().map((testimonial, index) => (
+					<div key={index} className="bg-white rounded-lg shadow-lg p-6 relative rounded-xl mb-6">
+						<img src={quotes} alt="vector quotes" className="absolute top-2 left-5" />
+						<p className="text-base w-11/12 text-balance font-normal mt-4 mb-8">{testimonial.heading}</p>
+						<div className="flex items-center gap-4">
+							<img src={testimonial.img} alt={testimonial.name} className="w-16 h-16 rounded-full mr-4" />
+							<div>
+								<h3 className="font-semibold text-xl text-[#1F2B5B]">{testimonial.name}</h3>
+								<p className="text-base">{testimonial.location}</p>
+							</div>
+						</div>
+					</div>
+				))}
+				<div className="flex justify-center mt-4">
+					<div className="flex">
+						{Array.from({ length: totalPages }, (_, i) => (
+							<div key={i} className={`w-2 h-2 mx-1 rounded-full ${i + 1 === currentPage ? "bg-red-500" : "bg-gray-300"}`}></div>
+						))}
+					</div>
+				</div>
+
+				<div className="flex justify-between px-8 items-center gap-4 mt-4 mb-12 select-none">
+					<div>
+						<h2 className="text-2xl font-semibold text-[#5FD7ED]">
+							{currentPage < 10 ? "0" + currentPage : currentPage} <span className="text-black font-medium">/ {totalPages}</span>
+						</h2>
+					</div>
+					<div className="flex items-center justify-center gap-2">
+						<button
+							onClick={prevPage}
+							disabled={currentPage === 1}
+							className="p-4 border-2 border-slate-400 hover:border-black flex items-center justify-center hover:scale-105 duration-300 rounded-full transition-all cursor-pointer"
+						>
+							<img src={arrowright} alt="previous page" className="w-6 rotate-180" />
+						</button>
+						<button
+							onClick={nextPage}
+							disabled={currentPage === totalPages}
+							className="p-4 border-2 border-slate-400 hover:border-black flex items-center justify-center hover:scale-105 duration-300 rounded-full transition-all cursor-pointer"
+						>
+							<img src={arrowright} alt="next page" className="w-6" />
+						</button>
+					</div>
+				</div>
+			</section>
+			<ServiceFinder isFAQsHOWN={false} />
+		</main>
+	);
+};
+
+export default Testinomials;

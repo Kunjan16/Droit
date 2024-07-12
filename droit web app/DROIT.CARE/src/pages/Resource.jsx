@@ -9,7 +9,7 @@ import { arrowLink, arrowright } from "@/assets/images";
 import { Link } from "react-router-dom";
 
 const Resource = () => {
-	const itemsPerPage = 10;
+	const itemsPerPage = 6;
 	const [currentPage, setCurrentPage] = useState(1);
 	const [activeTab, setActiveTab] = useState("all");
 

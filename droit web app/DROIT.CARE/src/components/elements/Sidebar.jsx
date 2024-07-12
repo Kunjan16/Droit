@@ -14,8 +14,8 @@ const Sidebar = () => {
 							<img src={logowhite} alt="logo" className="w-20" />
 						</Link>
 					</SheetClose>
-					<SheetClose asChild>
-						<IoIosClose className="text-red-600 text-4xl cursor-pointer" />
+					<SheetClose asChild className="mt-0 m-0">
+						<IoIosClose style={{ margin: 0 }} className="text-red-600 -mt-5 text-4xl cursor-pointer" />
 					</SheetClose>
 				</SheetHeader>
 				<div className="w-full px-3 py-6 mt-4">
