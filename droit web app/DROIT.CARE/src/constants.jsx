@@ -36,9 +36,6 @@ import {
 	specialtiesimg3,
 	dp21,
 	dp22,
-	dp31,
-	dp32,
-	specialtiesimg4,
 	doc4,
 	vector2,
 	vector3,
@@ -129,13 +126,6 @@ export const homeData = {
 			title: "Maternity Care",
 			description:
 				"Comprehensive maternity support at your fingertips. From prenatal check-ups to postpartum care, our obstetricians guide you via video calls while our nurses provide hands-on care at home. Enjoy a safe and comfortable pregnancy journey.",
-			img: service1,
-			url: "/contact",
-		},
-		{
-			title: "Critical Care",
-			description:
-				"Advanced critical care in your own space. Our specialists monitor and treat complex conditions through video consultations, while on-site nurses provide immediate care and operate necessary equipment. Receive hospital-grade care with the comfort of home.",
 			img: service1,
 			url: "/contact",
 		},
