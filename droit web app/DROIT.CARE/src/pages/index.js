@@ -5,5 +5,6 @@ import Resource from "./Resource";
 import ResourceDetails from "./ResourceDetails";
 import Testinomials from "./Testinomials";
 import About from "./About";
+import Contact from "./Contact";
 
-export { Home, Specialties, SpecialtiesDetails, Testinomials, Resource, ResourceDetails, About };
+export { Home, Contact, Specialties, SpecialtiesDetails, Testinomials, Resource, ResourceDetails, About };

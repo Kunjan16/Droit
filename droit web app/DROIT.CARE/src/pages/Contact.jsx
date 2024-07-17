@@ -1,0 +1,73 @@
+import { calling, contact1, emailus, locateus, office, office2 } from "@/assets/images";
+import { ContactUsForm } from "@/components/elements";
+
+const Contact = () => {
+	return (
+		<main>
+			<section className="px-5">
+				<h2 className="text-3xl font-bold mb-4 mt-3">Get in Touch</h2>
+				<p className="text-[#636463] text-base font-medium w-11/12">
+					Your health and satisfaction are our top priorities. Reach out to us today, and let us know how we can assist you on your journey
+					to better health.
+				</p>
+				<img src={contact1} alt="Image Not Found" className="w-full mt-10" />
+			</section>
+			<ContactUsForm />
+			<section className="px-5">
+				<h2 className="text-3xl font-bold mb-4 mt-3">Discover US</h2>
+				<p className="text-base font-normal w-11/12">
+					We are here to help you;
+					<br />
+					Our experts are available to answer any questions you might have.
+				</p>
+				<div className="my-8 w-full flex flex-col items-start justify-start gap-8">
+					<div className="flex items-center justify-start gap-5">
+						<div className="flex items-center justify-center w-16 h-16 bg-white rounded-full">
+							<img src={calling} alt="call us" className="w-10 h-10" />
+						</div>
+						<div className="flex flex-col items-start justify-center gap-1">
+							<h4 className="text-lg font-bold tracking-wider">CALL US</h4>
+							<p className="text-black text-base font-normal lowercase leading-none">(406) 555-0120</p>
+						</div>
+					</div>
+					<div className="flex items-center justify-start gap-5">
+						<div className="flex items-center justify-center w-16 h-16 bg-white rounded-full">
+							<img src={emailus} alt="Mail us" className="w-10 h-10" />
+						</div>
+						<div className="flex flex-col items-start justify-center gap-1">
+							<h4 className="text-lg font-bold tracking-wider">MAIL US</h4>
+							<p className="text-black text-base font-normal lowercase leading-none">Hey@droit.com</p>
+						</div>
+					</div>
+					<div className="flex items-center justify-start gap-5">
+						<div className="flex items-center justify-center w-16 h-16 bg-white rounded-full">
+							<img src={locateus} alt="call us" className="w-10 h-10" />
+						</div>
+						<div className="flex flex-col items-start justify-center gap-1">
+							<h4 className="text-lg font-bold tracking-wider">LOCATION</h4>
+							<p className="text-black text-base font-normal lowercase leading-none w-2/3 tracking-wider">
+								2972 Westheimer Rd. Santa Ana, 85486{" "}
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section className="relative w-full my-12 px-5">
+				<img src={office} alt="" className="w-full rounded-[20px]" />
+				<img src={office2} alt="" className="absolute -bottom-16 right-10 w-44" />
+			</section>
+			<iframe
+				src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d497698.77489487146!2d77.30124752310827!3d12.954459548453066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1721226687697!5m2!1sen!2sin"
+				width="600"
+				height="450"
+				style={{ border: 0 }}
+				className="mt-32"
+				allowfullscreen=""
+				loading="lazy"
+				referrerPolicy="no-referrer-when-downgrade"
+			></iframe>
+		</main>
+	);
+};
+
+export default Contact;

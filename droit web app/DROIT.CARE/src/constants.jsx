@@ -49,6 +49,7 @@ import {
 	doc6,
 	leader1,
 	leader2,
+	team1,
 } from "@/assets/images";
 
 export const homeData = {
@@ -560,6 +561,25 @@ export const aboutUsData = {
 				title: "Name of the person",
 				position: "Co-Founder & CEO",
 				img: leader2,
+			},
+		],
+	},
+	teamData: {
+		data: [
+			{
+				name: "Name of the person",
+				designation: "designation",
+				img: team1,
+			},
+			{
+				name: "Name of the person",
+				designation: "designation",
+				img: team1,
+			},
+			{
+				name: "Name of the person",
+				designation: "designation",
+				img: team1,
 			},
 		],
 	},

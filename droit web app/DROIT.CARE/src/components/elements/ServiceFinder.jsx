@@ -1,10 +1,10 @@
 /* eslint-disable react/prop-types */
 import { Link } from "react-router-dom";
-import { QuestionCardList } from ".";
+import { OurPartnersCorousel, QuestionCardList } from ".";
 import { Button } from "../ui/button";
 import { doc5, ellipse3, ellipse4, star2, vector4 } from "@/assets/images";
 
-const ServiceFinder = ({ isFAQsHOWN = true }) => {
+const ServiceFinder = ({ isFAQsHOWN = true, partnerShown = false }) => {
 	return (
 		<section className="px-5 purple-gradient relative  py-12 w-full">
 			{isFAQsHOWN && (
@@ -17,6 +17,16 @@ const ServiceFinder = ({ isFAQsHOWN = true }) => {
 					</p>
 					<QuestionCardList />
 				</>
+			)}
+			{partnerShown && (
+				<section className="w-full pb-12 relative">
+					<h2 className="my-4 px-5 text-3xl font-bold text-white text-center ">Our Partners</h2>
+					<p className="text-base text-white mb-6 px-5 text-center text-balance font-normal">
+						We are proud to collaborate with a network of partners, including hospitals, research institutions, and community
+						organizations.
+					</p>
+					<OurPartnersCorousel />
+				</section>
 			)}
 			<div className={isFAQsHOWN ? "mt-20 h-96 py-6 relative" : "mt-0 relative h-96 py-6"}>
 				<h2 className="text-balance mb-8 text-4xl font-bold text-white">Ready to Start your Journey?</h2>

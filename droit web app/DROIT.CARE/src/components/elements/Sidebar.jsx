@@ -56,7 +56,7 @@ const Sidebar = () => {
 					</SheetClose>
 					<Separator className="my-2 w-full  bg-[#1F2B5B] h-[1.5px]  mx-auto" />
 					<SheetClose asChild>
-						<NavLink to="/contct" className="text-xl font-bold">
+						<NavLink to="/contact" className="text-xl font-bold">
 							Contact Us
 						</NavLink>
 					</SheetClose>

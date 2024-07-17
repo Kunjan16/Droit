@@ -82,8 +82,26 @@ import quotes from "./quotes.svg";
 import docgroup from "./docgroup.png";
 import leader1 from "./leader1.png";
 import leader2 from "./leader2.png";
+import team1 from "./team1.png";
+import team2 from "./team2.png";
+import team3 from "./team3.png";
+import contact1 from "./contact1.png";
+import calling from "./calling.svg";
+import emailus from "./emailus.svg";
+import locateus from "./locateus.svg";
+import office from "./office.png";
+import office2 from "./office2.png";
 
 export {
+	office,
+	office2,
+	calling,
+	locateus,
+	emailus,
+	contact1,
+	team1,
+	team2,
+	team3,
 	leader1,
 	leader2,
 	docgroup,

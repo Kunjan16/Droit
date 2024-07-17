@@ -18,9 +18,17 @@ import Footer from "./Footer";
 import GalleryCorousel from "./GalleryCorousel";
 import ServicesIncluded from "./ServicesIncluded";
 import OurPartnersCorousel from "./OurPartnersCorousel";
+import TeamCorousel from "./TeamCorousel";
+import ContactUsForm from "./ContactUsForm";
+import QuerySubmitDialogBox from "./QuerySubmitDialogBox";
+import { submitQueryForm } from "./submitQueryForm";
 
 export {
 	Navbar,
+	submitQueryForm,
+	TeamCorousel,
+	ContactUsForm,
+	QuerySubmitDialogBox,
 	HealthServiceCallout,
 	OurPartnersCorousel,
 	ServicesIncluded,

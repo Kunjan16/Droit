@@ -1,5 +1,5 @@
-import { docgroup, ellipse1, leader1, polygon1, polygon3, vector1 } from "@/assets/images";
-import { HowDroitWorks, OurMission } from "@/components/elements";
+import { docgroup, ellipse1, polygon1, polygon3, vector1 } from "@/assets/images";
+import { HowDroitWorks, OurMission, ServiceFinder, TeamCorousel } from "@/components/elements";
 import { aboutUsData } from "@/constants";
 import { Link } from "react-router-dom";
 
@@ -55,6 +55,8 @@ const About = () => {
 					to excellence, they support our organization with integrity and innovation, ensuring the highest standards of patient care.
 				</p>
 			</section>
+			<TeamCorousel aboutUsData={aboutUsData} />
+			<ServiceFinder isFAQsHOWN={false} partnerShown={true} />
 		</main>
 	);
 };
