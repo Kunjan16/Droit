@@ -3,6 +3,7 @@ import doc2 from "./doc2.png";
 import doc3 from "./doc3.png";
 import doc4 from "./doc4.png";
 import doc5 from "./doc5.png";
+import doc6 from "./doc6.png";
 import dp1 from "./dp1.png";
 import dp2 from "./dp2.png";
 import dp3 from "./dp3.png";
@@ -78,8 +79,14 @@ import resource2 from "./resource2.png";
 import testinomail1 from "./testinomial1.png";
 import testinomail2 from "./testinomial2.png";
 import quotes from "./quotes.svg";
+import docgroup from "./docgroup.png";
+import leader1 from "./leader1.png";
+import leader2 from "./leader2.png";
 
 export {
+	leader1,
+	leader2,
+	docgroup,
 	quotes,
 	testinomail1,
 	testinomail2,
@@ -111,6 +118,7 @@ export {
 	doc3,
 	doc4,
 	doc5,
+	doc6,
 	star2,
 	dp1,
 	dp2,

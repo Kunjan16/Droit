@@ -46,6 +46,9 @@ import {
 	women7,
 	women5,
 	service2,
+	doc6,
+	leader1,
+	leader2,
 } from "@/assets/images";
 
 export const homeData = {
@@ -502,4 +505,62 @@ export const ResourcesData = {
 			tags: ["Blogs"],
 		},
 	],
+};
+
+export const aboutUsData = {
+	howDroitWorks: {
+		heading: "Your Droit Care Journey",
+		description: "Droit Care offers comprehensive medical services tailored to our community's diverse needs.",
+		btnText: "Know More",
+		btnAction: "/contact",
+		images: {
+			img1: women1,
+			img2: women2,
+			img3: polygon2,
+			img4: doc6,
+			img5: vector2,
+			img6: vector3,
+		},
+	},
+	droitCardData: [
+		{
+			title: "Book a Consultation",
+			description: "Schedule a video consultation with our expert healthcare providers for personalised medical advice and treatment plans.",
+			icon: union1,
+		},
+		{
+			title: "Nurse Home Visit",
+			description:
+				"Our qualified nurses visit your home with necessary equipment, ready to assist during your video consultation with the doctor.",
+			icon: union2,
+		},
+		{
+			title: "Receive Care",
+			description:
+				"Experience seamless healthcare as our doctor guides the nurse to perform examinations, treatments, or procedures in real-time",
+			icon: union3,
+		},
+		{
+			title: "Follow-Up Support",
+			description: "Enjoy ongoing care with easy follow-up consultations and home visits as needed for your recovery and well-being.",
+			icon: union4,
+		},
+	],
+	leadershipTeam: {
+		heading: "Guiding Our Vision",
+		description:
+			"Our leadership team at Droit Care is committed to our mission of providing exceptional healthcare. With extensive experience and a dedication to excellence, they guide our organization with integrity and innovation, ensuring the highest standards of patient care.",
+		teamCards: [
+			{
+				title: "Name of the person",
+				position: "Co-Founder & CEO",
+				img: leader1,
+			},
+			{
+				title: "Name of the person",
+				position: "Co-Founder & CEO",
+				img: leader2,
+			},
+		],
+	},
 };

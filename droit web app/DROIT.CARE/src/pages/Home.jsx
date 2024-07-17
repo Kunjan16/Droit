@@ -20,7 +20,7 @@ const Home = () => {
 			<SearchBar /> */}
 			<HealthServiceCallout data={homeData.heroSection}>{<HeroSectionImage />}</HealthServiceCallout>
 			<h2 className="mt-5 text-xl px-5 text-[#1F2B5B] font-normal">About us</h2>
-			<HowDroitWorks />
+			<HowDroitWorks homeData={homeData} />
 			<OurMission />
 			<h2 className="text-center px-5 pt-10 text-3xl font-bold">Our Specialities</h2>
 			<Separator className="my-4 w-[90%]  bg-[#00000063]  h-[1px]  mx-auto" />
