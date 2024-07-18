@@ -143,3 +143,23 @@
 	background-color: red !important;
 	columns: green !important;
 }
+
+.style-module_starRatingWrap__q-lJC {
+	> span {
+		/* width: 100%; */
+		> span {
+			&:first-child {
+				/* width: 100%; */
+				> svg {
+					display: inline-block;
+				}
+			}
+			&:last-child {
+				/* width: 100%; */
+				> svg {
+					display: inline-block;
+				}
+			}
+		}
+	}
+}

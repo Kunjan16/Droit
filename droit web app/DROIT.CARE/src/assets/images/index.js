@@ -93,8 +93,22 @@ import locateus from "./locateus.svg";
 import office from "./office.png";
 import office2 from "./office2.png";
 import buildingbg from "./buildingbg.png";
+import doctor1 from "./doctor1.png";
+import doctor2 from "./doctor2.png";
+import doctor3 from "./doctor3.png";
+import doctor4 from "./doctor4.png";
+import doctor5 from "./doctor5.png";
+import doctor6 from "./doctor6.png";
+import doctor7 from "./doctor7.png";
 
 export {
+	doctor1,
+	doctor2,
+	doctor3,
+	doctor4,
+	doctor5,
+	doctor6,
+	doctor7,
 	office,
 	buildingbg,
 	office2,
