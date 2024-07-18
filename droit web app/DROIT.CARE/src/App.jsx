@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { About, Contact, Home, Resource, ResourceDetails, Specialties, SpecialtiesDetails, Testinomials } from "@/pages";
+import { About, Contact, DoctorDetails, DoctorsList, Home, Resource, ResourceDetails, Specialties, SpecialtiesDetails, Testinomials } from "@/pages";
 import { Footer, Navbar, SearchBar, Sidebar } from "@/components/elements";
 import { Sheet } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
@@ -17,6 +17,8 @@ function App() {
 						<Route path="/" element={<Home />} />
 						<Route path="/about" element={<About />} />
 						<Route path="/contact" element={<Contact />} />
+						<Route path="/doctors" element={<DoctorsList />} />
+						<Route path="/doctor/:id" element={<DoctorDetails />} />
 						<Route path="/specialities" element={<Specialties />} />
 						<Route path="/specialties/:service" element={<SpecialtiesDetails />} />
 						<Route path="/resource" element={<Resource />} />

@@ -4,6 +4,7 @@ import doc3 from "./doc3.png";
 import doc4 from "./doc4.png";
 import doc5 from "./doc5.png";
 import doc6 from "./doc6.png";
+import doc7 from "./doc7.png";
 import dp1 from "./dp1.png";
 import dp2 from "./dp2.png";
 import dp3 from "./dp3.png";
@@ -91,9 +92,11 @@ import emailus from "./emailus.svg";
 import locateus from "./locateus.svg";
 import office from "./office.png";
 import office2 from "./office2.png";
+import buildingbg from "./buildingbg.png";
 
 export {
 	office,
+	buildingbg,
 	office2,
 	calling,
 	locateus,
@@ -137,6 +140,7 @@ export {
 	doc4,
 	doc5,
 	doc6,
+	doc7,
 	star2,
 	dp1,
 	dp2,
