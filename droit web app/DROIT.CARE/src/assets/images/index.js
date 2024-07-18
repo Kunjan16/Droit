@@ -100,8 +100,10 @@ import doctor4 from "./doctor4.png";
 import doctor5 from "./doctor5.png";
 import doctor6 from "./doctor6.png";
 import doctor7 from "./doctor7.png";
+import sthethoscope from "./sthethoscope.svg";
 
 export {
+	sthethoscope,
 	doctor1,
 	doctor2,
 	doctor3,
