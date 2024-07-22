@@ -128,4 +128,36 @@ export const doctorData = {
 				" Expert in early detection and treatment of skin cancer, offering advanced surgical and non-surgical options to ensure optimal care.",
 		},
 	],
+	faq: [
+		{
+			title: "What conditions do dermatologists treat?",
+			content:
+				"Dermatologists treat a wide range of skin, hair, and nail conditions, including acne, eczema, psoriasis, skin infections, hair loss, and skin cancer.",
+		},
+		{
+			title: "How often should I see a dermatologist?",
+			content:
+				"Dermatologists treat a wide range of skin, hair, and nail conditions, including acne, eczema, psoriasis, skin infections, hair loss, and skin cancer.",
+		},
+		{
+			title: "What should I expect during my first dermatology visit?",
+			content:
+				"Dermatologists treat a wide range of skin, hair, and nail conditions, including acne, eczema, psoriasis, skin infections, hair loss, and skin cancer.",
+		},
+		{
+			title: "How long does it take to see results from acne treatment?",
+			content:
+				"Dermatologists treat a wide range of skin, hair, and nail conditions, including acne, eczema, psoriasis, skin infections, hair loss, and skin cancer.",
+		},
+		{
+			title: "What treatments are available for psoriasis?",
+			content:
+				"Dermatologists treat a wide range of skin, hair, and nail conditions, including acne, eczema, psoriasis, skin infections, hair loss, and skin cancer.",
+		},
+		{
+			title: "Can personalized skincare regimens help with aging skin?",
+			content:
+				"Dermatologists treat a wide range of skin, hair, and nail conditions, including acne, eczema, psoriasis, skin infections, hair loss, and skin cancer.",
+		},
+	],
 };

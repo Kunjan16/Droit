@@ -1,12 +1,25 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { About, Contact, DoctorDetails, DoctorsList, Home, Resource, ResourceDetails, Specialties, SpecialtiesDetails, Testinomials } from "@/pages";
+import {
+	About,
+	AddBlog,
+	Contact,
+	DoctorDetails,
+	DoctorsList,
+	Home,
+	Resource,
+	ResourceDetails,
+	Specialties,
+	SpecialtiesDetails,
+	Testinomials,
+} from "@/pages";
 import { Footer, Navbar, SearchBar, Sidebar } from "@/components/elements";
 import { Sheet } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
 
 function App() {
 	return (
-		<main className="max-w-md w-full wrapper mx-auto overflow-hidden">
+		// <main className="sm:max-w-md w-full wrapper mx-auto overflow-hidden">
+		<main className="w-full wrapper mx-auto overflow-hidden">
 			<Sheet>
 				<BrowserRouter>
 					<Navbar />
@@ -24,6 +37,8 @@ function App() {
 						<Route path="/resource" element={<Resource />} />
 						<Route path="/resource/:id" element={<ResourceDetails />} />
 						<Route path="/testinomials" element={<Testinomials />} />
+						{/*!! secured routes  */}
+						<Route path="/blog/new" element={<AddBlog />} />
 					</Routes>
 					<Footer />
 				</BrowserRouter>

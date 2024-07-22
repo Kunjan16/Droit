@@ -22,10 +22,12 @@ import TeamCorousel from "./TeamCorousel";
 import ContactUsForm from "./ContactUsForm";
 import QuerySubmitDialogBox from "./QuerySubmitDialogBox";
 import { submitQueryForm } from "./submitQueryForm";
+import FaqAccordion from "./FaqAccordion";
 
 export {
 	Navbar,
 	submitQueryForm,
+	FaqAccordion,
 	TeamCorousel,
 	ContactUsForm,
 	QuerySubmitDialogBox,

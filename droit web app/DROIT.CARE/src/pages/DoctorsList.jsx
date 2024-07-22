@@ -42,6 +42,7 @@ const DoctorsList = () => {
 					</div>
 				</div>
 			</section>
+			<h2 className="text-2xl my-3 font-bold px-5">Find Our Experts</h2>
 			<Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
 				<TabsList className="flex items-center justify-start gap-2 px-5 bg-transparent w-full">
 					<TabsTrigger

@@ -11,7 +11,7 @@ const Navbar = () => {
 				<img src={logo} alt="logo" className="w-28 h-6" />
 			</Link>
 			<div className="flex items-center justify-end gap-4">
-				<Link to="/home" className="outline-none">
+				<Link to="/contact" className="outline-none">
 					<h2 className="text-[#1F2B5B] font-semibold flex items-center">
 						<span>LET&apos;S TALK</span>
 						<img src={externalLink} alt="link " />

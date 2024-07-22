@@ -94,6 +94,26 @@
 	background: linear-gradient(91deg, #454964, #363950);
 }
 
+/* button */
+
+.blue-button {
+	font-size: 1rem;
+	padding: 1.5rem 3rem;
+	border-radius: 9999px;
+	font-weight: 700;
+	color: white;
+	margin-top: 1.25rem;
+}
+
+.btn-small {
+	font-size: 1rem;
+	padding: 1rem 2.5rem;
+	border-radius: 9999px;
+	font-weight: 600;
+	color: white;
+	margin-top: 1.25rem;
+}
+
 .border-gradient {
 	border-radius: 50%;
 	background: linear-gradient(#bfe0fb, #bfe0fb) padding-box, linear-gradient(to right, #5fd7ed, #2369a9) border-box;
