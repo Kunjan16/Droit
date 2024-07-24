@@ -93,6 +93,7 @@ export const doctorsPaginationData = [
 
 export const doctorData = {
 	name: "Dr. Sarah Thompson",
+	type: "doctor", // doctor or nurse
 	position: "dermatologist | Mercy Hospital",
 	yoe: 28,
 	imageUrl: doctor1,
@@ -125,7 +126,7 @@ export const doctorData = {
 		{
 			title: "Skin Cancer Screening",
 			description:
-				" Expert in early detection and treatment of skin cancer, offering advanced surgical and non-surgical options to ensure optimal care.",
+				"Expert in early detection and treatment of skin cancer, offering advanced surgical and non-surgical options to ensure optimal care.",
 		},
 	],
 	faq: [

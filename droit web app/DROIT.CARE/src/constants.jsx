@@ -124,14 +124,14 @@ export const homeData = {
 			description:
 				"Expert skin care from the comfort of your home. Our dermatologists offer video consultations while skilled nurses provide in-person treatments for acne, eczema, psoriasis, and more. Experience comprehensive skincare without leaving your house.",
 			img: service1,
-			url: "/contact",
+			url: "/specialties/dermatology",
 		},
 		{
 			title: "Maternity Care",
 			description:
 				"Comprehensive maternity support at your fingertips. From prenatal check-ups to postpartum care, our obstetricians guide you via video calls while our nurses provide hands-on care at home. Enjoy a safe and comfortable pregnancy journey.",
 			img: service1,
-			url: "/contact",
+			url: "/specialties/maternity",
 		},
 	],
 
@@ -235,46 +235,21 @@ export const homeData = {
 	},
 };
 
-export const HeroSectionImage = () => (
-	<div className="relative py-16 w-full">
-		<img src={polygon3} className="absolute top-0 right-28 h-10 w-10" alt="shape" />
-		<img src={polygon3} className="absolute -top-4 -right-7 h-28 w-28" alt="shape" />
-		<img src={ellipse1} className="absolute -top-12 right-16 h-4 w-4" alt="shape" />
-		<div className="w-full h-96 rounded-[26px] bg-[#393E56] relative">
-			<img src={polygon1} className="absolute top-6 left-4 h-10 w-10" alt="shape" />
-			<img src={doc1} className="absolute bottom-0 left-0 z-20" alt="doctor 1" />
-			<img src={doc2} className="absolute bottom-0 left-28 z-10" alt="doctor 2" />
-			<img src={doc3} className="absolute bottom-0 right-0 z-0" alt="doctor 3" />
-			<img src={vector1} className="absolute bottom-0 top-36 right-0 z-0 w-96" alt="doctor 3" />
-			<div className="absolute w-full h-20 rounded-full -bottom-10 z-40  bg-[#ffffffbe] flex items-center justify-between px-4 py-2 gap-2">
-				<div className="flex flex-col items-start justify-center gap-0">
-					<h4 className="text-base text-[#000A2D] font-bold tracking-widest">Satisfied Customer</h4>
-					<div className="flex items-center justify-start gap-1">
-						<div className="flex items-center justify-start gap-1">
-							{[...Array(5)].map((_, index) => (
-								<img key={index} src={star} className="h-6 w-3" alt="star svg" />
-							))}
-						</div>
-						<p>4.9/5 Review</p>
-					</div>
-				</div>
-				<div className="flex flex-1 items-center justify-between">
-					<div className="flex">
-						{[dp1, dp2, dp3].map((dp, index) => (
-							<div key={index} className={`p-[1px] ${index !== 0 ? "-ml-6" : ""} bg-white rounded-full`}>
-								<img src={dp} className="h-12 w-12" alt={`dp ${index + 1}`} />
-							</div>
-						))}
-					</div>
-					<h5 className="text-3xl font-extrabold">180</h5>
-					<div className="blue-gradient p-2 rounded-full">
-						<img src={plus} className="h-4 w-4" alt="plus icon" />
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-);
+export const maternityFAQs = [
+	{ question: "What is prenatal care?", answer: "Prenatal care involves medical checkups and screenings during pregnancy." },
+	{ question: "What are the signs of labor?", answer: "Signs of labor include contractions, water breaking, and back pain." },
+	{ question: "How to prepare for delivery?", answer: "Preparation includes packing a hospital bag and knowing the route to the hospital." },
+	{ question: "What is postpartum care?", answer: "Postpartum care involves recovery and health checkups after childbirth." },
+	{ question: "What are common pregnancy symptoms?", answer: "Common symptoms include nausea, fatigue, and frequent urination." },
+];
+
+export const dermatologyFAQs = [
+	{ question: "What is acne?", answer: "Acne is a skin condition that occurs when hair follicles are clogged with oil and dead skin cells." },
+	{ question: "How to treat eczema?", answer: "Eczema can be treated with moisturizers, topical steroids, and avoiding irritants." },
+	{ question: "What are skin cancer symptoms?", answer: "Symptoms include new or changing moles, growths, or lesions." },
+	{ question: "How to prevent sunburn?", answer: "Prevent sunburn by wearing sunscreen, protective clothing, and avoiding peak sun hours." },
+	{ question: "What is psoriasis?", answer: "Psoriasis is a chronic skin condition that causes red, scaly patches on the skin." },
+];
 
 export const SpecialtiesData = {
 	corouselData: [
@@ -386,7 +361,7 @@ export const SpecialtiesData = {
 			],
 		},
 
-		maternitycare: {
+		maternity: {
 			heroSection: {
 				heading: "Maa: Comprehensive Maternity Care for Motherhood",
 				description: "Expert prenatal and postnatal support, delivered with compassion in the comfort of your home",
@@ -584,3 +559,46 @@ export const aboutUsData = {
 		],
 	},
 };
+
+export const HeroSectionImage = () => (
+	<div className="relative py-16 md:py-0 mx-auto max-w-md w-full">
+		<img src={polygon3} className="absolute md:hidden top-0 right-28 h-10 w-10" alt="shape" />
+		<img src={polygon3} className="absolute md:hidden  -top-4 -right-7 h-28 w-28" alt="shape" />
+		<img src={ellipse1} className="absolute md:hidden -top-12 right-16 h-4 w-4" alt="shape" />
+		<div className="w-full h-96 rounded-[26px] bg-[#393E56] relative">
+			<img src={polygon1} className="absolute top-6 left-4 h-10 w-10" alt="shape" />
+			<img src={doc1} className="absolute bottom-0 left-0 z-20" alt="doctor 1" />
+			<img src={doc2} className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10" alt="doctor 2" />
+			<img src={doc3} className="absolute bottom-0 right-0 z-0" alt="doctor 3" />
+			<img src={vector1} className="absolute bottom-0 top-36 right-0 z-0 w-96" alt="doctor 3" />
+			<div className="absolute w-full h-20 rounded-full -bottom-10 z-40  bg-[#ffffffbe] flex items-center justify-between px-3 py-2 gap-0">
+				<div className="flex flex-col items-start  justify-center gap-0">
+					<h4 className="text-base text-[#000A2D] tracking-tight font-medium">Satisfied Customer</h4>
+					<div className="flex items-center justify-start gap-2">
+						<div className="flex items-center justify-start gap-0">
+							{[...Array(5)].map((_, index) => (
+								<img key={index} src={star} className="h-6 w-3" alt="star svg" />
+							))}
+						</div>
+						<p>
+							4.9/5 <span className="sm:inline-block hidden">Review</span>
+						</p>
+					</div>
+				</div>
+				<div className="flex  items-center gap-3 justify-between">
+					<div className="flex gap-1">
+						{[dp1, dp2, dp3].map((dp, index) => (
+							<div key={index} className={`p-[1px] ${index !== 0 ? "-ml-6" : ""} bg-white rounded-full`}>
+								<img src={dp} className="h-12 w-12" alt={`dp ${index + 1}`} />
+							</div>
+						))}
+					</div>
+					<h5 className="text-3xl sm:visible block font-extrabold">180</h5>
+					<div className="blue-gradient sm:block hidden p-2 rounded-full">
+						<img src={plus} className="h-4 w-4" alt="plus icon" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+);

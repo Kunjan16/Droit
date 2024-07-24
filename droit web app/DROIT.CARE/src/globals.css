@@ -90,6 +90,15 @@
 .blue-gradient {
 	background: linear-gradient(91deg, #5fd7ed, #2369a9);
 }
+
+.bg-transparent {
+	background: transparent;
+}
+
+.bg-gradient {
+	background: linear-gradient(91deg, #5fd7ed, #2369a9);
+}
+
 .purple-gradient {
 	background: linear-gradient(91deg, #454964, #363950);
 }
@@ -182,4 +191,83 @@
 			}
 		}
 	}
+}
+
+/* !! faqcards */
+
+.questionCard {
+	perspective: 1000px;
+	transition: transform 0.6s;
+	transform-style: preserve-3d;
+}
+
+.questionCard.flip {
+	transform: rotateY(180deg);
+}
+
+.card-inner {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	text-align: center;
+	transition: transform 0.6s;
+	transform-style: preserve-3d;
+}
+
+.card-front,
+.card-back {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	backface-visibility: hidden;
+}
+
+.card-back {
+	transform: rotateY(180deg);
+}
+
+.bg-custom-dark-blue {
+	background-color: #1e2235;
+}
+
+.text-custom-light-blue {
+	color: #00bfff;
+}
+
+@keyframes flipOut {
+	from {
+		transform: rotateX(0deg);
+		opacity: 1;
+	}
+	to {
+		transform: rotateX(-90deg);
+		opacity: 0;
+	}
+}
+
+@keyframes flipIn {
+	from {
+		transform: rotateX(90deg);
+		opacity: 0;
+	}
+	to {
+		transform: rotateX(0deg);
+		opacity: 1;
+	}
+}
+
+.animate-flip-out {
+	animation: flipOut 0.3s forwards;
+}
+
+.animate-flip-in {
+	animation: flipIn 0.3s forwards;
+}
+
+.bg-custom-dark-blue {
+	background-color: #1e2235;
+}
+
+.text-custom-light-blue {
+	color: #00bfff;
 }

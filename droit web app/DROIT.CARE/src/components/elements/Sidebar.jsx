@@ -37,11 +37,18 @@ const Sidebar = () => {
 							</NavLink>
 						</SheetClose>
 						<SheetClose asChild>
-							<NavLink to="/specialties/maternitycare">
+							<NavLink to="/specialties/maternity">
 								<li className="text-base font-normal">Maternity Care</li>
 							</NavLink>
 						</SheetClose>
 					</ul>
+
+					<Separator className="my-2 w-full  bg-[#1F2B5B] h-[1.5px]  mx-auto" />
+					<SheetClose asChild>
+						<NavLink to="/doctors" className="text-xl font-bold">
+							Doctors
+						</NavLink>
+					</SheetClose>
 					<Separator className="my-2 w-full  bg-[#1F2B5B] h-[1.5px]  mx-auto" />
 					<SheetClose asChild>
 						<NavLink to="/testinomials" className="text-xl font-bold">

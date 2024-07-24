@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import {
 	About,
 	AddBlog,
+	AddDoctors,
 	Contact,
 	DoctorDetails,
 	DoctorsList,
@@ -39,6 +40,7 @@ function App() {
 						<Route path="/testinomials" element={<Testinomials />} />
 						{/*!! secured routes  */}
 						<Route path="/blog/new" element={<AddBlog />} />
+						<Route path="/doctor/new" element={<AddDoctors />} />
 					</Routes>
 					<Footer />
 				</BrowserRouter>

@@ -3,24 +3,47 @@ import { Link } from "react-router-dom";
 import { OurPartnersCorousel, QuestionCardList } from ".";
 import { Button } from "../ui/button";
 import { doc5, ellipse3, ellipse4, star2, vector4 } from "@/assets/images";
+import { useState } from "react";
 
-const ServiceFinder = ({ isFAQsHOWN = true, partnerShown = false }) => {
+const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown = false }) => {
+	const [page, setPage] = useState("maternity");
+
+	const handleButtonClick = (value) => {
+		setPage(value);
+	};
+
 	return (
-		<section className="px-5 purple-gradient relative  py-12 w-full">
+		<section className="px-5 purple-gradient relative py-12 w-full">
 			{isFAQsHOWN && (
 				<>
 					<img src={vector4} alt="vector 5" className="absolute top-0 left-0 rotate-180" />
-					<img src={vector4} alt="vector 5" className="absolute bottom-0 right-0 " />
+					<img src={vector4} alt="vector 5" className="absolute bottom-0 right-0" />
 					<h2 className="text-center text-balance text-3xl font-bold text-white">Find the Right Service for You</h2>
 					<p className="text-balance w-11/12 mx-auto text-sm font-normal text-center text-white my-4">
 						Discover Your Ideal Healthcare Service with Our Recommendation Tool.
 					</p>
-					<QuestionCardList />
+					{currentPage !== "maternity" && currentPage !== "dermatology" && (
+						<div className="flex relative z-40 items-center justify-center gap-6 mx-auto w-full text-white">
+							<button
+								className={`${page === "maternity" ? "bg-gradient" : "bg-transparent"}  text-base font-bold px-4 py-2 rounded-xl`}
+								onClick={() => handleButtonClick("maternity")}
+							>
+								Maternity
+							</button>
+							<button
+								className={`${page === "dermatology" ? "bg-gradient" : "bg-transparent"} text-base font-bold px-4 py-2 rounded-xl`}
+								onClick={() => handleButtonClick("dermatology")}
+							>
+								Dermatology
+							</button>
+						</div>
+					)}
+					<QuestionCardList service={page} selectedService={page} />
 				</>
 			)}
 			{partnerShown && (
 				<section className="w-full pb-12 relative">
-					<h2 className="my-4 px-5 text-3xl font-bold text-white text-center ">Our Partners</h2>
+					<h2 className="my-4 px-5 text-3xl font-bold text-white text-center">Our Partners</h2>
 					<p className="text-base text-white mb-6 px-5 text-center text-balance font-normal">
 						We are proud to collaborate with a network of partners, including hospitals, research institutions, and community
 						organizations.

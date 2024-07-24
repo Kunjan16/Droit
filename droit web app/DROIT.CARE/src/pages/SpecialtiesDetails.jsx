@@ -28,7 +28,7 @@ const SpecialtiesDetails = () => {
 					{SpecialtiesData?.services[params?.service]?.whyChooseTherapy?.cards?.map((data) => {
 						return (
 							<div key={data?.title} className="flex items-center justify-start w-full flex-col gap-4">
-								<div className="flex items-center justify-start w-full gap-5 w-full">
+								<div className="flex items-center justify-start w-full gap-5 ">
 									<img src={data?.img} alt={data?.title} className="h-16 w-16" />
 									<h3 className="text-xl uppercase font-bold">{data?.title}</h3>
 								</div>
@@ -56,7 +56,7 @@ const SpecialtiesDetails = () => {
 				</p>
 				<OurPartnersCorousel />
 			</section>
-			<ServiceFinder />
+			<ServiceFinder currentPage={params?.service} />
 		</main>
 	);
 };

@@ -4,7 +4,7 @@ import { doc4, vector2, vector3, women1, women2, polygon2 } from "@/assets/image
 
 const HowDroitWorksBanner = ({ images }) => {
 	return (
-		<div className="relative pt-6 w-full flex items-center justify-center overflow-hidden">
+		<div className="relative pt-6 mx-auto w-full flex items-center justify-center overflow-hidden max-w-md">
 			<div className="p-[4px] rounded-full bg-white absolute top-28 left-2 z-30">
 				<img src={images?.img1} alt="woman 1" className="h-24 w-24" />
 			</div>

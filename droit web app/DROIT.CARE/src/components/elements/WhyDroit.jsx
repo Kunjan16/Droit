@@ -13,7 +13,7 @@ const WhyDroit = () => {
 				We provide daily in-home visits by a qualified nurse or midwife, online consultations with expert doctors and dietitians, lactation
 				support, a postpartum wellness program, and a holistic recovery program for new moms.
 			</p>
-			<article className="py-10 flex flex-col items-center justify-center gap-6">
+			<article className="py-10 flex flex-wrap w-full items-center justify-center gap-6">
 				{homeData?.whyDroitData?.data?.map((data) => (
 					<WhyDroitCard data={data} key={data?.title} />
 				))}
@@ -37,8 +37,8 @@ export default WhyDroit;
 
 const WhyDroitCard = ({ data }) => {
 	return (
-		<Card className="w-full">
-			<CardHeader className="flex items-start gap-5 flex-row justify-center">
+		<Card className=" max-w-sm">
+			<CardHeader className="flex items-start gap-5 flex-row justify-center lg:flex-col">
 				<img src={data?.img} className="w-16" alt="icon" />
 				<section className="">
 					<CardTitle className="text-lg font-bold text-black leading-3 mb-3">{data?.title}</CardTitle>
