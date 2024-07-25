@@ -2,7 +2,7 @@
 import { GalleryCorousel } from "@/components/elements";
 import { ResourcesData } from "@/constants";
 import { resourcesPaginationData } from "@/assets/resource";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { arrowLink, arrowright } from "@/assets/images";
@@ -12,6 +12,7 @@ const Resource = () => {
 	const itemsPerPage = 6;
 	const [currentPage, setCurrentPage] = useState(1);
 	const [activeTab, setActiveTab] = useState("all");
+	const sectionRef = useRef(null);
 
 	const filteredData = useMemo(() => {
 		if (activeTab === "all") return resourcesPaginationData;
@@ -34,10 +35,16 @@ const Resource = () => {
 		setCurrentPage(1);
 	};
 
+	useEffect(() => {
+		if (sectionRef.current) {
+			sectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+		}
+	}, [currentPage]);
+
 	return (
 		<main className="w-full">
 			<GalleryCorousel data={ResourcesData.corouselData} />
-			<Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
+			<Tabs value={activeTab} ref={sectionRef} onValueChange={handleTabChange} className="w-full">
 				<TabsList className="grid bg-transparent w-full grid-cols-4">
 					<TabsTrigger
 						className="text-base font-semibold data-[state=active]:whitespace-break-spaces whitespace-break-spaces data-[state=active]:bg-transparent data-[state=active]:shadow-none  data-[state=active]:underline "

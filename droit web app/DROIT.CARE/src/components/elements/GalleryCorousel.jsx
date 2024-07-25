@@ -55,9 +55,7 @@ const GalleryCarousel = ({ data }) => {
 									<h2 className="text-3xl text-left font-bold text-white">{item?.heading || ""}</h2>
 									<p className="text-white text-base font-medium mt-2">{item?.description || ""}</p>
 									<Link to={item?.btnUrl || "/"}>
-										<button className="mt-4 text-base font-bold px-4 py-2 blue-gradient text-white rounded-full">
-											{item?.btnText || "Discover Our Specialties"}
-										</button>
+										<button className="mt-4 btn-small blue-gradient">{item?.btnText || "Discover Our Specialties"}</button>
 									</Link>
 								</CardContent>
 							</Card>

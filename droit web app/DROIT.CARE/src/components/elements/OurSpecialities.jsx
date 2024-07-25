@@ -42,11 +42,7 @@ const Specialities = ({ data, isOpen, onToggle }) => {
 			</AccordionTrigger>
 			<AccordionContent className={`transition-all duration-500 ${isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0 overflow-hidden"}`}>
 				<Link to={data?.url}>
-					<Button
-						className={`mt-4 transition-opacity duration-1000 rounded-3xl px-9 text-base font-bold py-6 blue-gradient ${
-							isOpen ? "opacity-100" : "opacity-0"
-						}`}
-					>
+					<Button className={`blue-button transition-opacity duration-1000 blue-gradient ${isOpen ? "opacity-100" : "opacity-0"}`}>
 						Know More
 					</Button>
 				</Link>

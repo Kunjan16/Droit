@@ -1,15 +1,13 @@
 import { SpecialtiesData } from "@/constants";
 import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
 import { Card } from "../ui/card";
-import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { vector5 } from "@/assets/images";
 
 const OurPartnersCorousel = () => {
 	const [api, setApi] = useState(null);
-	const [current, setCurrent] = useState(0);
+	const [current, setCurrent] = useState(1);
 	const [count, setCount] = useState(0);
-	const params = useParams();
 
 	useEffect(() => {
 		if (!api) {
@@ -17,7 +15,7 @@ const OurPartnersCorousel = () => {
 		}
 
 		setCount(api.scrollSnapList().length);
-		api.scrollTo(Math.floor(SpecialtiesData?.services[params?.service]?.servicesIncluded?.length / 2));
+		api.scrollTo(1);
 		setCurrent(api.selectedScrollSnap() + 1);
 
 		api.on("select", () => {
@@ -28,17 +26,17 @@ const OurPartnersCorousel = () => {
 	return (
 		<div>
 			<Carousel setApi={setApi} className="w-full">
-				<CarouselContent className="w-[94%] mx-auto">
+				<CarouselContent className="w-[90%] mx-auto last:mr-7">
 					{SpecialtiesData?.services?.ourPartnersCards?.map((data, index) => (
 						<CarouselItem key={index} className="w-full">
-							<Card className="border-none bg-transparent relative shadow-none w-full flex flex-row items-center justify-start gap-1 pt-1 pr-1 pl-3 rounded-xl bg-[#5FD7ED]">
+							<Card className="border-none bg-transparent relative shadow-none w-full flex flex-row items-end justify-start gap-1 pt-3 pr-1 pl-3 rounded-xl bg-[#5FD7ED]">
 								<div className="flex text-left items-center justify-start flex-col gap-1 w-4/6">
 									<h2 className="text-left w-full text-xl font-semibold">{data?.name || ""}</h2>
 
 									<h4 className="text-left w-full font-medium text-[#0000007a]">{data?.position || ""}</h4>
 									<div className="flex items-start w-full justify-start gap-2">
-										<img src={vector5} alt="vector quotes images" className="w-6" />
-										<img src={vector5} alt="vector quotes images" className="w-6" />
+										<img src={vector5} alt="vector quotes images" className="w-4" />
+										<img src={vector5} alt="vector quotes images" className="w-4" />
 									</div>
 									<p className="text-sm font-normal">{data?.description || ""}</p>
 								</div>

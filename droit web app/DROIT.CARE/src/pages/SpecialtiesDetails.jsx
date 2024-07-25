@@ -1,10 +1,15 @@
 import { polygon3 } from "@/assets/images";
 import { HealthServiceCallout, HowDroitWorksBanner, OurPartnersCorousel, ServiceFinder, ServicesIncluded } from "@/components/elements";
 import { SpecialtiesData } from "@/constants";
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 
 const SpecialtiesDetails = () => {
 	const params = useParams();
+
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, []);
 
 	return (
 		<main className="">
@@ -18,7 +23,7 @@ const SpecialtiesDetails = () => {
 				</div>
 			</HealthServiceCallout>
 			<HealthServiceCallout btnShow={false} data={SpecialtiesData?.services[params?.service]?.serviceDetailsData}>
-				{<HowDroitWorksBanner images={SpecialtiesData?.services[params?.service]?.serviceDetailsData?.images} />}
+				{<HowDroitWorksBanner page="specialties" image={SpecialtiesData?.services[params?.service]?.serviceDetailsData?.img} />}
 			</HealthServiceCallout>
 			<section className="w-full py-12 bg-[#1F2B5B] text-white">
 				<h2 className="text-3xl font-bold text-center text-balance ">
@@ -28,7 +33,7 @@ const SpecialtiesDetails = () => {
 					{SpecialtiesData?.services[params?.service]?.whyChooseTherapy?.cards?.map((data) => {
 						return (
 							<div key={data?.title} className="flex items-center justify-start w-full flex-col gap-4">
-								<div className="flex items-center justify-start w-full gap-5 w-full">
+								<div className="flex items-center justify-start w-full gap-5 ">
 									<img src={data?.img} alt={data?.title} className="h-16 w-16" />
 									<h3 className="text-xl uppercase font-bold">{data?.title}</h3>
 								</div>
@@ -40,7 +45,7 @@ const SpecialtiesDetails = () => {
 			</section>
 			<section className="py-16 w-full relative">
 				<h2 className="my-10 text-3xl font-bold text-center ">Services Included</h2>
-				<ServicesIncluded />
+				<ServicesIncluded params={params} />
 				<Link to="/contact">
 					<button className="my-12 mx-auto block rounded-full blue-gradient relative z-40 py-4 text-white px-16 text-xl font-bold">
 						Book Now
@@ -56,7 +61,7 @@ const SpecialtiesDetails = () => {
 				</p>
 				<OurPartnersCorousel />
 			</section>
-			<ServiceFinder />
+			<ServiceFinder currentPage={params?.service} />
 		</main>
 	);
 };
