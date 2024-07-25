@@ -2,11 +2,11 @@
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HealthServiceCallout, HowDroitWorksBanner } from "@/components/elements";
 
-const HowDroitWorks = ({ homeData }) => {
+const HowDroitWorks = ({ homeData, page }) => {
 	return (
 		<>
 			<HealthServiceCallout data={homeData.howDroitWorks}>
-				{<HowDroitWorksBanner images={homeData?.howDroitWorks?.images} />}
+				{<HowDroitWorksBanner images={homeData?.howDroitWorks?.images} page={page} />}
 			</HealthServiceCallout>
 			<section className="flex flex-col px-5 flex-wrap items-center justify-start gap-5">
 				{homeData?.droitCardData.map((data) => (

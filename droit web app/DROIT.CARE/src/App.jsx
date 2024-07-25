@@ -16,11 +16,12 @@ import {
 import { Footer, Navbar, SearchBar, Sidebar } from "@/components/elements";
 import { Sheet } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
+import { IoLogoWhatsapp } from "react-icons/io";
 
 function App() {
 	return (
 		// <main className="sm:max-w-md w-full wrapper mx-auto overflow-hidden">
-		<main className="w-full wrapper mx-auto overflow-hidden">
+		<main className="w-full wrapper mx-auto relative overflow-hidden">
 			<Sheet>
 				<BrowserRouter>
 					<Navbar />
@@ -45,6 +46,14 @@ function App() {
 					<Footer />
 				</BrowserRouter>
 			</Sheet>
+			<aside
+				className="h-16 w-16 cursor-pointer flex items-center justify-center rounded-full fixed z-50 bottom-5 right-5 bg-[#128c7e]"
+				onClick={() => {
+					window.open("https://wa.me/+919880891675?text=connect%20on%20whatsapp", "_blank");
+				}}
+			>
+				<IoLogoWhatsapp className="text-3xl text-white" />
+			</aside>
 		</main>
 	);
 }

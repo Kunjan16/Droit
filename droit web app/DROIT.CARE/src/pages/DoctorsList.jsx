@@ -1,4 +1,4 @@
-import { buildingbg, doc7, ellipse1, vector1 } from "@/assets/images";
+import { doctorPage1, ellipse1 } from "@/assets/images";
 import { doctorsPaginationData } from "@/assets/doctors";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -34,11 +34,7 @@ const DoctorsList = () => {
 
 					<div className="relative mt-5 w-full">
 						<img src={ellipse1} alt="polygon2" className="absolute -top-7 right-6" />
-						<img src={buildingbg} alt="doctor group" className="w-full" />
-						<div className="absolute bottom-0 right-0">
-							<img src={doc7} alt="doctor" />
-							<img src={vector1} alt="polygon2" className=" absolute bottom-16 right-12 w-44" />
-						</div>
+						<img src={doctorPage1} alt="doctor group" className="w-full" />
 					</div>
 				</div>
 			</section>

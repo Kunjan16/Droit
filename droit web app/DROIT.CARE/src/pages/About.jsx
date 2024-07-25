@@ -1,4 +1,4 @@
-import { docgroup, ellipse1, polygon1, polygon3, vector1 } from "@/assets/images";
+import { aboutUs1, ellipse1, polygon3 } from "@/assets/images";
 import { HowDroitWorks, OurMission, ServiceFinder, TeamCorousel } from "@/components/elements";
 import { aboutUsData } from "@/constants";
 import { Link } from "react-router-dom";
@@ -7,21 +7,18 @@ const About = () => {
 	return (
 		<main className="w-full">
 			<section className="w-full px-5 mb-12">
-				<div className="w-full bg-[#393E56] rounded-3xl px-6 pt-12 text-white">
-					<h1 className="text-4xl w-11/12 text-balance font-bold ">Caring for Your Health, Every Step of the Way</h1>
-					<p className="text-lg font-medium mt-5 w-9/12">Dedicated to Providing Compassionate, Patient-Centered Healthcare</p>
-					<Link to="/contact">
-						<button className="mt-5 rounded-full py-4 px-12 text-base blue-gradient">Learn More</button>
+				<div className="w-full bg-[#393E56] rounded-3xl pt-12 text-white">
+					<h1 className="text-4xl w-11/12 px-5 text-balance font-bold ">Caring for Your Health, Every Step of the Way</h1>
+					<p className="text-lg font-medium px-5 mt-5 w-9/12">Dedicated to Providing Compassionate, Patient-Centered Healthcare</p>
+					<Link to="/contact" className="px-5">
+						<button className="mt-6 rounded-full py-4 px-12 text-base blue-gradient">Learn More</button>
 					</Link>
-					<div className="relative mt-5 w-full">
-						<img src={polygon1} alt="polygon2" className="absolute -top-12 right-20" />
-						<img src={vector1} alt="polygon2" className="absolute top-16 w-full scale-x-110 -left-3" />
-						<img src={ellipse1} alt="polygon2" className="absolute -top-36 right-2" />
-						<img src={docgroup} alt="doctor group" className="w-full" />
+					<div className="relative mt-5 w-full ">
+						<img src={aboutUs1} alt="about us" className="w-full" />
 					</div>
 				</div>
 			</section>
-			<HowDroitWorks homeData={aboutUsData} />
+			<HowDroitWorks page="about" homeData={aboutUsData} />
 			<OurMission />
 			<section className="leadershipTeam w-full px-5 py-12 relative">
 				<img src={ellipse1} alt="circle svg" className="absolute top-12 right-12" />

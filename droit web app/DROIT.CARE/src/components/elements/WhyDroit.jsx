@@ -2,10 +2,11 @@
 import { polygon2, ellipse1 } from "@/assets/images";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { homeData } from "@/constants";
+import { ServicesIncluded } from ".";
 
 const WhyDroit = () => {
 	return (
-		<section className="px-5 pt-24 relative">
+		<section className="px-5 pt-24 relative w-full">
 			<img src={polygon2} alt="polygon shape" className="absolute h-28 w-28 top-10 -left-2 z-10" />
 			<img src={ellipse1} alt="polygon shape" className="absolute h-4 w-4 top-5 left-24 z-10" />
 			<h2 className="text-3xl font-bold mb-6 relative z-20">Why Choose Droit?</h2>
@@ -18,7 +19,8 @@ const WhyDroit = () => {
 					<WhyDroitCard data={data} key={data?.title} />
 				))}
 			</article>
-			<div className="w-full text-nowrap h-72 my-4 overflow-hidden py-4">
+			<ServicesIncluded page="home" />
+			{/* <div className="w-full text-nowrap h-72 my-4 overflow-hidden py-4">
 				<article className="w-2/5 overflow-hidden h-full object-cover -ml-20 inline-block  mx-2">
 					<img src={homeData?.whyDroitData?.img[1]} alt="doctor 1" className="w-full h-full" />
 				</article>
@@ -28,7 +30,7 @@ const WhyDroit = () => {
 				<article className=" w-2/5 h-full inline-block  mx-2 object-cover">
 					<img src={homeData?.whyDroitData?.img[2]} alt="doctor 3" className="w-full h-full" />
 				</article>
-			</div>
+			</div> */}
 		</section>
 	);
 };

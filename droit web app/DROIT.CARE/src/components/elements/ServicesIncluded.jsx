@@ -1,15 +1,14 @@
 /* eslint-disable no-unused-vars */
-import { SpecialtiesData } from "@/constants";
+/* eslint-disable react/prop-types */
+import { homeData, SpecialtiesData } from "@/constants";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
 import { Card } from "../ui/card";
 
-const ServicesIncluded = () => {
+const ServicesIncluded = ({ params, page = "specialties" }) => {
 	const [api, setApi] = useState(null);
-	// const [current, setCurrent] = useState(0);
-	const [count, setCount] = useState(0);
-	const params = useParams();
+	const [count, setCount] = useState(1);
+	const [current, setCurrent] = useState(1);
 
 	useEffect(() => {
 		if (!api) {
@@ -17,36 +16,33 @@ const ServicesIncluded = () => {
 		}
 
 		setCount(api.scrollSnapList().length);
-		api.scrollTo(Math.floor(SpecialtiesData?.services[params?.service]?.servicesIncluded?.length / 2));
-		// setCurrent(api.selectedScrollSnap() + 1);
+		api.scrollTo(Math.floor(api.scrollSnapList().length / 2)); // Scroll to the center item initially
+		setCurrent(api.selectedScrollSnap() + 1);
+		setCount(api.scrollSnapList().length);
 
-		// api.on("select", () => {
-		// 	setCurrent(api.selectedScrollSnap() + 1);
-		// });
+		api.on("select", () => {
+			setCurrent(api.selectedScrollSnap() + 1);
+		});
 	}, [api]);
+
+	const data = page === "home" ? homeData?.servicesIncluded : SpecialtiesData?.services[params?.service]?.servicesIncluded;
 
 	return (
 		<div>
 			<Carousel setApi={setApi} className="w-full">
 				<CarouselContent className="w-3/4 mx-auto">
-					{SpecialtiesData?.services[params?.service]?.servicesIncluded?.map((data, index) => (
+					{data?.map((item, index) => (
 						<CarouselItem key={index} className="w-full">
 							<Card className="border-none bg-transparent relative shadow-none w-full">
-								<img src={data.img} className=" w-full" alt="vector 5" />
-								<p className="absolute uppercase bottom-6 left-10 text-white text-xl font-bold">{data?.name || ""}</p>
+								<img src={item.img} className="w-full" alt={item?.name || "service"} />
+								{page !== "home" && (
+									<p className="absolute uppercase bottom-6 left-10 text-white text-xl font-bold">{item?.name || ""}</p>
+								)}
 							</Card>
 						</CarouselItem>
 					))}
 				</CarouselContent>
 			</Carousel>
-			{/* <div className="w-full  mt-4 flex items-center justify-center gap-2">
-				{SpecialtiesData?.services[params?.service]?.servicesIncluded?.map((_, index) => (
-					<div
-						key={index}
-						className={`h-1 rounded-full transition-all duration-1000 w-6 ${current > index ? "blue-gradient" : "bg-gray-400"}`}
-					></div>
-				))}
-			</div> */}
 		</div>
 	);
 };

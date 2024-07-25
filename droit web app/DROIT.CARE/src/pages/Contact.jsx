@@ -1,7 +1,12 @@
-import { calling, contact1, emailus, locateus, office, office2 } from "@/assets/images";
+import { calling, contact1, contactUs2, emailus, locateus } from "@/assets/images";
 import { ContactUsForm } from "@/components/elements";
+import { useEffect } from "react";
 
 const Contact = () => {
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, []);
+
 	return (
 		<main>
 			<section className="px-5">
@@ -23,7 +28,7 @@ const Contact = () => {
 				<div className="my-8 w-full flex flex-col items-start justify-start gap-8">
 					<div className="flex items-center justify-start gap-5">
 						<div className="flex items-center justify-center w-16 h-16 bg-white rounded-full">
-							<img src={calling} alt="call us" className="w-10 h-10" />
+							<img src={calling} alt="call us" className="w-16 h-16" />
 						</div>
 						<div className="flex flex-col items-start justify-center gap-1">
 							<h4 className="text-lg font-bold tracking-wider">CALL US</h4>
@@ -52,9 +57,8 @@ const Contact = () => {
 					</div>
 				</div>
 			</section>
-			<section className="relative w-full my-12 px-5">
-				<img src={office} alt="" className="w-full rounded-[20px]" />
-				<img src={office2} alt="" className="absolute -bottom-16 right-10 w-44" />
+			<section className="relative w-full mt-12 px-5">
+				<img src={contactUs2} alt="" className="w-full rounded-[20px]" />
 			</section>
 			<iframe
 				src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d497698.77489487146!2d77.30124752310827!3d12.954459548453066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1721226687697!5m2!1sen!2sin"

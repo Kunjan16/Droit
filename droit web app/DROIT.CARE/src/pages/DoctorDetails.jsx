@@ -37,6 +37,10 @@ const DoctorDetails = () => {
 		}
 	}, [currentPage]);
 
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, []);
+
 	return (
 		<main className="w-full">
 			<section className="w-full mb-8 mt-4 px-5">

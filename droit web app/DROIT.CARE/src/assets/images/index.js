@@ -86,7 +86,8 @@ import leader2 from "./leader2.png";
 import team1 from "./team1.png";
 import team2 from "./team2.png";
 import team3 from "./team3.png";
-import contact1 from "./contact1.png";
+import contact1 from "./contact1.svg";
+import contactUs2 from "./contactUs2.svg";
 import calling from "./calling.svg";
 import emailus from "./emailus.svg";
 import locateus from "./locateus.svg";
@@ -101,8 +102,60 @@ import doctor5 from "./doctor5.png";
 import doctor6 from "./doctor6.png";
 import doctor7 from "./doctor7.png";
 import sthethoscope from "./sthethoscope.svg";
+// !! new images
+import Homepage1 from "./Homepage1.svg";
+import Homepage2 from "./Homepage2.svg";
+import Homepage3 from "./homepage3.svg";
+import Homepage4 from "./homepage4.svg";
+import aboutUs1 from "./homeHero.svg";
+import aboutUs2 from "./aboutUs2.svg";
+import maternity2 from "./maternity2.svg";
+import maternity3 from "./maternity3.svg";
+import maternityIcon1 from "./maternityIcon1.svg";
+import maternityIcon2 from "./maternityIcon2.svg";
+import maternityIcon3 from "./maternityIcon3.svg";
+import maternityIcon4 from "./maternityIcon4.svg";
+import dermatology2 from "./dermatology2.svg";
+import dermatology3 from "./dermatology3.svg";
+import dermatology4 from "./dermatology4.svg";
+import dermatology5 from "./dermatology5.svg";
+import dermatology6 from "./dermatology6.svg";
+import dermatologyIcon1 from "./dermatologyIcon1.svg";
+import dermatologyIcon2 from "./dermatologyIcon2.svg";
+import dermatologyIcon4 from "./dermatologyIcon4.svg";
+import doctorPage1 from "./doctorspage1.svg";
+import specialities1 from "./Specialities1.svg";
+import specialities2 from "./specialities2.svg";
+import specialities3 from "./specialities3.svg";
 
 export {
+	Homepage1,
+	Homepage2,
+	Homepage3,
+	Homepage4,
+	aboutUs1,
+	aboutUs2,
+	maternity2,
+	maternity3,
+	maternityIcon1,
+	maternityIcon2,
+	maternityIcon3,
+	maternityIcon4,
+	dermatology2,
+	dermatology3,
+	dermatology4,
+	dermatology5,
+	dermatology6,
+	dermatologyIcon1,
+	dermatologyIcon2,
+	dermatologyIcon4,
+	doctorPage1,
+	specialities1,
+	specialities2,
+	specialities3,
+	contactUs2,
+
+	// !!need to change below
 	sthethoscope,
 	doctor1,
 	doctor2,

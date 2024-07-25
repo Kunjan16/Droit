@@ -43,7 +43,7 @@ const Testinomials = () => {
 			</section>
 			<section className="w-full max-w-xl mx-auto mt-8 px-5">
 				{getCurrentTestimonials().map((testimonial, index) => (
-					<div key={index} className="bg-white rounded-lg shadow-lg p-6 relative rounded-xl mb-6">
+					<div key={index} className="bg-white shadow-lg p-6 relative rounded-xl mb-6">
 						<img src={quotes} alt="vector quotes" className="absolute top-2 left-5" />
 						<p className="text-base w-11/12 text-balance font-normal mt-4 mb-8">{testimonial.heading}</p>
 						<div className="flex items-center gap-4">

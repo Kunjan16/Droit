@@ -4,9 +4,10 @@ import { useState } from "react";
 const AddDoctors = () => {
 	const [formData, setFormData] = useState({
 		name: "",
+		type: "doctor", // default to doctor
 		position: "",
 		yoe: "",
-		imageUrl: "",
+		imageFile: null, // File object for image
 		ratings: "",
 		totalRatings: "",
 		surgeriesCount: "",
@@ -18,6 +19,7 @@ const AddDoctors = () => {
 		faq: [{ title: "", content: "" }],
 	});
 
+	const [imagePreview, setImagePreview] = useState(""); // For image preview
 	const [showConfirmation, setShowConfirmation] = useState(false);
 
 	const handleChange = (e) => {
@@ -26,6 +28,19 @@ const AddDoctors = () => {
 			...formData,
 			[name]: value,
 		});
+	};
+
+	const handleFileChange = (e) => {
+		const file = e.target.files[0];
+		setFormData({ ...formData, imageFile: file });
+
+		// Create a preview URL
+		if (file) {
+			const previewUrl = URL.createObjectURL(file);
+			setImagePreview(previewUrl);
+		} else {
+			setImagePreview("");
+		}
 	};
 
 	const handleExperienceChange = (index, e) => {
@@ -50,13 +65,34 @@ const AddDoctors = () => {
 
 	const handleSubmit = (e) => {
 		e.preventDefault();
-		console.log(formData);
+
+		// Create a FormData object for file uploads
+		const formDataToSubmit = new FormData();
+		for (const key in formData) {
+			if (Object.prototype.hasOwnProperty.call(formData, key)) {
+				if (key === "imageFile" && formData.imageFile) {
+					formDataToSubmit.append("imageFile", formData.imageFile);
+				} else {
+					formDataToSubmit.append(key, formData[key]);
+				}
+			}
+		}
+
+		// Example of sending data to an API
+		// fetch('YOUR_API_ENDPOINT', {
+		//   method: 'POST',
+		//   body: formDataToSubmit,
+		// })
+		// .then(response => response.json())
+		// .then(data => console.log(data))
+		// .catch(error => console.error('Error:', error));
+
+		console.log("Form Data:", formDataToSubmit);
 		setShowConfirmation(true); // Show confirmation screen on form submission
 	};
 
 	const handleTimeout = () => {
-		setShowConfirmation(false); // Hide confirmation screen
-		// You can add additional logic here if needed, e.g., redirecting to another page
+		setShowConfirmation(false);
 	};
 
 	return (
@@ -75,6 +111,18 @@ const AddDoctors = () => {
 								placeholder="Enter doctor's name"
 								className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
 							/>
+						</div>
+						<div>
+							<label className="block text-gray-700 text-sm font-bold mb-2">Type:</label>
+							<select
+								name="type"
+								value={formData.type}
+								onChange={handleChange}
+								className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+							>
+								<option value="doctor">Doctor</option>
+								<option value="nurse">Nurse</option>
+							</select>
 						</div>
 						<div>
 							<label className="block text-gray-700 text-sm font-bold mb-2">Position:</label>
@@ -99,15 +147,19 @@ const AddDoctors = () => {
 							/>
 						</div>
 						<div>
-							<label className="block text-gray-700 text-sm font-bold mb-2">Image URL:</label>
+							<label className="block text-gray-700 text-sm font-bold mb-2">Image:</label>
 							<input
-								type="text"
-								name="imageUrl"
-								value={formData.imageUrl}
-								onChange={handleChange}
-								placeholder="Enter image URL"
+								type="file"
+								name="imageFile"
+								accept="image/*" // Allows jpg, png, and other image formats
+								onChange={handleFileChange}
 								className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
 							/>
+							{imagePreview && (
+								<div className="mt-4">
+									<img src={imagePreview} alt="Doctor" className="max-w-full h-auto rounded-md" />
+								</div>
+							)}
 						</div>
 						<div>
 							<label className="block text-gray-700 text-sm font-bold mb-2">Ratings:</label>
@@ -170,7 +222,7 @@ const AddDoctors = () => {
 							name="professionalAffiliation"
 							value={formData.professionalAffiliation}
 							onChange={handleChange}
-							placeholder="Enter professional affiliations"
+							placeholder="Enter professional affiliation details"
 							className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline h-24"
 						/>
 					</div>
@@ -180,96 +232,75 @@ const AddDoctors = () => {
 							name="patientPhilosphy"
 							value={formData.patientPhilosphy}
 							onChange={handleChange}
-							placeholder="Enter patient philosophy"
+							placeholder="Enter patient philosophy details"
 							className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline h-24"
 						/>
 					</div>
 					<div>
-						<label className="block text-gray-700 text-sm font-bold mb-2">Experiences:</label>
-						{formData.experiences.map((exp, index) => (
-							<div key={index} className="mb-4 border p-4 rounded-md">
-								<div className="mb-2">
-									<label className="block text-gray-700 text-sm font-bold mb-1">Title:</label>
-									<input
-										type="text"
-										name="title"
-										value={exp.title}
-										onChange={(e) => handleExperienceChange(index, e)}
-										placeholder="Title"
-										className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-									/>
-								</div>
-								<div className="mb-2">
-									<label className="block text-gray-700 text-sm font-bold mb-1">Description:</label>
-									<textarea
-										name="description"
-										value={exp.description}
-										onChange={(e) => handleExperienceChange(index, e)}
-										placeholder="Description"
-										className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline h-24"
-									/>
-								</div>
+						<label className="block text-gray-700 text-sm font-bold mb-2">Experience:</label>
+						{formData.experiences.map((experience, index) => (
+							<div key={index} className="mb-4">
+								<input
+									type="text"
+									name="title"
+									value={experience.title}
+									onChange={(e) => handleExperienceChange(index, e)}
+									placeholder="Title"
+									className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline mb-2"
+								/>
+								<textarea
+									name="description"
+									value={experience.description}
+									onChange={(e) => handleExperienceChange(index, e)}
+									placeholder="Description"
+									className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline h-24"
+								/>
 							</div>
 						))}
-						<button
-							type="button"
-							onClick={addExperience}
-							className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-						>
+						<button type="button" onClick={addExperience} className="bg-blue-500 text-white px-4 py-2 rounded shadow hover:bg-blue-700">
 							Add Experience
 						</button>
 					</div>
 					<div>
 						<label className="block text-gray-700 text-sm font-bold mb-2">FAQ:</label>
-						{formData.faq.map((faq, index) => (
-							<div key={index} className="mb-4 border p-4 rounded-md">
-								<div className="mb-2">
-									<label className="block text-gray-700 text-sm font-bold mb-1">Title:</label>
-									<input
-										type="text"
-										name="title"
-										value={faq.title}
-										onChange={(e) => handleFaqChange(index, e)}
-										placeholder="Title"
-										className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-									/>
-								</div>
-								<div className="mb-2">
-									<label className="block text-gray-700 text-sm font-bold mb-1">Content:</label>
-									<textarea
-										name="content"
-										value={faq.content}
-										onChange={(e) => handleFaqChange(index, e)}
-										placeholder="Content"
-										className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline h-24"
-									/>
-								</div>
+						{formData.faq.map((faqItem, index) => (
+							<div key={index} className="mb-4">
+								<input
+									type="text"
+									name="title"
+									value={faqItem.title}
+									onChange={(e) => handleFaqChange(index, e)}
+									placeholder="Title"
+									className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline mb-2"
+								/>
+								<textarea
+									name="content"
+									value={faqItem.content}
+									onChange={(e) => handleFaqChange(index, e)}
+									placeholder="Content"
+									className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline h-24"
+								/>
 							</div>
 						))}
-						<button
-							type="button"
-							onClick={addFaq}
-							className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-						>
+						<button type="button" onClick={addFaq} className="bg-blue-500 text-white px-4 py-2 rounded shadow hover:bg-blue-700">
 							Add FAQ
 						</button>
 					</div>
 					<div className="text-center">
-						<button
-							type="submit"
-							className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-						>
-							Add Doctor
+						<button type="submit" className="bg-green-500 text-white px-6 py-2 rounded shadow hover:bg-green-700">
+							Submit
 						</button>
 					</div>
 				</form>
+				{showConfirmation && (
+					<ConfirmationScreen
+						message="Form submitted successfully!"
+						duration={2000}
+						subtitle="Doctors are added to the database"
+						onTimeout={handleTimeout}
+					/>
+				)}
 			</div>
-			{showConfirmation && (
-				<ConfirmationScreen
-					message={{ title: "Doctor Added", subtitle: "The doctor's details have been successfully added." }}
-					onTimeout={handleTimeout}
-				/>
-			)}
 		</div>
 	);
 };
