@@ -12,7 +12,18 @@ const SpecialtiesDetails = () => {
 	}, []);
 
 	return (
-		<main className="">
+		<main className="w-full">
+			<section className="w-full my-12 px-5">
+				<div className="w-full relative">
+					<h4 className="absolute px-12 text-balance top-12 left-1 text-white text-6xl font-bold">
+						{SpecialtiesData?.services[params?.service]?.topHeader?.heading}
+					</h4>
+					<p className="absolute px-12 text-balance top-28 left-1 text-white text-xl leading-6 font-medium">
+						{SpecialtiesData?.services[params?.service]?.topHeader?.para}
+					</p>
+					<img className="w-full" src={SpecialtiesData?.services[params?.service]?.topHeader?.img} alt="hero banner" />
+				</div>
+			</section>
 			<HealthServiceCallout data={SpecialtiesData?.services[params?.service]?.heroSection}>
 				<div className="w-full mb-6 mt-2">
 					<img

@@ -35,11 +35,22 @@ const Service = ({ data }) => {
 		<div className="w-full py-4 flex items-start justify-center flex-col gap-6">
 			<h2 className="text-2xl font-bold">{data?.title || ""}</h2>
 			<p className="text-base font-normal">{data?.description || ""}</p>
-			<Link to={data?.btnUrl || "/specialties"}>
-				<Button className="blue-gradient py-8 px-12 text-base font-bold rounded-full text-white" variant="secondary">
-					Know More
+			<div className="flex items-center gap-2">
+				<Button
+					onClick={() => {
+						window.open("https://wa.me/+919880891675?text=Hii", "_blank");
+					}}
+					className="blue-gradient blue-button"
+					variant="secondary"
+				>
+					Book Now
 				</Button>
-			</Link>
+				<Link to={data?.btnUrl || "/specialties"}>
+					<Button className="black-button bg-transparent border-blue-300 border-2 text-black hover:bg-transparent" variant="primary">
+						Know More
+					</Button>
+				</Link>
+			</div>
 			<div className={`w-full py-6 relative`}>
 				<img src={data?.img || specialtiesimg2} alt="dermatology" className="w-full object-cover" />
 			</div>

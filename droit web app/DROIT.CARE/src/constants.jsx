@@ -52,14 +52,17 @@ import {
 	maternityIcon3,
 	maternityIcon4,
 	maternity3,
+	dermatologyIcon3,
+	dermatology1,
+	maternity1,
 } from "@/assets/images";
 
 export const homeData = {
 	heroSection: {
 		heading: "Your Wellness, Our Priority - Expert Care at Your Doorstep",
 		description: "Expert Care, Anytime, Anywhere. Your Journey to Better Health Starts Here.",
-		btnText: "Book Now",
-		btnAction: "/contact",
+		btnText: "Explore Specialties",
+		btnAction: "/specialities",
 	},
 	howDroitWorks: {
 		heading: "Your Droit Care Journey",
@@ -274,24 +277,28 @@ export const SpecialtiesData = {
 			heading: "Specialised Care, Delivered to You",
 			description: "Expert Maternity and Dermatology Services in the Comfort of Your Home",
 			btnUrl: "/contact",
+			btnText: "Book Appointment",
 			img: specialities1,
 		},
 		{
 			heading: "Specialised Care, Delivered to You",
 			description: "Expert Maternity and Dermatology Services in the Comfort of Your Home",
 			btnUrl: "/contact",
+			btnText: "Book Appointment",
 			img: specialities1,
 		},
 		{
 			heading: "Specialised Care, Delivered to You",
 			description: "Expert Maternity and Dermatology Services in the Comfort of Your Home",
 			btnUrl: "/contact",
+			btnText: "Book Appointment",
 			img: specialities1,
 		},
 		{
 			heading: "Specialised Care, Delivered to You",
 			description: "Expert Maternity and Dermatology Services in the Comfort of Your Home",
 			btnUrl: "/contact",
+			btnText: "Book Appointment",
 			img: specialities1,
 		},
 	],
@@ -307,12 +314,17 @@ export const SpecialtiesData = {
 			title: "Maternity Care",
 			description:
 				"From prenatal care to postpartum support, Droit Care offers compassionate care for expectant mothers. Our services include prenatal screenings, labor and delivery support, breastfeeding assistance, and educational classes. We prioritize your comfort and safety throughout every stage of your pregnancy journey.",
-			btnUrl: "/specialties/maternitycare",
+			btnUrl: "/specialties/maternity",
 			img: specialities3,
 		},
 	],
 	services: {
 		dermatology: {
+			topHeader: {
+				heading: "SHINE",
+				para: "From acne treatments to advanced skin therapies",
+				img: dermatology1,
+			},
 			heroSection: {
 				heading: "Shine: Expert Skin Care at Your Doorstep",
 				description:
@@ -346,7 +358,7 @@ export const SpecialtiesData = {
 						title: "Verified, Skilled Nurses",
 						description:
 							"Rest easy knowing that all our in-home treatments are performed by thoroughly vetted, highly trained nurses. They bring clinical expertise right to your doorstep, ensuring safe and effective care",
-						img: dermatologyIcon2,
+						img: dermatologyIcon3,
 					},
 					{
 						title: "Comprehensive",
@@ -373,6 +385,11 @@ export const SpecialtiesData = {
 		},
 
 		maternity: {
+			topHeader: {
+				heading: "SHINE",
+				para: "Comprehensive Maternity Care for Motherhood",
+				img: maternity1,
+			},
 			heroSection: {
 				heading: "Maa: Comprehensive Maternity Care for Motherhood",
 				description: "Expert prenatal and postnatal support, delivered with compassion in the comfort of your home",

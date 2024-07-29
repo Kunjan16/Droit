@@ -49,7 +49,7 @@ function App() {
 			<aside
 				className="h-16 w-16 cursor-pointer flex items-center justify-center rounded-full fixed z-50 bottom-5 right-5 bg-[#128c7e]"
 				onClick={() => {
-					window.open("https://wa.me/+919880891675?text=connect%20on%20whatsapp", "_blank");
+					window.open("https://wa.me/+919880891675?text=Hii", "_blank");
 				}}
 			>
 				<IoLogoWhatsapp className="text-3xl text-white" />

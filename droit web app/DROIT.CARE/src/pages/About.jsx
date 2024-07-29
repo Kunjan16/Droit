@@ -11,7 +11,7 @@ const About = () => {
 					<h1 className="text-4xl w-11/12 px-5 text-balance font-bold ">Caring for Your Health, Every Step of the Way</h1>
 					<p className="text-lg font-medium px-5 mt-5 w-9/12">Dedicated to Providing Compassionate, Patient-Centered Healthcare</p>
 					<Link to="/contact" className="px-5">
-						<button className="mt-6 rounded-full py-4 px-12 text-base blue-gradient">Learn More</button>
+						<button className="mt-6 rounded-full py-4 px-12 text-base blue-gradient">Explore Specailties</button>
 					</Link>
 					<div className="relative mt-5 w-full ">
 						<img src={aboutUs1} alt="about us" className="w-full" />

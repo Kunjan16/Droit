@@ -107,14 +107,17 @@ import Homepage1 from "./Homepage1.svg";
 import Homepage2 from "./Homepage2.svg";
 import Homepage3 from "./homepage3.svg";
 import Homepage4 from "./homepage4.svg";
+import Homepage5 from "./homepage5.svg";
 import aboutUs1 from "./homeHero.svg";
 import aboutUs2 from "./aboutUs2.svg";
+import maternity1 from "./maternity1.svg";
 import maternity2 from "./maternity2.svg";
 import maternity3 from "./maternity3.svg";
 import maternityIcon1 from "./maternityIcon1.svg";
 import maternityIcon2 from "./maternityIcon2.svg";
 import maternityIcon3 from "./maternityIcon3.svg";
 import maternityIcon4 from "./maternityIcon4.svg";
+import dermatology1 from "./dermatology1.svg";
 import dermatology2 from "./dermatology2.svg";
 import dermatology3 from "./dermatology3.svg";
 import dermatology4 from "./dermatology4.svg";
@@ -122,6 +125,7 @@ import dermatology5 from "./dermatology5.svg";
 import dermatology6 from "./dermatology6.svg";
 import dermatologyIcon1 from "./dermatologyIcon1.svg";
 import dermatologyIcon2 from "./dermatologyIcon2.svg";
+import dermatologyIcon3 from "./dermatologyIcon3.svg";
 import dermatologyIcon4 from "./dermatologyIcon4.svg";
 import doctorPage1 from "./doctorspage1.svg";
 import specialities1 from "./Specialities1.svg";
@@ -133,14 +137,17 @@ export {
 	Homepage2,
 	Homepage3,
 	Homepage4,
+	Homepage5,
 	aboutUs1,
 	aboutUs2,
+	maternity1,
 	maternity2,
 	maternity3,
 	maternityIcon1,
 	maternityIcon2,
 	maternityIcon3,
 	maternityIcon4,
+	dermatology1,
 	dermatology2,
 	dermatology3,
 	dermatology4,
@@ -148,6 +155,7 @@ export {
 	dermatology6,
 	dermatologyIcon1,
 	dermatologyIcon2,
+	dermatologyIcon3,
 	dermatologyIcon4,
 	doctorPage1,
 	specialities1,

@@ -57,7 +57,14 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 					Book your first consultation today and discover the convenience of expert care at home.
 				</p>
 				<Link to="/contact">
-					<Button className="blue-gradient px-12 mt-8 text-lg font-bold rounded-full py-6">Book Now</Button>
+					<Button
+						onClick={() => {
+							window.open("https://wa.me/+919880891675?text=Hii", "_blank");
+						}}
+						className="blue-gradient relative z-40 px-12 mt-8 text-lg font-bold rounded-full py-6"
+					>
+						Book Now
+					</Button>
 				</Link>
 				<img src={star2} alt="star" className="absolute bottom-5 left-20" />
 				<img src={star2} alt="star" className="absolute top-20 right-20" />

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { testinomails } from "@/assets/testinomials";
 import { arrowright, quotes } from "@/assets/images";
 import { ServiceFinder } from "@/components/elements";
+import { Rating } from "react-simple-star-rating";
 
 const Testinomials = () => {
 	const [currentPage, setCurrentPage] = useState(1);
@@ -33,6 +34,10 @@ const Testinomials = () => {
 		}
 	}, [currentPage]);
 
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, []);
+
 	return (
 		<main className="w-full">
 			<section ref={sectionRef} className="w-full px-5">
@@ -44,7 +49,20 @@ const Testinomials = () => {
 			<section className="w-full max-w-xl mx-auto mt-8 px-5">
 				{getCurrentTestimonials().map((testimonial, index) => (
 					<div key={index} className="bg-white shadow-lg p-6 relative rounded-xl mb-6">
-						<img src={quotes} alt="vector quotes" className="absolute top-2 left-5" />
+						<div className="flex gap-2 items-center">
+							<Rating
+								iconsCount={5}
+								initialValue={testimonial?.rating}
+								readonly={true}
+								size={20}
+								fillColor="red"
+								SVGstrokeColor="yellow"
+								className="w-full ratingss"
+								allowFraction={true}
+							/>
+							<p>{testimonial?.rating || 0}</p>
+						</div>
+						<img src={quotes} alt="vector quotes" className="absolute top-12 left-5" />
 						<p className="text-base w-11/12 text-balance font-normal mt-4 mb-8">{testimonial.heading}</p>
 						<div className="flex items-center gap-4">
 							<img src={testimonial.img} alt={testimonial.name} className="w-16 h-16 rounded-full mr-4" />
