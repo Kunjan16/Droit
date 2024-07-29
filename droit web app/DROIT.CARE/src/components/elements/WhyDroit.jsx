@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { polygon2, ellipse1, Homepage5 } from "@/assets/images";
+import { polygon2, ellipse1 } from "@/assets/images";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { homeData } from "@/constants";
 
@@ -18,9 +18,6 @@ const WhyDroit = () => {
 					<WhyDroitCard data={data} key={data?.title} />
 				))}
 			</article>
-			<div className="w-full overflow-x-hidden">
-				<img src={Homepage5} alt="home corousel" className="w-[200%] max-w-[200%] -translate-x-1/4" />
-			</div>
 			{/* <div className="w-full text-nowrap h-72 my-4 overflow-hidden py-4">
 				<article className="w-2/5 overflow-hidden h-full object-cover -ml-20 inline-block  mx-2">
 					<img src={homeData?.whyDroitData?.img[1]} alt="doctor 1" className="w-full h-full" />
