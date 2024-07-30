@@ -24,10 +24,12 @@ import QuerySubmitDialogBox from "./QuerySubmitDialogBox";
 import { submitQueryForm } from "./submitQueryForm";
 import FaqAccordion from "./FaqAccordion";
 import ConfirmationScreen from "./ConfirmationScreen";
+import { Toast } from "./Toast";
 
 export {
 	Navbar,
 	submitQueryForm,
+	Toast,
 	ConfirmationScreen,
 	FaqAccordion,
 	TeamCorousel,
