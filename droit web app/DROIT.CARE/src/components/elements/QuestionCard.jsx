@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 // QuestionCard.jsx
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { arrowleft } from "@/assets/images";
 import { maternityFAQs, dermatologyFAQs } from "@/constants";
 
@@ -29,19 +29,23 @@ const QuestionCard = ({ service }) => {
 		}
 	};
 
+	useEffect(() => {
+		setQuestionIndex(0);
+	}, [service]);
+
 	return (
-		<div className="relative w-80 mx-auto">
+		<div className="relative h-72 w-80 mx-auto">
 			<div className={`questionCard w-full h-full bg-[#1E2235] rounded-3xl shadow-lg ${isFlipping ? "flip" : ""}`}>
 				<div className="card-inner p-6 flex flex-col justify-between h-full">
 					<div>
-						<h2 className="text-white text-2xl font-bold mb-4">{faqList[questionIndex].question}</h2>
+						<h2 className="text-white sensation-bold text-2xl font-bold mb-4">{faqList[questionIndex].question}</h2>
 						<p className="text-white text-lg">{faqList[questionIndex].answer}</p>
 					</div>
 					<div>
 						<hr className="border-gray-600 my-4" />
 						<div className="flex justify-between items-center">
 							<div className="text-xl">
-								<span className="text-[#00BFFF] text-3xl font-bold">{(questionIndex + 1).toString().padStart(2, "0")}</span>
+								<span className="text-[#00BFFF] text-[32px] font-bold">{(questionIndex + 1).toString().padStart(2, "0")}</span>
 								<span className="text-white">/{faqList.length.toString().padStart(2, "0")}</span>
 							</div>
 							<div className="flex space-x-4">

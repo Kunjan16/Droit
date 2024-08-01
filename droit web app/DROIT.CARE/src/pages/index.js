@@ -8,5 +8,6 @@ import About from "./About";
 import Contact from "./Contact";
 import DoctorsList from "./DoctorsList";
 import DoctorDetails from "./DoctorDetails";
+import Error from "./Error";
 
-export { Home, Contact, Specialties, SpecialtiesDetails, Testinomials, Resource, ResourceDetails, About, DoctorsList, DoctorDetails };
+export { Home, Contact, Specialties, SpecialtiesDetails, Testinomials, Resource, ResourceDetails, About, DoctorsList, DoctorDetails, Error };

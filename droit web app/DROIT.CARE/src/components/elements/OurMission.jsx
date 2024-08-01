@@ -4,7 +4,7 @@ import { vector4 } from "@/assets/images";
 
 const OurMission = () => {
 	return (
-		<section className="mt-6 flex flex-col items-center justify-center gap-8 relative py-8 px-4 sm:px-8 purple-gradient">
+		<section className="mt-6 flex flex-col items-center justify-center gap-8 relative py-8 px-4 sm:px-5 purple-gradient md:flex-row md:items-center md:justify-center md:gap-10 md:mt-0 overflow-hidden">
 			{homeData?.ourMissionData.map((data) => (
 				<MissionCard data={data} key={data.title} />
 			))}
@@ -17,12 +17,12 @@ export default OurMission;
 
 const MissionCard = ({ data }) => {
 	return (
-		<div className="flex items-center justify-center gap-2 flex-col w-full sm:w-[80%] lg:w-[60%]">
+		<div className="flex items-center justify-center gap-2 flex-col w-10/12 mx-auto lg:px-6 lg:py-8 md:w-2/4">
 			<div className="flex items-center justify-start w-full gap-3">
-				<img src={data?.icon} alt="plus image" className="w-10 h-10 sm:w-12 sm:h-12" />
-				<h2 className="text-lg sm:text-xl uppercase font-semibold text-white">{data?.title}</h2>
+				<img src={data?.icon} alt="plus image" className="w-[52px] h-[52px] sm:w-12 sm:h-12" />
+				<h2 className="text-lg uppercase font-semibold text-white">{data?.title}</h2>
 			</div>
-			<p className="text-xs sm:text-sm font-normal text-white">{data?.description}</p>
+			<p className="text-xs sm:text-sm text-balance font-normal text-white">{data?.description}</p>
 		</div>
 	);
 };

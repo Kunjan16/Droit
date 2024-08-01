@@ -142,7 +142,7 @@ const AddBlog = () => {
 			</form>
 
 			<div className="mt-10">
-				<h1 className="text-3xl font-bold">{formData.heading}</h1>
+				<h1 className="text-[32px] font-bold">{formData.heading}</h1>
 				<p className="text-base font-normal my-6">{formData.desc1}</p>
 				{formData.img && <img src={URL.createObjectURL(formData.img)} alt="Main" className="w-full mb-12" />}
 				{formData.subSections.map((section, index) => {

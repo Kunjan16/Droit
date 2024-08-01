@@ -3,7 +3,7 @@ import searchIcon from "../../assets/images/searchIcon.svg";
 
 const SearchBar = () => {
 	return (
-		<section className="w-full mb-5 px-5">
+		<section className="w-full mb-5 px-5 md:px-12">
 			<Button
 				variant="outline"
 				className="flex shadow-none hover:bg-white hover:shadow-none outline-none border-none bg-white items-center justify-between px-2 h-auto w-full pr-5 "

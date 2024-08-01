@@ -33,8 +33,9 @@ const ServicesIncluded = ({ params, page = "specialties" }) => {
 				<CarouselContent className="w-3/4 mx-auto">
 					{data?.map((item, index) => (
 						<CarouselItem key={index} className="w-full">
-							<Card className="border-none bg-transparent relative shadow-none w-full">
-								<img src={item.img} className="w-full" alt={item?.name || "service"} />
+							<Card className="border-none bg-transparent relative shadow-none w-full ">
+								<div className="absolute w-full h-full bg-black opacity-20 rounded-md"></div>
+								<img src={item.img} className="w-full rounded-md" alt={item?.name || "service"} />
 								{page !== "home" && (
 									<p className="absolute uppercase bottom-6 left-10 text-white text-xl font-bold">{item?.name || ""}</p>
 								)}

@@ -1,20 +1,26 @@
 /* eslint-disable react/prop-types */
 import { specialtiesimg2 } from "@/assets/images";
-import { GalleryCorousel, ServiceFinder } from "@/components/elements";
+import { ServiceFinder } from "@/components/elements";
+import Scroller from "@/components/elements/Scrolller";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SpecialtiesData } from "@/constants";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
 const Specialties = () => {
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, []);
 	return (
 		<main className="w-full">
-			<GalleryCorousel data={SpecialtiesData.corouselData} />
+			<Scroller SpecialtiesData={SpecialtiesData} />
 			<section className="mt-12 px-5">
-				<h2 className="text-3xl font-bold text-center">Our Specialties</h2>
-				<p className="text-sm px-6 font-normal text-balance text-center my-6">
-					Discover Droit Care&apos;s specialized healthcare services tailored to your unique needs. Our approach combines expert online
-					consultations with skilled in-home nursing care, bringing quality healthcare directly to you
+				<h2 className="text-[32px] sensation-bold font-bold text-center">Our Specialties</h2>
+				<p className="text-sm font-normal text-center my-6">
+					Discover Droit Care&apos;s specialized healthcare tailored to your needs. We offer effective, result-oriented care through online
+					consultations and skilled nursing at home or our empanelled clinics. Enjoy a safe, new approach to healthcare, eliminating
+					traditional visits.
 				</p>
 				<Separator className="my-6 w-[100%]  bg-[#000000] opacity-30  h-[1.7px]  mx-auto" />
 			</section>
@@ -33,8 +39,8 @@ export default Specialties;
 const Service = ({ data }) => {
 	return (
 		<div className="w-full py-4 flex items-start justify-center flex-col gap-6">
-			<h2 className="text-2xl font-bold">{data?.title || ""}</h2>
-			<p className="text-base font-normal">{data?.description || ""}</p>
+			<h2 className="text-2xl sensation-bold font-bold">{data?.title || ""}</h2>
+			<p className="text-sm font-normal">{data?.description || ""}</p>
 			<div className="flex items-center gap-2">
 				<Button
 					onClick={() => {

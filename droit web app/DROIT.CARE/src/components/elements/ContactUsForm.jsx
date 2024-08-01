@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { QuerySubmitDialogBox, submitQueryForm } from ".";
+import { FaAngleDown } from "react-icons/fa6";
 
 const ContactUsForm = () => {
+	const [isOpen, setIsOpen] = useState(false);
 	const [name, setFullName] = useState("");
 	const [nameError, setNameError] = useState("");
 
@@ -165,24 +167,30 @@ const ContactUsForm = () => {
 					<label className="block text-[#494949] text-base mb-1 font-normal" htmlFor="serviceType">
 						Type of Service Needed
 					</label>
-					<select
-						className={`shadow-md appearance-none border-none outline-none rounded-lg w-full py-4 px-4 placeholder:text-gray-400 text-black text-base font-medium ${
-							serviceTypeError ? "border-red-500 font-bold" : ""
-						}`}
-						id="serviceType"
-						value={type_of_service}
-						onChange={(e) => setServiceType(e.target.value)}
-						required
-					>
-						<option style={{ padding: "24px" }} value="">
-							Select Type of Service
-						</option>
-						<option value="Maternity Care">Maternity Care</option>
-						<option value="Vaccination">Vaccination</option>
-						<option value="Critical Care">Critical Care</option>
-						<option value="Dermatology">Dermatology</option>
-						<option value="General consultation">General consultation</option>
-					</select>
+					<div className="relative w-full" onClick={() => setIsOpen(!isOpen)}>
+						<FaAngleDown
+							className={`absolute top-1/2 right-6 transform origin-center  transition-transform duration-300 pointer-events-none`}
+							style={isOpen ? { transform: "translateY(-50%) rotate(180deg)" } : { transform: "translateY(-50%)" }}
+						/>
+						<select
+							className={`shadow-md appearance-none border-none outline-none rounded-lg w-full py-4 px-4 placeholder:text-gray-400 text-gray-400 text-base font-medium ${
+								serviceTypeError ? "border-red-500 font-bold" : ""
+							}`}
+							id="serviceType"
+							value={type_of_service}
+							onChange={(e) => setServiceType(e.target.value)}
+							required
+						>
+							<option style={{ padding: "24px" }} value="">
+								Select Type of Service
+							</option>
+							<option value="Maternity Care">Maternity Care</option>
+							<option value="Vaccination">Vaccination</option>
+							<option value="Critical Care">Critical Care</option>
+							<option value="Dermatology">Dermatology</option>
+							<option value="General consultation">General consultation</option>
+						</select>
+					</div>
 					{serviceTypeError && <p className="text-red-500 text-xs italic">{serviceTypeError}</p>}
 				</div>
 				<div className="mb-4">
@@ -190,7 +198,7 @@ const ContactUsForm = () => {
 						Description (Brief Description of Health Concern)
 					</label>
 					<textarea
-						className={`shadow-md appearance-none border-none outline-none rounded-lg w-full py-2 px-3 placeholder:text-gray-700 text-black text-base  focus:outline-none ${
+						className={`shadow-md appearance-none border-none outline-none rounded-lg w-full py-2 px-3 placeholder:text-gray-400 text-black text-base  focus:outline-none ${
 							descriptionError ? "border-red-500 font-bold" : ""
 						}`}
 						id="description"
@@ -207,7 +215,7 @@ const ContactUsForm = () => {
 						Any Previous Medical History or Ongoing Treatments (optional)
 					</label>
 					<textarea
-						className="shadow-md appearance-none border-none outline-none rounded-lg w-full py-2 px-3 placeholder:text-gray-700 text-black text-base  focus:outline-none"
+						className="shadow-md appearance-none border-none outline-none rounded-lg w-full py-2 px-3 placeholder:text-gray-400 text-black text-base  focus:outline-none"
 						id="medicalHistory"
 						placeholder="Medical History"
 						value={medical_histor}

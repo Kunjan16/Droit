@@ -16,6 +16,7 @@ export function ReviewCorousel() {
 		}
 
 		setCount(api.scrollSnapList().length);
+		api.scrollTo(Math.floor(1));
 		setCurrent(api.selectedScrollSnap() + 1);
 
 		api.on("select", () => {
@@ -26,14 +27,14 @@ export function ReviewCorousel() {
 	return (
 		<div>
 			<Carousel setApi={setApi} className="w-full max-w-sm ">
-				<CarouselContent>
+				<CarouselContent className="w-[87%] mx-auto">
 					{homeData?.reviewCorousel?.data?.map((data, index) => (
-						<CarouselItem key={index}>
-							<Card className="bg-[#00000053] border-none relative">
+						<CarouselItem key={index} className="w-full pl-0 px-1">
+							<Card className="bg-[#00000053] border-none  relative">
 								<img src={vector5} className="absolute top-4 left-5 w-16" alt="vector 5" />
 								<img src={vector5} className="absolute top-4 left-24 w-16" alt="vector 5" />
 								<CardContent className="flex aspect-square items-center justify-center flex-col p-6 gap-6">
-									<article className="text-white">{data?.description}</article>
+									<article className="text-white text-sm leading-5">{data?.description}</article>
 									<div className="flex items-center justify-start gap-6 w-full">
 										<img src={data?.img} alt={data?.name} className="h-full w-28" />
 										<div className="flex flex-col items-start justify-start gap-2">

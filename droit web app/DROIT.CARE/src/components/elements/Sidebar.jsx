@@ -1,32 +1,47 @@
 import { SheetClose, SheetContent, SheetHeader } from "@/components/ui/sheet";
-import { IoIosClose } from "react-icons/io";
+import { IoIosClose, IoIosLogOut } from "react-icons/io";
 import { logowhite } from "@/assets/images";
 import { Separator } from "@/components/ui/separator";
 import { Link, NavLink } from "react-router-dom";
+import { FaUserCircle, FaPen } from "react-icons/fa";
 
 const Sidebar = () => {
 	return (
-		<nav>
-			<SheetContent className=" w-full  lg:w-[30%] xl:w-[25%] bg-[#E4EBF2] ">
-				<SheetHeader className="w-full bg-[#1F2B5B] rounded-xl flex items-center justify-between px-3 pl-6 py-3  flex-row">
+		<nav className="w-full h-auto relative">
+			<SheetContent side={"left"} className="w-full h-auto lg:w-[30%] xl:w-[25%] bg-[#E4EBF2] overflow-y-auto flex flex-col">
+				<SheetHeader className="w-full bg-[#1F2B5B] rounded-xl flex items-center justify-between px-3 pl-6 py-3 flex-row">
 					<SheetClose asChild>
 						<Link to="/">
 							<img src={logowhite} alt="logo" className="w-20" />
 						</Link>
 					</SheetClose>
 					<SheetClose asChild className="mt-0 m-0">
-						<IoIosClose style={{ margin: 0 }} className="text-red-600 -mt-5 text-4xl cursor-pointer" />
+						<IoIosClose style={{ margin: 0 }} className="text-white -mt-5 text-4xl cursor-pointer" />
 					</SheetClose>
 				</SheetHeader>
-				<div className="w-full px-3 py-6 mt-4">
+				<div className="w-full px-3 pb-6   flex-grow">
+					<div className="w-full rounded-xl py-4 mb-4 mt-2 pl-4 bg-white flex items-center justify-start relative gap-1">
+						<FaUserCircle className="text-6xl mr-2" />
+						<div className="flex w-8/12 flex-col items-start justify-start gap-1">
+							<h3 className="font-bold sensation-bold text-lg">Smit Jonish</h3>
+							<p className="text-sm text-gray-600">9876538876</p>
+							<div className="bg-gray-200 w-full rounded-full h-2.5">
+								<div className="blue-gradient h-2.5 rounded-full" style={{ width: "100%" }}></div>
+							</div>
+							<p className="text-sm text-gray-600">
+								Your Profile is <span className="text-[#1F2B5B] font-bold">100% </span>Complete
+							</p>
+						</div>
+						<FaPen className="absolute top-5 right-6 text-gray-400 cursor-pointer" />
+					</div>
 					<SheetClose asChild>
-						<NavLink to="/about" className="text-xl font-bold">
+						<NavLink to="/about" className="text-xl sensation-bold font-bold">
 							About Us
 						</NavLink>
 					</SheetClose>
-					<Separator className="my-2 w-full  bg-[#1F2B5B] h-[1px]  mx-auto" />
+					<Separator className="my-2 w-full bg-[#1F2B5B] h-[1px] mx-auto" />
 					<SheetClose asChild>
-						<NavLink to="/specialities" className="text-xl font-bold">
+						<NavLink to="/specialities" className="text-xl sensation-bold font-bold">
 							Specialties
 						</NavLink>
 					</SheetClose>
@@ -43,31 +58,37 @@ const Sidebar = () => {
 						</SheetClose>
 					</ul>
 
-					<Separator className="my-2 w-full  bg-[#1F2B5B] h-[1.5px]  mx-auto" />
+					<Separator className="my-2 w-full bg-[#1F2B5B] h-[1.5px] mx-auto" />
 					<SheetClose asChild>
-						<NavLink to="/doctors" className="text-xl font-bold">
-							Doctors
+						<NavLink to="/doctors" className="text-xl sensation-bold font-bold">
+							Doctors & Nurses List
 						</NavLink>
 					</SheetClose>
-					<Separator className="my-2 w-full  bg-[#1F2B5B] h-[1.5px]  mx-auto" />
+					<Separator className="my-2 w-full bg-[#1F2B5B] h-[1.5px] mx-auto" />
 					<SheetClose asChild>
-						<NavLink to="/testinomials" className="text-xl font-bold">
-							Testinomials
+						<NavLink to="/testinomials" className="text-xl sensation-bold font-bold">
+							Testimonials
 						</NavLink>
 					</SheetClose>
-					<Separator className="my-2 w-full  bg-[#1F2B5B] h-[1.5px]  mx-auto" />
+					<Separator className="my-2 w-full bg-[#1F2B5B] h-[1.5px] mx-auto" />
 					<SheetClose asChild>
-						<NavLink to="/resource" className="text-xl font-bold">
+						<NavLink to="/resource" className="text-xl sensation-bold font-bold">
 							Resources
 						</NavLink>
 					</SheetClose>
-					<Separator className="my-2 w-full  bg-[#1F2B5B] h-[1.5px]  mx-auto" />
+					<Separator className="my-2 w-full bg-[#1F2B5B] h-[1.5px] mx-auto" />
 					<SheetClose asChild>
-						<NavLink to="/contact" className="text-xl font-bold">
+						<NavLink to="/contact" className="text-xl sensation-bold font-bold">
 							Contact Us
 						</NavLink>
 					</SheetClose>
+					<Separator className="my-2 opacity-0 w-full bg-[#1F2B5B] h-[1.5px] mx-auto" />
 				</div>
+				<SheetClose asChild>
+					<NavLink to="/" className="text-xl flex items-center justify-start gap-3 mt-auto sensation-bold font-bold ml-4">
+						<IoIosLogOut className="rotate-180 font-bold text-2xl" /> Logout
+					</NavLink>
+				</SheetClose>
 			</SheetContent>
 		</nav>
 	);

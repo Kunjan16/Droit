@@ -12,7 +12,6 @@ import ellipse6 from "./Ellipse 6.png";
 import ellipse1 from "./Ellipse1.svg";
 import externalLink from "./externalLink.svg";
 import hamburgur from "./hamburger.svg";
-import logo from "./logo.png";
 import logowhite from "./logowhite.png";
 import plus from "./plus.svg";
 import polygon1 from "./polygon1.svg";
@@ -56,13 +55,6 @@ import arrowup from "./arrowup.svg";
 import star2 from "./star2.png";
 import ellipse3 from "./Ellipse3.png";
 import ellipse4 from "./Ellipse4.png";
-import linkedin from "./linkedin.png";
-import instagram from "./instagram.png";
-import x from "./x.png";
-import facebook from "./facebook.png";
-import phone from "./phone.png";
-import email from "./email.png";
-import location from "./location.png";
 import specialtiesimg1 from "./specialtiesimg1.png";
 import specialtiesimg2 from "./specialtiesimg2.png";
 import specialtiesimg3 from "./specialtiesimg3.png";
@@ -88,9 +80,6 @@ import team2 from "./team2.png";
 import team3 from "./team3.png";
 import contact1 from "./contact1.svg";
 import contactUs2 from "./contactUs2.svg";
-import calling from "./calling.svg";
-import emailus from "./emailus.svg";
-import locateus from "./locateus.svg";
 import office from "./office.png";
 import office2 from "./office2.png";
 import buildingbg from "./buildingbg.png";
@@ -102,6 +91,7 @@ import doctor5 from "./doctor5.png";
 import doctor6 from "./doctor6.png";
 import doctor7 from "./doctor7.png";
 import sthethoscope from "./sthethoscope.svg";
+
 // !! new images
 import Homepage1 from "./Homepage1.svg";
 import Homepage2 from "./Homepage2.svg";
@@ -131,8 +121,44 @@ import doctorPage1 from "./doctorspage1.svg";
 import specialities1 from "./Specialities1.svg";
 import specialities2 from "./specialities2.svg";
 import specialities3 from "./specialities3.svg";
+import error from "./404.svg";
+import bgPattern from "./bg-pattern.svg";
+import linkedin from "./linkedin.svg";
+import instagram from "./instagram.svg";
+import facebook from "./facebook.svg";
+import phone from "./phone.svg";
+import email from "./mail.svg";
+import location from "./location.svg";
+import logo from "./logo.png";
+import calling from "./calling.svg";
+import emailus from "./emailus.svg";
+import locateus from "./locateus.svg";
+import ivrs from "./ivrs.jpg";
+import prp from "./prp.jpg";
+import chemicalpeel from "./chemicalpeel.jpg";
+import prenetal from "./prenatal.jpg";
+import postnetal from "./postnetal.jpg";
+import labourprep from "./labourprep.jpg";
+import documentation from "./documentation.jpg";
+import newborn from "./newborn.jpg";
+import arrowUpRight from "./arrow-up-right.svg";
+import profile from "./profile.png";
+import ann from "./ann.png";
+import prashant from "./prashant.jpeg";
+import amita from "./amita.jpg";
+import sunil from "./sunil.jpg";
+import shrayansh from "./sharayansh.jpg.png";
 
 export {
+	ann,
+	prashant,
+	amita,
+	sunil,
+	shrayansh,
+	arrowUpRight,
+	profile,
+	error,
+	bgPattern,
 	Homepage1,
 	Homepage2,
 	Homepage3,
@@ -162,6 +188,23 @@ export {
 	specialities2,
 	specialities3,
 	contactUs2,
+	linkedin,
+	instagram,
+	facebook,
+	phone,
+	email,
+	location,
+	calling,
+	locateus,
+	emailus,
+	ivrs,
+	chemicalpeel,
+	prp,
+	prenetal,
+	postnetal,
+	labourprep,
+	documentation,
+	newborn,
 
 	// !!need to change below
 	sthethoscope,
@@ -175,9 +218,6 @@ export {
 	office,
 	buildingbg,
 	office2,
-	calling,
-	locateus,
-	emailus,
 	contact1,
 	team1,
 	team2,
@@ -204,13 +244,6 @@ export {
 	dp22,
 	dp31,
 	dp32,
-	linkedin,
-	instagram,
-	facebook,
-	phone,
-	email,
-	location,
-	x,
 	doc1,
 	doc2,
 	doc3,

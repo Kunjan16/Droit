@@ -67,9 +67,32 @@
 	}
 }
 
+@font-face {
+	font-family: "sansation-bold";
+	src: url("public/Sansation_Bold.ttf") format("truetype");
+	font-weight: bold;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "sansation-normal";
+	src: url("public/Sansation_Regular.ttf") format("truetype");
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
 * {
 	font-family: "Poppins", sans-serif;
 	user-select: none;
+}
+
+.sensation-bold {
+	font-family: "sansation-bold", poppins;
+}
+.sensation-normal {
+	font-family: "sansation-normal", poppins;
 }
 
 @layer base {
@@ -90,6 +113,9 @@
 .blue-gradient {
 	background: linear-gradient(91deg, #5fd7ed, #2369a9);
 }
+.error-gradient {
+	background: linear-gradient(91deg, #36464e, #263238);
+}
 
 .bg-transparent {
 	background: transparent;
@@ -109,6 +135,7 @@
 	font-size: 1rem;
 	padding: 1.5rem 3rem;
 	border-radius: 9999px;
+	font-family: "sansation-bold", poppins;
 	font-weight: 700;
 	color: white;
 }
@@ -116,6 +143,7 @@
 	font-size: 1rem;
 	padding: 1.5rem 3rem;
 	border-radius: 9999px;
+	font-family: "sansation-bold", poppins;
 	font-weight: 700;
 	/* margin-top: 1.25rem; */
 }
@@ -131,7 +159,7 @@
 
 .border-gradient {
 	border-radius: 50%;
-	background: linear-gradient(#bfe0fb, #bfe0fb) padding-box, linear-gradient(to right, #5fd7ed, #2369a9) border-box;
+	background: linear-gradient(to right, #5fd7ed, #2369a9) padding-box, linear-gradient(to right, #5fd7ed, #2369a9) border-box;
 	border: 1px solid transparent;
 }
 
@@ -170,10 +198,6 @@
 	border-top-left-radius: 53%;
 }
 
-.active {
-	color: salmon;
-}
-
 .activeTab {
 	background-color: red !important;
 	columns: green !important;
@@ -197,4 +221,15 @@
 			}
 		}
 	}
+}
+
+.no-scrollbar {
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.slick-slide {
+	padding-right: 0.5rem;
+	/* width: 100%; */
 }

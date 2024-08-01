@@ -41,7 +41,7 @@ const Testinomials = () => {
 	return (
 		<main className="w-full">
 			<section ref={sectionRef} className="w-full px-5">
-				<h2 className="text-3xl mb-1 mt-8 text-balance font-bold text-center">The Honest Review From Our Client</h2>
+				<h2 className="text-[32px] mb-1 mt-8 text-balance font-bold text-center">The Honest Review From Our Client</h2>
 				<p className="text-base font-normal text-center text-balance w-11/12 mx-auto my-4">
 					Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget{" "}
 				</p>

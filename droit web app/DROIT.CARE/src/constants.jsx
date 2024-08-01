@@ -38,9 +38,6 @@ import {
 	maternity2,
 	dermatology2,
 	dermatology3,
-	dermatology4,
-	dermatology5,
-	dermatology6,
 	dermatologyIcon1,
 	dermatologyIcon2,
 	dermatologyIcon4,
@@ -55,6 +52,14 @@ import {
 	dermatologyIcon3,
 	dermatology1,
 	maternity1,
+	ivrs,
+	chemicalpeel,
+	prp,
+	prenetal,
+	labourprep,
+	postnetal,
+	newborn,
+	documentation,
 } from "@/assets/images";
 
 export const homeData = {
@@ -68,7 +73,7 @@ export const homeData = {
 		heading: "Your Droit Care Journey",
 		description: "Droit Care offers comprehensive medical services tailored to our community's diverse needs.",
 		btnText: "Know More",
-		btnAction: "/contact",
+		btnAction: "/about",
 		images: {
 			img1: women1,
 			img2: women2,
@@ -106,7 +111,7 @@ export const homeData = {
 		{
 			title: "Our Mission",
 			description:
-				"Our mission is to transform healthcare accessibility by providing high-quality, patient-centered care in the comfort of your own home. We aim to combine medical expertise, technology, and compassionate service to enhance health outcomes and patient experiences.",
+				"Our mission is to provide compassionate, patient-centered healthcare and empower optimal health through innovative treatments and personalized care.",
 			icon: mission,
 		},
 		{
@@ -237,19 +242,19 @@ export const homeData = {
 				heading: "Top 10 Tips for Healthy Skin",
 				description: "We offer comprehensive healthcare services, from routine check-ups to specialized treatments...",
 				img: wellness1,
-				btnUrl: "/contact",
+				btnUrl: "/resource",
 			},
 			{
 				heading: "Top 10 Tips for Healthy Skin",
 				description: "We offer comprehensive healthcare services, from routine check-ups to specialized treatments...",
 				img: wellness1,
-				btnUrl: "/contact",
+				btnUrl: "/resource",
 			},
 			{
 				heading: "Top 10 Tips for Healthy Skin",
 				description: "We offer comprehensive healthcare services, from routine check-ups to specialized treatments...",
 				img: wellness1,
-				btnUrl: "/contact",
+				btnUrl: "/resource",
 			},
 		],
 	},
@@ -306,14 +311,14 @@ export const SpecialtiesData = {
 		{
 			title: "Dermatology",
 			description:
-				"Experience comprehensive skin care solutions at Droit Care. Our expert dermatologists provide treatments for acne, eczema, psoriasis, and skin cancer, alongside cosmetic procedures and personalized skincare regimens. Whether you need routine skincare or advanced treatments, we are here to help you achieve healthy, radiant skin.",
+				"Transform your skin and hair health with our innovative dermatology services. Address the root cause of dermatology issues with expert care tailored to you. Choose your preferred doctor for online consultations, and receive treatments from skilled nurses at home or at the nearest empanelled clinic. No travel, no waiting rooms - just effective, professional skincare at your convenience and comfort. Avail these services to see real results in your skin and hair health.",
 			btnUrl: "/specialties/dermatology",
 			img: specialities2,
 		},
 		{
 			title: "Maternity Care",
 			description:
-				"From prenatal care to postpartum support, Droit Care offers compassionate care for expectant mothers. Our services include prenatal screenings, labor and delivery support, breastfeeding assistance, and educational classes. We prioritize your comfort and safety throughout every stage of your pregnancy journey.",
+				"Experience seamless, empathetic maternity care from the comfort of your home. Our comprehensive package begins at 32 weeks of pregnancy and continues until your baby is 4 weeks old, including 13 nurse visits and regular online consultations with experienced obstetricians. Receive essential support with lactation, NST tests, post-delivery improvement for mother and baby, nutritional guidance, and emotional support. Ensure you and your baby get the best care during this crucial period.",
 			btnUrl: "/specialties/maternity",
 			img: specialities3,
 		},
@@ -322,13 +327,24 @@ export const SpecialtiesData = {
 		dermatology: {
 			topHeader: {
 				heading: "SHINE",
-				para: "From acne treatments to advanced skin therapies",
+				para: (
+					<p className="absolute pl-6 pr-12  top-28 left-base text-white text-base leading-6 font-medium">
+						No travel, no waiting rooms -<br />
+						just effective, professional skincare
+					</p>
+				),
+				spara: (
+					<p className="absolute pl-6 pr-6  top-28 left-sm text-white leading-6 font-medium">
+						No travel,no waiting rooms - just effective, professional skincare
+					</p>
+				),
+				link: "/specialties/dermatology",
 				img: dermatology1,
 			},
 			heroSection: {
-				heading: "Shine: Expert Skin Care at Your Doorstep",
+				heading: "Expert Skin Care at Your Doorstep",
 				description:
-					"From acne treatments to advanced skin therapies, our specialists ensure your skin health with personalised care in the comfort of your home.",
+					"Transform your skin and hair health with our innovative dermatology services. Address the root cause of dermatology issues with expert care tailored to you.",
 				btnText: "Book Now",
 				btnAction: "/contact",
 				img: dermatology2,
@@ -336,62 +352,97 @@ export const SpecialtiesData = {
 			serviceDetailsData: {
 				heading: "Transform Your Skin with Shine at Home",
 				description:
-					"Experience revolutionary dermatological care with Droit Care's 'Shine' program. Our unique blend of online doctor consultations and in-home treatments brings professional skincare to your doorstep. Choose your preferred dermatologist for personalised advice, while our skilled nurses perform treatments in your living room. No travel, no waiting rooms – just expert care tailored to your schedule and space.",
+					"Experience revolutionary dermatological care with Droit Care's 'Shine' program. Our unique blend of online doctor consultations and in-home treatments brings professional skincare to your doorstep. Choose your preferred dermatologist for personalised advice, while our skilled nurses perform treatments in your living room. No travel, no waiting rooms - just expert care tailored to your schedule and space.",
 				img: dermatology3,
 			},
 			whyChooseTherapy: {
 				heading: "Why Choose Us?",
 				cards: [
 					{
-						title: "Comfort",
-						description:
-							"Experience top-tier dermatological care without stepping out of your home. Our innovative approach brings expert treatments directly to your living room, saving you time and hassle",
+						title: "Expert Care",
+						description: [
+							"All our dermatologists hold Master's degrees in Dermatology, ensuring top-tier expertise.",
+							"Our treatments are meticulously curated for effective, result-oriented outcomes.",
+						],
 						img: dermatologyIcon1,
 					},
 					{
-						title: "Choice",
-						description:
-							"Take control of your skincare journey by selecting a dermatologist who aligns with your preferences and needs. Build a relationship with a specialist you trust, all through our user-friendly platform",
+						title: "Convenience and Comfort",
+						description: [
+							"Experience transformative dermatological care without leaving your home.",
+							"We bring advanced treatments, including IV therapy, PRP, and chemical peels, directly to you, ensuring comfort and privacy.",
+						],
 						img: dermatologyIcon2,
 					},
 					{
-						title: "Verified, Skilled Nurses",
-						description:
-							"Rest easy knowing that all our in-home treatments are performed by thoroughly vetted, highly trained nurses. They bring clinical expertise right to your doorstep, ensuring safe and effective care",
+						title: "Proven Results",
+						description: [
+							"See real change with our cutting-edge treatments, proven to enhance skin health and detoxify your body safely.",
+							"Our clients are consistently impressed with their results. We can provide testimonials to showcase the transformation and 100% client satisfaction.",
+						],
 						img: dermatologyIcon3,
 					},
 					{
-						title: "Comprehensive",
-						description:
-							"Enjoy seamless, end-to-end skin care management. From initial online consultations to in-home treatments and follow-ups, we provide a holistic approach to your dermatological needs",
+						title: "Personalized Approach",
+						description: [
+							"After a consultation, our doctors will recommend tests to determine the best treatment for you.",
+							"Based on test results, you can choose to receive treatment at home or visit one of our partnered clinics.",
+						],
+						img: dermatologyIcon4,
+					},
+					{
+						title: "Guaranteed Effectiveness",
+						description: [
+							"We guarantee that our treatments will help you achieve better skin and overall wellness, offering both immediate and long-term benefits.",
+						],
+						img: dermatologyIcon4,
+					},
+					{
+						title: "Next Steps",
+						description: [
+							"Consult with our experts to get started. Choose between at-home care or visiting a partnered clinic for your treatments.",
+						],
 						img: dermatologyIcon4,
 					},
 				],
 			},
 			servicesIncluded: [
 				{
-					name: "Eczema and Psoriasis Management",
-					img: dermatology4,
+					name: "IV Therapy",
+					desc: "Boost your skin's health from within. Our nutrient-rich Glutathione IV treatment hydrates, detoxifies, and rejuvenates your skin for a radiant glow.",
+					img: ivrs,
 				},
 				{
-					name: "Acne Treatment",
-					img: dermatology5,
+					name: "Chemical Peels",
+					desc: "Reveal fresher, younger-looking skin with our professionally administered chemical peels, tailored to your skin type and concerns.",
+					img: chemicalpeel,
 				},
 				{
-					name: "Eczema and Psoriasis Management",
-					img: dermatology6,
+					name: "PRP Injection",
+					desc: "Harness your body's natural healing powers to promote hair growth and skin rejuvenation with Platelet-Rich Plasma therapy.",
+					img: prp,
 				},
 			],
 		},
 
 		maternity: {
 			topHeader: {
-				heading: "SHINE",
-				para: "Comprehensive Maternity Care for Motherhood",
+				heading: "MAA",
+				para: (
+					<p className="absolute pl-6 break-words  top-28 left-1 text-white text-base leading-6 font-medium">
+						Seamless, empathetic maternity care from the comfort of your home.
+					</p>
+				),
+				spara: (
+					<p className="absolute pl-6 pr-6  top-28 left-sm text-white leading-6 font-medium">
+						Seamless, empathetic maternity care from the comfort of your home.
+					</p>
+				),
+				link: "/specialties/maternity",
 				img: maternity1,
 			},
 			heroSection: {
-				heading: "Maa: Comprehensive Maternity Care for Motherhood",
+				heading: "Comprehensive Maternity Care for Motherhood",
 				description: "Expert prenatal and postnatal support, delivered with compassion in the comfort of your home",
 				btnText: "Book Now",
 				btnAction: "/contact",
@@ -400,7 +451,7 @@ export const SpecialtiesData = {
 			serviceDetailsData: {
 				heading: "Experience Seamless Maternity Care with 'Maa",
 				description:
-					"Embrace motherhood with confidence through Droit Care's 'Maa' program. Our comprehensive package starts at 32 weeks of pregnancy and continues until your baby is 4 weeks old, ensuring continuous support during this crucial period. Enjoy the perfect blend of online consultations with experienced obstetricians and in-home visits from skilled nurses, bringing expert care directly to you.",
+					"Our comprehensive package begins at 32 weeks of pregnancy and continues until your baby is 4 weeks old, including 13 nurse visits and regular online consultations with experienced obstetricians. Receive essential support with lactation, NST tests, post-delivery improvement for mother and baby, nutritional guidance, and emotional support. Ensure you and your baby get the best care during this crucial period.",
 				img: maternity3,
 			},
 			whyChooseTherapy: {
@@ -409,42 +460,63 @@ export const SpecialtiesData = {
 				cards: [
 					{
 						title: "comfort",
-						description:
-							"Experience professional maternity care without the stress of travel or hospital wait times. Our services come directly to you, allowing you to relax in familiar surroundings. Enjoy expert care while maintaining your routine and conserving energy for the important moments ahead",
+						description: [
+							"Receive professional maternity care at home, avoiding travel and hospital wait times.",
+							"Relax in familiar surroundings while maintaining your routine and conserving energy.",
+						],
 						img: maternityIcon1,
 					},
 					{
 						title: "comprehensive care",
-						description:
-							"Receive complete prenatal and postnatal care with our extensive package. Enjoy 13 scheduled nurse visits in the comfort of your home, coupled with regular online consultations with experienced obstetricians. Our holistic approach ensures thorough monitoring and support throughout your journey.",
+						description: [
+							"Benefit from 13 in-home nurse visits and regular online consultations with obstetricians.",
+							"Our holistic approach ensures thorough prenatal and postnatal support.",
+						],
 						img: maternityIcon2,
 					},
 					{
 						title: "Personalised attention",
-						description:
-							"Enjoy a care plan meticulously tailored to your unique needs and preferences. With the flexibility to choose your healthcare providers, you can build a trusted relationship with your team. We adapt our approach to align with your birth plan and parenting philosophy.",
+						description: [
+							"Enjoy a care plan tailored to your needs with the flexibility to choose your healthcare providers.",
+							"We align our care with your birth plan and parenting philosophy.",
+						],
 						img: maternityIcon3,
 					},
 					{
 						title: "Continuous Support ",
-						description:
-							"From late pregnancy through the crucial first weeks of motherhood, our dedicated team is there to support you every step of the way. We provide round-the-clock access to expert advice, ensuring you never feel alone in your journey to motherhood.",
+						description: [
+							"From late pregnancy through the first weeks of motherhood, our team offers round-the-clock expert advice.",
+							"We provide continuous support to ensure you never feel alone.",
+						],
 						img: maternityIcon4,
 					},
 				],
 			},
 			servicesIncluded: [
 				{
-					name: "Eczema and Psoriasis Management",
-					img: service2,
+					name: "Prenatal Check-ups",
+					desc: " Regular health assessments and monitoring of your pregnancy progress, all from the comfort of your home.",
+					img: prenetal,
 				},
 				{
-					name: "Acne Treatment",
-					img: service2,
+					name: "Labor Preparation",
+					desc: "Expert guidance and support to prepare you for childbirth, including birthing classes and pain management techniques.",
+					img: labourprep,
 				},
 				{
-					name: "Eczema and Psoriasis Management",
-					img: service2,
+					name: "Postnatal Care",
+					desc: "Comprehensive postpartum support, including breastfeeding assistance, newborn care guidance, and maternal health monitoring.",
+					img: postnetal,
+				},
+				{
+					name: "Newborn Care",
+					desc: "Expert advice and hands-on support for caring for your newborn, including health check-ups and developmental assessments.",
+					img: newborn,
+				},
+				{
+					name: "Documentation",
+					desc: "Aadhar and birth certificate services",
+					img: documentation,
 				},
 			],
 		},
@@ -481,7 +553,7 @@ export const ResourcesData = {
 			heading: "Top 10 Tips for Healthy Skin",
 			description: "We offer comprehensive healthcare services, from routine check-ups to specialized treatments...",
 			btnText: "Know More",
-			btnUrl: "/contact",
+			btnUrl: "/resource/101",
 			img: specialtiesimg1,
 			tags: ["Blogs"],
 		},
@@ -489,7 +561,7 @@ export const ResourcesData = {
 			heading: "Top 10 Tips for Healthy Skin",
 			description: "We offer comprehensive healthcare services, from routine check-ups to specialized treatments...",
 			btnText: "Know More",
-			btnUrl: "/contact",
+			btnUrl: "/resource/101",
 			img: specialtiesimg1,
 			tags: ["Blogs"],
 		},
@@ -497,7 +569,7 @@ export const ResourcesData = {
 			heading: "Top 10 Tips for Healthy Skin",
 			description: "We offer comprehensive healthcare services, from routine check-ups to specialized treatments...",
 			btnText: "Know More",
-			btnUrl: "/contact",
+			btnUrl: "/resource/101",
 			img: specialtiesimg1,
 			tags: ["Blogs"],
 		},
@@ -509,7 +581,7 @@ export const aboutUsData = {
 		heading: "Your Droit Care Journey",
 		description: "Droit Care offers comprehensive medical services tailored to our community's diverse needs.",
 		btnText: "Know More",
-		btnAction: "/contact",
+		btnAction: "/specialities",
 		images: {
 			img1: women1,
 			img2: women2,
@@ -549,14 +621,14 @@ export const aboutUsData = {
 			"Our leadership team at Droit Care is committed to our mission of providing exceptional healthcare. With extensive experience and a dedication to excellence, they guide our organization with integrity and innovation, ensuring the highest standards of patient care.",
 		teamCards: [
 			{
-				title: "Name of the person",
-				position: "Co-Founder & CEO",
-				img: leader1,
-			},
-			{
-				title: "Name of the person",
+				title: "Arun Patre",
 				position: "Co-Founder & CEO",
 				img: leader2,
+			},
+			{
+				title: "Swetha Priya",
+				position: "Co-Founder & CSO",
+				img: leader1,
 			},
 		],
 	},
@@ -582,13 +654,16 @@ export const aboutUsData = {
 };
 
 export const HeroSectionImage = () => (
-	<div className="relative py-16  mx-auto w-full">
-		<img src={polygon3} className="absolute  top-0 right-28 h-10 w-10" alt="shape" />
-		<img src={polygon3} className="absolute -top-4 -right-7 h-28 w-28" alt="shape" />
-		<img src={ellipse1} className="absolute -top-12 right-16 h-4 w-4" alt="shape" />
+	<div className="relative pt-8 py-16 mx-auto w-full">
+		<img src={polygon3} className="absolute top-0 right-28 h-10 w-10 md:hidden" alt="shape" />
+		<img src={polygon3} className="absolute -top-4 -right-7 h-28 w-28 md:top-16 md:-left-20" alt="shape" />
+		<img src={ellipse1} className="absolute -top-12 right-16 h-4 w-4 md:top-5 md:right-10" alt="shape" />
 		<div className="w-full rounded-[26px] bg-[#393E56] relative">
-			<img src={Homepage1} className="w-full" alt="shape" />
-			<img src={Homepage2} className="w-full absolute -bottom-12" alt="shape" />
+			<div className="relative overflow-hidden">
+				{/* Overflow-hidden applied here */}
+				<img src={Homepage1} className="w-full scale-125 translate-y-6 -translate-x-3" alt="shape" />
+			</div>
+			<img src={Homepage2} className="w-full absolute -bottom-12 md:-left-1/4 md:top-1/3 md:w-3/5" alt="shape" />
 		</div>
 	</div>
 );

@@ -69,7 +69,7 @@ const DoctorDetails = () => {
 				<h2 className="text-xl font-bold">Education and Training</h2>
 				<article className="text-base font-normal mt-3 mb-5">{doctorData?.education}</article>
 			</section>
-			<h2 className="text-3xl font-bold px-5 mt-12 mb-6">Areas of Expertise</h2>
+			<h2 className="text-[32px] font-bold px-5 mt-12 mb-6">Areas of Expertise</h2>
 			<section className="flex flex-col px-5 mb-12 flex-wrap items-center justify-start gap-5">
 				{doctorData?.experiences.map((data, idx) => (
 					<DroitWorksCard data={data} idx={idx} key={data.title} />
@@ -87,7 +87,7 @@ const DoctorDetails = () => {
 				<img src={vector4} alt="vector icon svg" className="absolute -right-0 w-[43%] top-0" />
 			</section>
 			<section ref={sectionRef} className="w-full px-5">
-				<h2 className="text-3xl mb-1 mt-8 text-balance font-bold text-center">The Honest Review From Our Client</h2>
+				<h2 className="text-[32px] mb-1 mt-8 text-balance font-bold text-center">The Honest Review From Our Client</h2>
 				<p className="text-base font-normal text-center text-balance w-11/12 mx-auto my-4">
 					Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget{" "}
 				</p>
@@ -139,7 +139,7 @@ const DoctorDetails = () => {
 				</div>
 			</section>
 			<section className="px-5 mt-20 w-full">
-				<h2 className="text-3xl font-bold text-balance text-center">Frequently Asked Questions (FAQ)</h2>
+				<h2 className="text-[32px] font-bold text-balance text-center">Frequently Asked Questions (FAQ)</h2>
 				<p className="text-base font-normal text-balance text-center my-5">
 					Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget{" "}
 				</p>
