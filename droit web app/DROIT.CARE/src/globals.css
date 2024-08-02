@@ -108,6 +108,10 @@
 	background: linear-gradient(135deg, #e4ebf2, #e4ebf2);
 }
 
+.swrapper {
+	background: #3d425b;
+}
+
 /* gradients */
 
 .blue-gradient {
