@@ -19,7 +19,7 @@ const ResourceDetails = () => {
 	return (
 		<main className="w-full">
 			<section className="px-5 mt-10 mb-8 w-full">
-				<h1 className="text-3xl font-bold">{data?.heading || ""}</h1>
+				<h1 className="text-[32px] font-bold">{data?.heading || ""}</h1>
 				<p className="text-base font-normal w-11/12 my-6">{data?.desc1 || ""}</p>
 				{data?.img && <img src={data.img} alt="blog img" className="w-full mb-12" />}
 				{data?.subSection?.map((item, idx) => {

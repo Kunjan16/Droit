@@ -41,6 +41,14 @@ const Resource = () => {
 		}
 	}, [currentPage]);
 
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, []);
+
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, [window.on]);
+
 	return (
 		<main className="w-full">
 			<GalleryCorousel data={ResourcesData.corouselData} />
@@ -75,21 +83,23 @@ const Resource = () => {
 
 			<section className="mt-16 mb-12 px-5 w-full grid gap-4 select-none lg:grid-cols-2">
 				{paginatedData.map((item, index) => (
-					<Card key={index} className="overflow-hidden py-4 px-4 lg:py-2 lg:px-2 relative rounded-2xl">
-						<CardHeader className="p-0">
-							<img src={item.imageUrl} alt={item.title} className="w-full  rounded-2xl object-cover" />
-						</CardHeader>
-						<CardContent className="p-4">
-							<CardTitle className="text-sm font-normal bg-gray-200 inline-block px-2 py-1 rounded">{item.type}</CardTitle>
-							<h3 className="text-lg font-semibold mt-2">{item.title}</h3>
-							<p className="text-sm text-gray-600 mt-1">{item.description}</p>
-						</CardContent>
-						<Link to={`/resource/${item?.id}`}>
-							<div className="p-3 flex items-center scale-125 float-right blue-gradient w-fit rounded-full">
-								<img src={arrowLink} alt="link" />
-							</div>
-						</Link>
-					</Card>
+					<Link to={`/resource/${item?.id}`} key={index}>
+						<Card className="overflow-hidden py-4 px-4 lg:py-2 lg:px-2 relative rounded-2xl">
+							<CardHeader className="p-0">
+								<img src={item.imageUrl} alt={item.title} className="w-full  rounded-2xl object-cover" />
+							</CardHeader>
+							<CardContent className="p-4">
+								<CardTitle className="text-sm font-normal bg-gray-200 inline-block px-2 py-1 rounded">{item.type}</CardTitle>
+								<h3 className="text-lg font-semibold mt-2">{item.title}</h3>
+								<p className="text-sm text-gray-600 mt-1">{item.description}</p>
+							</CardContent>
+							<Link to={`/resource/${item?.id}`}>
+								<div className="p-3 flex items-center scale-125 float-right blue-gradient w-fit rounded-full">
+									<img src={arrowLink} alt="link" />
+								</div>
+							</Link>
+						</Card>
+					</Link>
 				))}
 			</section>
 

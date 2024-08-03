@@ -1,58 +1,56 @@
 /* eslint-disable react/prop-types */
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { arrowup, polygon3, polygon2, ellipse1 } from "@/assets/images";
-import { useState } from "react";
-import { Button } from "../ui/button";
+import { polygon3, polygon2, ellipse1, arrowUpRight } from "@/assets/images";
 import { homeData } from "@/constants";
 import { Link } from "react-router-dom";
+import { Button } from "../ui/button";
 
 function OurSpecialities() {
-	const [openItem, setOpenItem] = useState(null);
-
-	const handleToggle = (item) => {
-		setOpenItem(openItem === item ? null : item);
-	};
-
 	return (
-		<Accordion type="single" collapsible className="w-full px-5">
+		<div className="w-full px-5 md:px-12">
 			{homeData.ourSpecialityData.map((data, index) => (
-				<Specialities key={index} data={data} isOpen={openItem === index} onToggle={() => handleToggle(index)} />
+				<Specialities key={index} data={data} />
 			))}
-		</Accordion>
+		</div>
 	);
 }
 
 export default OurSpecialities;
 
-const Specialities = ({ data, isOpen, onToggle }) => {
+const Specialities = ({ data }) => {
 	return (
-		<AccordionItem value={data?.title}>
-			<AccordionTrigger className="flex flex-col items-start gap-3 hover:no-underline w-full" onClick={onToggle}>
-				<h2 className="text-xl uppercase font-bold flex items-center justify-between w-full text-left">
-					{data?.title || ""}
-					<div className="p-1 flex items-center bg-transparent justify-center border-2 border-gradient">
-						<img
-							src={arrowup}
-							alt="arrow to open accordion"
-							className={`w-7 h-7 transform transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-						/>
+		<div className="mb-8">
+			<div className="flex relative flex-col items-start gap-4 w-full">
+				<div className="w-full md:flex md:items-start md:justify-between md:gap-2">
+					<div className="w-fit mr-12 mb-3">
+						<h2 className="text-xl uppercase sensation-bold font-bold text-left">{data?.title || ""}</h2>
 					</div>
-				</h2>
-				<p className="text-left text-sm font-normal w-5/6">{data?.description}</p>
-			</AccordionTrigger>
-			<AccordionContent className={`transition-all duration-500 ${isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0 overflow-hidden"}`}>
-				<Link to={data?.url}>
-					<Button className={`blue-button transition-opacity duration-1000 blue-gradient ${isOpen ? "opacity-100" : "opacity-0"}`}>
-						Know More
-					</Button>
-				</Link>
+					<div className="w-full">
+						<p className="text-left text-[13px] font-normal">{data?.description}</p>
+					</div>
+					<div className="w-32 md:ml-6 flex items-center justify-between">
+						<div className="absolute top-0 right-0 ml-auto p-1 flex items-center bg-transparent justify-center border-2 border-gradient md:static">
+							<img
+								src={arrowUpRight}
+								alt="arrow icon"
+								className="w-7 h-7 transform transition-transform duration-300 md:w-10 md:h-10"
+							/>
+						</div>
+					</div>
+				</div>
+				<div>
+					<Link to={data?.url}>
+						<Button className="blue-button transition-opacity duration-1000 blue-gradient">Know More</Button>
+					</Link>
+				</div>
+			</div>
+			<div className="transition-all duration-500 max-h-96 opacity-100 mt-4">
 				<div className="w-full relative mt-8">
 					<img src={polygon3} className="absolute -top-24 right-28 h-12 w-12" alt="polygon shape" />
 					<img src={polygon2} className="absolute h-28 w-28 -top-16 -right-4" alt="polygon shape" />
 					<img src={ellipse1} className="absolute -top-20 right-20 z-0" alt="ellipse shape" style={{ zIndex: 0 }} />
 					<img src={data?.img} alt={data.title} className="w-full relative z-10" />
 				</div>
-			</AccordionContent>
-		</AccordionItem>
+			</div>
+		</div>
 	);
 };

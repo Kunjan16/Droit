@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { homeData } from "@/constants";
 // eslint-disable-next-line no-unused-vars
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { arrowup } from "@/assets/images";
+import { arrowUpRight } from "@/assets/images";
 import { Link } from "react-router-dom";
 
 export function WellnessCorousel() {
@@ -17,6 +17,7 @@ export function WellnessCorousel() {
 		}
 
 		setCount(api.scrollSnapList().length);
+		api.scrollTo(Math.floor(1));
 		setCurrent(api.selectedScrollSnap() + 1);
 
 		api.on("select", () => {
@@ -27,36 +28,25 @@ export function WellnessCorousel() {
 	return (
 		<div>
 			<Carousel setApi={setApi} className="w-full max-w-sm ">
-				<CarouselContent>
+				<CarouselContent className="w-[87%] mx-auto">
 					{homeData?.wellnessCorousel?.data?.map((data, index) => (
-						<CarouselItem key={index}>
+						<CarouselItem key={index} className="pl-0 px-1 w-full">
 							<Card className="bg-[#fff] border-none relative rounded-3xl">
 								<CardContent className="flex aspect-square items-center justify-center flex-col p-3  gap-3">
 									<img src={data?.img} alt={data?.heading} className="w-full" />
-									<h2 className="text-[#000] pl-2 w-full text-left text-base font-semibold">{data?.heading}</h2>
+									<h2 className="text-[#000] pl-2 w-full text-left text-sm font-semibold">{data?.heading}</h2>
 									<article className="text-black self-start pl-2  w-11/12 text-left text-sm font-normal">
 										{data?.description}
 									</article>
 									<div className="rounded-full border-gradient p-2 absolute bottom-2 right-3">
 										<Link to={data?.btnUrl}>
-											<img src={arrowup} alt="external link" className=" -rotate-[130deg]" />
+											<img src={arrowUpRight} alt="external link" className="" />
 										</Link>
 									</div>
 								</CardContent>
 							</Card>
 						</CarouselItem>
 					))}
-					{/* {Array.from({ length: 5 }).map((_, index) => (
-						<CarouselItem key={index}>
-							<Card className="bg-[#00000053] border-none relative">
-								<img src={vector5} className="absolute top-10 left-5 w-16" alt="vector 5" />
-								<img src={vector5} className="absolute top-10 left-24 w-16" alt="vector 5" />
-								<CardContent className="flex aspect-square items-center justify-center p-6">
-									<span className="text-4xl font-semibold">{index + 1}</span>
-								</CardContent>
-							</Card>
-						</CarouselItem>
-					))} */}
 				</CarouselContent>
 				{/* <CarouselPrevious /> */}
 				{/* <CarouselNext /> */}

@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 const DoctorsList = () => {
 	const itemsPerPage = 6;
 	const [visibleItems, setVisibleItems] = useState(itemsPerPage); // Initial number of items to display
-	const [activeTab, setActiveTab] = useState("all");
+	const [activeTab, setActiveTab] = useState("doctor");
 
 	const filteredData = useMemo(() => {
 		if (activeTab === "all") return doctorsPaginationData;
@@ -64,34 +64,36 @@ const DoctorsList = () => {
 
 			<section className="mt-10 mb-12 px-5 w-full grid gap-4 select-none lg:grid-cols-2">
 				{filteredData.slice(0, visibleItems).map((item, index) => (
-					<Card key={index} className="overflow-hidden py-4 px-4 relative rounded-3xl flex flex-row items-start gap-4">
-						<div className="w-1/3">
-							<img src={item.imageUrl} alt={item?.name || "not found"} className="w-full" />
-						</div>
-						<div className="w-2/3 flex flex-col items-start  justify-start gap-1 py-2">
-							<h3 className="text-lg font-bold">{item?.name || ""}</h3>
-							<h5 className="text-sm font-medium opacity-50">{item?.position || ""}</h5>
-							<p>{item?.yoe} years experience overall</p>
-							<div className="flex gap-2 items-center">
-								<Rating
-									iconsCount={5}
-									initialValue={item?.ratings || 0}
-									readonly={true}
-									size={20}
-									fillColor="red"
-									SVGstrokeColor="yellow"
-									className="w-full ratingss"
-									allowFraction={true}
-								/>
-								<p>
-									{item?.ratings || 0} ({item.totalRatings})
-								</p>
+					<Link target="_block" to={item?.url} key={index}>
+						<Card key={index} className="overflow-hidden py-4 px-4 relative rounded-3xl flex flex-row items-start gap-4">
+							<div className="w-1/3">
+								<img src={item.imageUrl} alt={item?.name || "not found"} className="w-full h-32 rounded-md" />
 							</div>
-							<Link to={item?.url}>
-								<button className="text-base font-bold py-2 px-7 blue-gradient rounded-3xl">Book Now</button>
-							</Link>
-						</div>
-					</Card>
+							<div className="w-2/3 flex flex-col items-start  justify-start gap-1 py-2">
+								<h3 className="text-lg font-bold">{item?.name || ""}</h3>
+								<h5 className="text-sm font-medium opacity-50">{item?.position || ""}</h5>
+								<p>{item?.yoe} years experience overall</p>
+								<div className="flex gap-2 items-center">
+									<Rating
+										iconsCount={5}
+										initialValue={item?.ratings || 0}
+										readonly={true}
+										size={20}
+										fillColor="red"
+										SVGstrokeColor="yellow"
+										className="w-full ratingss"
+										allowFraction={true}
+									/>
+									<p>
+										{item?.ratings || 0} ({item.totalRatings})
+									</p>
+								</div>
+								<Link to={item?.url}>
+									<button className="text-base font-bold py-2 px-7 blue-gradient rounded-3xl">Book Now</button>
+								</Link>
+							</div>
+						</Card>
+					</Link>
 				))}
 			</section>
 
