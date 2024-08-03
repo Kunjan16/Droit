@@ -40,7 +40,7 @@ const Layout = ({ children }) => {
 		"/sign-up",
 		"/otp-verify",
 		"/login-success",
-		"/logIn",
+		"/login",
 		"/forget-password",
 		"/reset-password",
 		"/user-details",
@@ -100,7 +100,7 @@ function App() {
 						<Route path="/sign-up" element={<SignUp />} />
 						<Route path="/otp-verify" element={<OTP />} />
 						<Route path="/login-success" element={<SignUpSuccess />} />
-						<Route path="/logIn" element={<Login />} />
+						<Route path="/login" element={<Login />} />
 						<Route path="/forget-password" element={<RequestResetPassword />} />
 						<Route path="/reset-password" element={<ChangePasswordScreen />} />
 						<Route path="/user-details" element={<UserDetails />} />
