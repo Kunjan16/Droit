@@ -88,6 +88,13 @@
 	user-select: none;
 }
 
+a {
+	&:focus {
+		outline: none;
+		border: none;
+	}
+}
+
 .sensation-bold {
 	font-family: "sansation-bold", poppins;
 }

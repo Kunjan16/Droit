@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { createNewUser, userData } from "../../services/userService";
 import { useAuth0 } from "@auth0/auth0-react";
 
@@ -158,7 +158,9 @@ export default function SignUp() {
 
 	return (
 		<div className="relative max-w-md w-full mx-auto overflow-hidden bg-[#3D425B]">
-			<img src="src/assets/signinimages/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px] ml-[30px]" />
+			<Link to="/">
+				<img src="src/assets/signinimages/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px] ml-[30px]" />
+			</Link>
 			<img src="src/assets/signinimages/Vector.png" alt="Vector" className="absolute top-0 right-0" />
 			<img src="src/assets/signinimages/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
 
@@ -169,16 +171,16 @@ export default function SignUp() {
 						Create Your Account and Book Your Appointment Today!
 					</p>
 				</div>
-				<div className="ml-[20px] mr-[20px] mt-[26px]">
+				<div className="py-6 px-4 flex flex-col items-center justify-start gap-4">
 					<input
 						type="text"
 						name="name"
 						value={formData.name}
 						onChange={handleChange}
 						placeholder="Full Name"
-						className={`w-[95%] h-[58px] p-2 mt-[16px] text-white ${
+						className={`w-full px-3 py-4 text-white placeholder:text-white ${
 							errors.name ? "border-red-500" : "border-white/opacity-40"
-						} bg-[#5f6375] rounded-lg border backdrop-blur-sm text-sm font-light font-['Poppins']`}
+						} bg-[#5f6375] rounded-lg backdrop-blur-sm border text-sm font-normal`}
 					/>
 					{errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
 					<input
@@ -187,25 +189,25 @@ export default function SignUp() {
 						value={formData.email}
 						onChange={handleChange}
 						placeholder="Email"
-						className={`w-[95%] h-[58px] mt-[16px] p-2 text-white ${
+						className={`w-full px-3 py-4 text-white placeholder:text-white ${
 							errors.email ? "border-red-500" : "border-white/opacity-40"
-						} bg-[#5f6375] rounded-lg border backdrop-blur-sm text-sm font-light font-['Poppins']`}
+						} bg-[#5f6375] rounded-lg backdrop-blur-sm border text-sm font-normal`}
 					/>
 					{errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
 
-					<div className="relative">
+					<div className="relative w-full">
 						<input
 							type={showPassword ? "text" : "password"}
 							name="password"
 							value={formData.password}
 							onChange={handleChange}
 							placeholder="Password"
-							className={`w-[95%] h-[58px] mt-[16px] p-2 text-white ${
+							className={`w-full px-3 py-4 text-white ${
 								errors.password ? "border-red-500" : "border-white/opacity-40"
-							} bg-[#5f6375] rounded-lg border backdrop-blur-sm text-sm font-light font-['Poppins']`}
+							} bg-[#5f6375] rounded-lg border backdrop-blur-sm text-sm placeholder:text-white font-normal`}
 						/>
 						<div
-							className="w-[30px] h-[30px] flex items-center justify-center absolute right-5 top-11 transform -translate-y-1/2"
+							className=" w-6 flex items-center justify-center absolute right-4 top-1/2 transform -translate-y-1/2"
 							onClick={() => setShowPassword(!showPassword)}
 						>
 							<img
@@ -217,7 +219,7 @@ export default function SignUp() {
 					{errors.password && <p className="text-red-500 text-xs mt-1 font-medium">{errors.password}</p>}
 
 					{hasStartedTypingPassword && (
-						<div className="mt-2 p-2 bg-gray-800 rounded-lg border border-gray-700">
+						<div className="mt-2  w-full p-3 bg-gray-800 rounded-lg border border-gray-700">
 							<p className="text-sm font-semibold text-gray-300 mb-1">Password must meet the following requirements:</p>
 							<ul className="list-disc pl-4">
 								<li className={`text-sm ${passwordConditions.length ? "text-green-400" : "text-red-400"}`}>At least 8 characters</li>
@@ -232,23 +234,23 @@ export default function SignUp() {
 						</div>
 					)}
 
-					<div className="relative">
+					<div className="relative w-full">
 						<input
 							type={showConfirmPassword ? "text" : "password"}
 							name="confirmPassword"
 							value={formData.confirmPassword}
 							onChange={handleChange}
 							placeholder="Confirm Password"
-							className={`w-[95%] h-[58px] mt-[16px] p-2 ${
+							className={`w-full px-3 py-4 text-white ${
 								errors.confirmPassword ? "border-red-500" : "border-white/opacity-40"
-							} bg-[#5f6375] text-white rounded-lg border backdrop-blur-sm text-sm font-light font-['Poppins']`}
+							} bg-[#5f6375] rounded-lg border backdrop-blur-sm text-sm placeholder:text-white font-normal`}
 						/>
 						<div
-							className="w-[30px] h-[30px] flex items-center justify-center absolute right-5 top-11 transform -translate-y-1/2"
+							className=" w-6 flex items-center justify-center absolute right-4 top-1/2 transform -translate-y-1/2"
 							onClick={() => setShowConfirmPassword(!showConfirmPassword)}
 						>
 							<img
-								src={showConfirmPassword ? "src/assets/signinimages/eye-closed.png" : "src/assets/images/eye-open.png"}
+								src={showConfirmPassword ? "src/assets/signinimages/eye-closed.png" : "src/assets/signinimages/eye-open.png"}
 								alt="Toggle Password Visibility"
 							/>
 						</div>
@@ -261,23 +263,19 @@ export default function SignUp() {
 					<div className="flex-grow border-t border-white/50"></div>
 				</div>
 				<div
-					className=" w-[335px] h-[49px] mt-[30px] ml-[25px] cursor-pointer relative bg-white rounded-3xl flex items-center"
+					className="w-10/12 mx-auto px-6 py-1 mt-3 cursor-pointer relative bg-white rounded-full flex items-center justify-center gap-2"
 					onClick={handleSignup}
 				>
-					<img
-						className="w-[37.54px] h-[37.54px] absolute left-[70%] top-[6px]"
-						src="src/assets/signinimages/google-logo.png"
-						alt="Google"
-					/>
-					<span className="text-black text-left text-base font-bold font-sansation ml-[30%] ">Sign Up Google</span>
+					<span className="text-black text-base font-bold font-sansation">Sign Up Google</span>
+					<img className="w-12" src="src/assets/signinimages/google-logo.png" alt="Google" />
 				</div>
 				<button
 					onClick={handleSubmit}
-					className="w-[335px] h-[49px] bg-gradient-to-r from-[#5fd7ed] to-[#2368a8] rounded-3xl relative z-40 mt-[250px]"
+					className="mx-auto py-4 block mt-16 sensation-bold w-10/12 bg-gradient-to-r from-cyan-300 to-sky-700 rounded-full relative z-40 text-white text-base font-bold font-urbanist text-center"
 				>
 					Sign Up
 				</button>
-				<p className="text-center mb-[27px]">
+				<p className="text-center mb-5 mt-5">
 					<span className="text-white text-sm font-medium font-['Poppins']">Already have an account?</span>
 					<span
 						onClick={() => {

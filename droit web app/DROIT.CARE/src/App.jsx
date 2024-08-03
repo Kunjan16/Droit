@@ -60,7 +60,7 @@ const Layout = ({ children }) => {
 			<Navbar />
 			<SearchBar />
 			<div className="w-full px-5 md:px-10">
-				<Separator className="my-4 w-full bg-[#00000063] h-[1px] mx-auto" />
+				<Separator className="my-4 md:my-0 w-full bg-[#00000063] h-[1px] mx-auto" />
 			</div>
 			<Sidebar />
 			{children}

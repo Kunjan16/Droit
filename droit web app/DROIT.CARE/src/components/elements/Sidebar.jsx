@@ -8,7 +8,7 @@ import { FaUserCircle, FaPen } from "react-icons/fa";
 const Sidebar = () => {
 	return (
 		<nav className="w-full h-auto relative">
-			<SheetContent side={"left"} className="w-full h-auto lg:w-[30%] xl:w-[25%] bg-[#E4EBF2] overflow-y-auto flex flex-col">
+			<SheetContent side={"left"} className="w-full no-scrollbar h-auto sm:w-full bg-[#E4EBF2] overflow-y-auto flex flex-col">
 				<SheetHeader className="w-full bg-[#1F2B5B] rounded-xl flex items-center justify-between px-3 pl-6 py-3 flex-row">
 					<SheetClose asChild>
 						<Link to="/">
@@ -19,7 +19,7 @@ const Sidebar = () => {
 						<IoIosClose style={{ margin: 0 }} className="text-white -mt-5 text-4xl cursor-pointer" />
 					</SheetClose>
 				</SheetHeader>
-				<div className="w-full px-3 pb-6   flex-grow">
+				<div className="w-full px-0 pb-6   flex-grow">
 					<div className="w-full rounded-xl py-4 mb-4 mt-2 pl-4 bg-white flex items-center justify-start relative gap-1">
 						<FaUserCircle className="text-6xl mr-2" />
 						<div className="flex w-8/12 flex-col items-start justify-start gap-1">
@@ -45,7 +45,7 @@ const Sidebar = () => {
 							Specialties
 						</NavLink>
 					</SheetClose>
-					<ul className="flex my-3 gap-2 items-start justify-center flex-col pl-3">
+					<ul className="flex my-1 mb-2 gap-1 items-start justify-center flex-col pl-3">
 						<SheetClose asChild>
 							<NavLink to="/specialties/dermatology">
 								<li className="text-base font-normal">Dermatology</li>
@@ -61,7 +61,7 @@ const Sidebar = () => {
 					<Separator className="my-2 w-full bg-[#1F2B5B] h-[1.5px] mx-auto" />
 					<SheetClose asChild>
 						<NavLink to="/doctors" className="text-xl sensation-bold font-bold">
-							Doctors & Nurses List
+							Doctors & Nurses Directory
 						</NavLink>
 					</SheetClose>
 					<Separator className="my-2 w-full bg-[#1F2B5B] h-[1.5px] mx-auto" />
