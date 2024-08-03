@@ -127,43 +127,44 @@ export default function Login() {
 			<img src="src/assets/signinimages/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
 
 			<div className="place-content-start">
-				<div className="text-left mt-[36.91px] ml-[20px]">
+				<div className="text-left py-8 pl-8">
 					<p className="text-cyan-300 text-[32px] font-bold font-sansation leading-9">Sign In</p>
 					<p className="w-[287px] mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
 						Login to Droit to Book Your Appointment Today!
 					</p>
 				</div>
-				<div className="ml-[20px] mr-[20px] mt-[26px]">
+				<div className="py-6 px-5 flex flex-col items-center justify-start gap-4">
 					<input
 						type="text"
 						name="email"
 						value={formData.email}
 						onChange={handleChange}
 						placeholder="Email"
-						className={`w-[95%] h-[58px] mt-[16px] p-2 text-white ${
+						className={`w-full px-3 py-4 text-white placeholder:text-white ${
 							errors.email ? "border-red-500" : "border-white/opacity-40"
-						} bg-[#5f6375] rounded-lg border backdrop-blur-sm text-sm font-light font-['Poppins']`}
+						} bg-[#5f6375] rounded-lg backdrop-blur-sm border text-sm font-normal`}
 					/>
-					{errors.email && <p className="text-red-500 text-xs">{errors.email}</p>}
+					{errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
 
-					<div className="relative">
+					<div className="relative w-full">
 						<input
 							type={showPassword ? "text" : "password"}
 							name="password"
 							value={formData.password}
 							onChange={handleChange}
 							placeholder="Password"
-							className={`w-[95%] h-[58px] mt-[16px] p-2 text-white ${
+							className={`w-full px-3 py-4 text-white ${
 								errors.password ? "border-red-500" : "border-white/opacity-40"
-							} bg-[#5f6375] rounded-lg border backdrop-blur-sm text-sm font-light font-['Poppins']`}
+							} bg-[#5f6375] rounded-lg border backdrop-blur-sm text-sm placeholder:text-white font-normal`}
 						/>
 						<div
-							className="w-[30px] h-[30px] flex items-center justify-center absolute right-5 top-11 transform -translate-y-1/2"
+							className=" w-6 flex items-center justify-center absolute right-4 top-1/2 transform -translate-y-1/2"
 							onClick={() => setShowPassword(!showPassword)}
 						>
 							<img
 								src={showPassword ? "src/assets/signinimages/eye-closed.png" : "src/assets/signinimages/eye-open.png"}
 								alt="Toggle Password Visibility"
+								className="w-full"
 							/>
 						</div>
 					</div>
@@ -178,22 +179,18 @@ export default function Login() {
 					</p>
 					<div className="flex items-center gap-[5px] mt-[30px]">
 						<div className="flex-grow border-t border-white/50"></div>
-						<span className="text-white text-sm font-normal font-['Poppins']">Or</span>
+						<span className="text-white text-sm font-normal">Or</span>
 						<div className="flex-grow border-t border-white/50"></div>
 					</div>
 					<div
-						className="w-[335px] h-[49px] mt-[30px] ml-[10px] cursor-pointer relative bg-white rounded-3xl flex items-center"
+						className="w-10/12 px-6 py-2 cursor-pointer relative bg-white rounded-full flex items-center justify-center gap-2"
 						onClick={useLogin}
 					>
-						<img
-							className="w-[37.54px] h-[37.54px] absolute left-[57%] top-[6px]"
-							src="src/assets/signinimages/google-logo.png"
-							alt="Google"
-						/>
-						<span className="text-black text-base font-bold font-sansation ml-[40%] ">Google</span>
+						<span className="text-black text-base font-bold font-sansation">Google</span>
+						<img className="w-12" src="src/assets/signinimages/google-logo.png" alt="Google" />
 					</div>
 					<button
-						className="w-[335px] h-[49px] mt-[225px] mb-[27px] bg-gradient-to-r from-cyan-300 to-sky-700 rounded-3xl relative z-40 text-white text-xl font-bold font-urbanist text-center pt-[10px]"
+						className="px-4 py-4 mt-20 sensation-bold w-10/12 bg-gradient-to-r from-cyan-300 to-sky-700 rounded-full relative z-40 text-white text-base font-bold font-urbanist text-center"
 						onClick={handleSubmit}
 					>
 						Login

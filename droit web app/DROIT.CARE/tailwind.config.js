@@ -11,6 +11,7 @@ export default {
 			padding: "2rem",
 			screens: {
 				"2xl": "1400px",
+				desktop: "1240px",
 			},
 		},
 		extend: {
@@ -67,6 +68,9 @@ export default {
 			animation: {
 				"accordion-down": "accordion-down 0.2s ease-out",
 				"accordion-up": "accordion-up 0.2s ease-out",
+			},
+			screens: {
+				desktop: "1200px", // Add custom breakpoint
 			},
 		},
 	},
