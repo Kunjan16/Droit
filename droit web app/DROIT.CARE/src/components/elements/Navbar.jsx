@@ -19,19 +19,19 @@ const Navbar = () => {
 				<img src={logo} alt="logo" className="w-28 h-6" />
 			</Link>
 			<ul className="hidden mr-auto desktop:flex items-center justify-center gap-4">
-				<Link to="/contact" className="text-base font-bold">
+				<Link to="/about" className="text-base font-bold">
 					About Us
 				</Link>
-				<Link to="/contact" className="text-base font-bold">
+				<Link to="/specialities" className="text-base font-bold">
 					Specialties
 				</Link>
-				<Link to="/contact" className="text-base font-bold">
+				<Link to="/testinomials" className="text-base font-bold">
 					Testimonials
 				</Link>
-				<Link to="/contact" className="text-base font-bold">
+				<Link to="/doctors" className="text-base font-bold">
 					Doctor & Nurses Directory
 				</Link>
-				<Link to="/contact" className="text-base font-bold">
+				<Link to="/resource" className="text-base font-bold">
 					Resources
 				</Link>
 				<Link to="/contact" className="text-base font-bold">

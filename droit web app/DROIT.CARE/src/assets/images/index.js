@@ -2,7 +2,7 @@ import doc1 from "./doc1.png";
 import doc2 from "./doc2.png";
 import doc3 from "./doc3.png";
 import doc4 from "./doc4.png";
-import doc5 from "./doc5.png";
+
 import doc6 from "./doc6.png";
 import doc7 from "./doc7.png";
 import dp1 from "./dp1.png";
@@ -148,6 +148,7 @@ import prashant from "./prashant.jpeg";
 import amita from "./amita.jpg";
 import sunil from "./sunil.jpg";
 import shrayansh from "./sharayansh.jpg.png";
+import doc5 from "./doc5.svg";
 
 export {
 	ann,
@@ -205,6 +206,7 @@ export {
 	labourprep,
 	documentation,
 	newborn,
+	doc5,
 
 	// !!need to change below
 	sthethoscope,
@@ -248,7 +250,6 @@ export {
 	doc2,
 	doc3,
 	doc4,
-	doc5,
 	doc6,
 	doc7,
 	star2,

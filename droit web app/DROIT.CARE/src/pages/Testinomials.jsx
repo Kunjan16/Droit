@@ -81,7 +81,7 @@ const Testinomials = () => {
 					</div>
 				</div>
 
-				<div className="flex justify-between px-8 items-center gap-4 mt-4 mb-12 select-none">
+				<div className="flex justify-between px-8 items-center gap-4 mt-4 relative z-40 mb-12 select-none">
 					<div>
 						<h2 className="text-2xl font-semibold text-[#5FD7ED]">
 							{currentPage < 10 ? "0" + currentPage : currentPage} <span className="text-black font-medium">/ {totalPages}</span>
