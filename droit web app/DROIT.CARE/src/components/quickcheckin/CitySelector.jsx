@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
 
 const CitySelector = ({ onChange }) => {
     return (
-        <div className="w-[335px] h-[58px] mt-[18px] ml-[58px] bg-[#5f6375] text-white relative z-40 mr-[50px]">
+        <div className="w-[335px] h-[58px] mt-[18px] bg-[#5f6375] text-white relative z-40 mr-[50px]">
           <select
             id="city"
             name="city"

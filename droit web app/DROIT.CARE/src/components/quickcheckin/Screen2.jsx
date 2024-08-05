@@ -16,11 +16,11 @@ export default function Screen2({ onStart, updateFormData }) {
     };
 
     return (
-        <div>
-            <div className="w-[335px] mt-[195px] ml-[5px] mr-[20px] text-zinc-100 text-xl font-semibold font-['Urbanist']">
+        <div className="px-14">
+            <div className="w-[335px] mt-[195px] text-zinc-100 text-xl font-semibold font-['Urbanist']">
                 What is your current status?
             </div>
-            <div className="flex flex-col gap-4 ml-[50px] mr-[20px] mt-[32px]">
+            <div className="flex flex-col gap-4 mt-[32px]">
                 <div
                     className={`w-[345px] h-[58px] cursor-pointer bg-[#5f6375] rounded-lg border-2 backdrop-blur-sm ${selectedOption === 'Carrying the baby' ? 'border-green-500' : 'border-gray-300'}`}
                     onClick={() => handleOptionChange('Carrying the baby')}
@@ -39,7 +39,7 @@ export default function Screen2({ onStart, updateFormData }) {
                 </div>
             </div>
             <button
-                className={`w-[335px] h-[49px] mt-[362px] mb-[27px] bg-gradient-to-r from-cyan-300 to-sky-700 rounded-3xl ${!selectedOption ? 'opacity-50 cursor-not-allowed' : ''}`}
+                className={`w-[335px] h-[49px] mt-[170%] mb-[10%] bg-gradient-to-r from-cyan-300 to-sky-700 rounded-3xl ${!selectedOption ? 'opacity-50 cursor-not-allowed' : ''}`}
                 onClick={handleNext}
                 disabled={!selectedOption}
             >

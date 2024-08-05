@@ -121,7 +121,7 @@ export default function Screen1({ onStart, updateFormData }) {
     };
 
     return (
-        <div className='place-content-center text-white'>
+        <div className='flex flex-col justify-center px-14 text-white'>
             <p className="text-zinc-100 text-lg font-semibold pt-[100px] font-['Urbanist'] capitalize leading-snug">
                 Provide the details of the patients
             </p>
@@ -187,6 +187,7 @@ export default function Screen1({ onStart, updateFormData }) {
                 Next
             </button>
         </div>
+        
     );
 }
 

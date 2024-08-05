@@ -47,11 +47,11 @@ export default function Screen5({ onNext, updateFormData }) {
     };
 
     return (
-        <div>
-            <div className="w-[336.50px] text-zinc-100 text-xl font-semibold font-['Urbanist'] leading-snug text-left mt-[108px] mx-[20px]">
+        <div className="pl-10">
+            <div className="w-[336.50px] text-zinc-100 text-xl font-semibold font-['Urbanist'] leading-snug text-left mt-[108px]">
                 Do you have any known medical conditions?
             </div>
-            <div className="flex flex-col gap-4 ml-[50px] mr-[20px] mt-[32px]">
+            <div className="flex flex-col gap-4 mr-[20px] mt-[32px]">
                 {options.map((option, index) => (
                     <div
                         key={index}
