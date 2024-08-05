@@ -110,7 +110,7 @@ export default function Carousel() {
 
         {currentSlide >= 1 ? (
           <div className="ml-[30px] mr-[18px] mt-[38px]">
-            <p className="text-white text-base font-light font-['Poppins'] uppercase leading-loose">{progress}%</p>
+            <p className="text-white text-center text-base font-light font-['Poppins'] uppercase leading-loose">{progress}%</p>
             <div className="progress-bar border w-[375px] h-[15px] bg-gray-800 rounded-[60px]">
               <div
                 className="progress h-[11px] bg-gradient-to-r from-cyan-300 to-sky-700 rounded-[60px]"
