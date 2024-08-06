@@ -57,14 +57,14 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 					<OurPartnersCorousel />
 				</section>
 			)}
-			<div className={isFAQsHOWN ? "mt-20 h-96 py-6 relative md:h-fit md:py-9 md:mt-0 md:px-16 " : "mt-0 relative h-96 py-6"}>
+			<div className={isFAQsHOWN ? "mt-20 h-96 py-6 relative md:h-fit md:py-9 md:mt-20 md:px-16 md:mb-0" : "mt-0 relative h-96 py-6"}>
 				<h2 className="text-balance mb-8 text-4xl font-bold text-white w-3/4 md:w-[60%] md:mb-5 md:text-5xl lg:text-6xl">
 					Ready to Start your Journey?
 				</h2>
 				<p className="text-sm font-normal text-[#C6C6C6] text-balance tracking-wider w-9/12 md:w-3/5 md:text-xl">
 					Book your first consultation today and discover the convenience of expert care at home.
 				</p>
-				<Link to="/contact">
+				<Link to="/contact" className="">
 					<Button
 						onClick={() => {
 							window.open("https://wa.me/+919880891675?text=Hii", "_blank");
@@ -79,7 +79,7 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 				<img src={star2} alt="star" className="absolute top-20 right-20" />
 				<img src={ellipse3} alt="star" className="absolute -bottom-100 right-0" />
 				<img src={ellipse4} alt="star" className="absolute -bottom-64 z-20 right-0" />
-				<img src={doc5} className="absolute -right-10 md:right-0 lg:right-10 w-2/3 bottom-0 md:w-7/12 lg:w-5/12" alt="doctor" />
+				<img src={doc5} className="absolute -right-10 md:right-0 lg:right-10 w-2/3 -bottom-1 md:w-[564px]" alt="doctor" />
 			</div>
 		</section>
 	);

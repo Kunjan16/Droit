@@ -26,11 +26,11 @@ export default WhyDroit;
 
 const WhyDroitCard = ({ data }) => {
 	return (
-		<Card className="min-w-[302px] max-w-md sm:w-1/5">
+		<Card className="min-w-[302px] lg:min-w-[182px] lg:h-72 max-w-md sm:w-1/5">
 			<CardHeader className="flex sm:flex-col items-start sm:items-center gap-5 sm:gap-4 flex-row justify-center lg:flex-col">
 				<img src={data?.img} className="w-16" alt="icon" />
 				<section className="">
-					<CardTitle className="text-lg sensation-bold font-bold text-black leading-3 mb-3 sm:text-center">{data?.title}</CardTitle>
+					<CardTitle className="text-lg sensation-bold font-bold text-black leading-5 mb-3 sm:text-center">{data?.title}</CardTitle>
 					<CardDescription className="text-sm font-normal sm:text-center">{data?.description}</CardDescription>
 				</section>
 			</CardHeader>

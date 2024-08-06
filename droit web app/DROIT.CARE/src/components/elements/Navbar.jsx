@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import logo from "../../assets/images/logo.png";
 import { SheetTrigger } from "@/components/ui/sheet";
 import { FaSearch, FaUserCircle } from "react-icons/fa";
@@ -18,30 +18,30 @@ const Navbar = () => {
 			<Link to="/" className="mr-auto desktop:ml-0 ml-4">
 				<img src={logo} alt="logo" className="w-28 h-6" />
 			</Link>
-			<ul className="hidden mr-auto desktop:flex items-center justify-center gap-4">
-				<Link to="/about" className="text-base font-bold">
+			<ul className="hidden mr-auto desktop:flex items-center justify-center gap-8">
+				<NavLink to="/about" className="text-base sensation-bold font-bold">
 					About Us
-				</Link>
-				<Link to="/specialities" className="text-base font-bold">
+				</NavLink>
+				<NavLink to="/specialities" className="text-base sensation-bold font-bold">
 					Specialties
-				</Link>
-				<Link to="/testinomials" className="text-base font-bold">
+				</NavLink>
+				<NavLink to="/testinomials" className="text-base sensation-bold font-bold">
 					Testimonials
-				</Link>
-				<Link to="/doctors" className="text-base font-bold">
+				</NavLink>
+				<NavLink to="/doctors" className="text-base sensation-bold font-bold">
 					Doctor & Nurses Directory
-				</Link>
-				<Link to="/resource" className="text-base font-bold">
+				</NavLink>
+				<NavLink to="/resource" className="text-base sensation-bold font-bold">
 					Resources
-				</Link>
-				<Link to="/contact" className="text-base font-bold">
+				</NavLink>
+				<NavLink to="/contact" className="text-base sensation-bold font-bold">
 					Contact Us
-				</Link>
+				</NavLink>
 			</ul>
 			<button className="py-2 px-1 mr-4  md:block hidden bg-white rounded-lg">
 				<FaSearch className="w-12" />
 			</button>
-			<button className="blue-gradient py-3 px-9 text-white sensation-bold text-xs font-bold rounded-full">Sign In</button>
+			{/* <button className="blue-gradient py-3 px-9 text-white sensation-bold text-xs font-bold rounded-full">Sign In</button> */}
 		</header>
 	);
 };

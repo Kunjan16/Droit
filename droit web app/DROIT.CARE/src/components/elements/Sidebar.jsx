@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { SheetClose, SheetContent, SheetHeader } from "@/components/ui/sheet";
 import { IoIosClose, IoIosLogOut } from "react-icons/io";
 import { logowhite } from "@/assets/images";
@@ -20,7 +21,7 @@ const Sidebar = () => {
 					</SheetClose>
 				</SheetHeader>
 				<div className="w-full px-0 pb-6   flex-grow">
-					<div className="w-full rounded-xl py-4 mb-4 mt-2 pl-4 bg-white flex items-center justify-start relative gap-1">
+					{/* <div className="w-full rounded-xl py-4 mb-4 mt-2 pl-4 bg-white flex items-center justify-start relative gap-1">
 						<FaUserCircle className="text-6xl mr-2" />
 						<div className="flex w-8/12 flex-col items-start justify-start gap-1">
 							<h3 className="font-bold sensation-bold text-lg">Smit Jonish</h3>
@@ -33,7 +34,7 @@ const Sidebar = () => {
 							</p>
 						</div>
 						<FaPen className="absolute top-5 right-6 text-gray-400 cursor-pointer" />
-					</div>
+					</div> */}
 					<SheetClose asChild>
 						<NavLink to="/about" className="text-xl sensation-bold font-bold">
 							About Us
@@ -84,11 +85,11 @@ const Sidebar = () => {
 					</SheetClose>
 					<Separator className="my-2 opacity-0 w-full bg-[#1F2B5B] h-[1.5px] mx-auto" />
 				</div>
-				<SheetClose asChild>
+				{/* <SheetClose asChild>
 					<NavLink to="/" className="text-xl flex items-center justify-start gap-3 mt-auto sensation-bold font-bold ml-4">
 						<IoIosLogOut className="rotate-180 font-bold text-2xl" /> Logout
 					</NavLink>
-				</SheetClose>
+				</SheetClose> */}
 			</SheetContent>
 		</nav>
 	);

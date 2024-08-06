@@ -28,8 +28,8 @@ const GalleryCarousel = ({ data }) => {
 
 	return (
 		<section className="w-full my-6 select-none">
-			<Carousel setApi={setApi} className="w-full mx-auto max-w-md py-4 px-2">
-				<CarouselContent className="mx-auto w-10/12">
+			<Carousel setApi={setApi} className="w-full md:w-[90%] lg:w-[90%]  mx-auto">
+				<CarouselContent className="w-[87%] sm:w-1/2 md:w-2/5 lg:w-[30%] mx-auto">
 					{data?.map((item, index) => (
 						<CarouselItem
 							key={index} // Use index as key to avoid warnings

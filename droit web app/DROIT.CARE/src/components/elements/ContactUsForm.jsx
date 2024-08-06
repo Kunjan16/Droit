@@ -110,118 +110,124 @@ const ContactUsForm = () => {
 	};
 
 	return (
-		<div className="w-full px-5 mx-auto mt-8">
+		<div className="w-full lg:w-3/5 px-5 mx-auto mt-8 lg:mt-4">
 			<form onSubmit={handleSubmit} className="pt-6 pb-8 mb-4">
-				<div className="mb-4">
-					<label className="block text-[#494949] text-base mb-1 font-normal" htmlFor="fullName">
-						Full Name
-					</label>
-					<input
-						className={`shadow-md appearance-none border-none outline-none rounded-lg w-full py-4 px-4 placeholder:text-gray-400 text-black text-base font-medium  ${
-							nameError ? "border-red-500 font-bold" : ""
-						}`}
-						id="fullName"
-						type="text"
-						placeholder="Full Name"
-						value={name}
-						onChange={(e) => setFullName(e.target.value)}
-						required
-					/>
-					{nameError && <p className="text-red-500 text-xs italic">{nameError}</p>}
-				</div>
-				<div className="mb-4">
-					<label className="block text-[#494949] text-base mb-1 font-normal" htmlFor="email">
-						Email Address
-					</label>
-					<input
-						className={`shadow-md appearance-none border-none outline-none rounded-lg w-full py-4 px-4 placeholder:text-gray-400 text-black text-base font-medium ${
-							emailError ? "border-red-500 font-bold" : ""
-						}`}
-						id="email"
-						type="email"
-						placeholder="Email Address"
-						value={email}
-						onChange={(e) => setEmail(e.target.value)}
-						required
-					/>
-					{emailError && <p className="text-red-500 text-xs italic">{emailError}</p>}
-				</div>
-				<div className="mb-4">
-					<label className="block text-[#494949] text-base mb-1 font-normal" htmlFor="phoneNumber">
-						Phone Number
-					</label>
-					<input
-						className={`shadow-md appearance-none border-none outline-none rounded-lg w-full py-4 px-4 placeholder:text-gray-400 text-black text-base font-medium ${
-							phoneError ? "border-red-500 font-bold" : ""
-						}`}
-						id="phoneNumber"
-						type="tel"
-						placeholder="Phone Number"
-						value={phone}
-						onChange={(e) => setPhoneNumber(e.target.value)}
-						required
-					/>
-					{phoneError && <p className="text-red-500 text-xs italic">{phoneError}</p>}
-				</div>
-				<div className="mb-4">
-					<label className="block text-[#494949] text-base mb-1 font-normal" htmlFor="serviceType">
-						Type of Service Needed
-					</label>
-					<div className="relative w-full" onClick={() => setIsOpen(!isOpen)}>
-						<FaAngleDown
-							className={`absolute top-1/2 right-6 transform origin-center  transition-transform duration-300 pointer-events-none`}
-							style={isOpen ? { transform: "translateY(-50%) rotate(180deg)" } : { transform: "translateY(-50%)" }}
-						/>
-						<select
-							className={`shadow-md appearance-none border-none outline-none rounded-lg w-full py-4 px-4 placeholder:text-gray-400 text-gray-400 text-base font-medium ${
-								serviceTypeError ? "border-red-500 font-bold" : ""
+				<div className="w-full flex flex-col md:flex-row md:gap-6">
+					<div className="mb-4 w-full">
+						<label className="block text-[#494949] text-sm mb-1 font-normal" htmlFor="fullName">
+							Full Name
+						</label>
+						<input
+							className={`shadow-md appearance-none border-none outline-none rounded-[8px] w-full py-4 px-4 placeholder:text-gray-400 text-black text-base font-medium  ${
+								nameError ? "border-red-500 font-bold" : ""
 							}`}
-							id="serviceType"
-							value={type_of_service}
-							onChange={(e) => setServiceType(e.target.value)}
+							id="fullName"
+							type="text"
+							placeholder="Full Name"
+							value={name}
+							onChange={(e) => setFullName(e.target.value)}
 							required
-						>
-							<option style={{ padding: "24px" }} value="">
-								Select Type of Service
-							</option>
-							<option value="Maternity Care">Maternity Care</option>
-							<option value="Vaccination">Vaccination</option>
-							<option value="Critical Care">Critical Care</option>
-							<option value="Dermatology">Dermatology</option>
-							<option value="General consultation">General consultation</option>
-						</select>
+						/>
+						{nameError && <p className="text-red-500 text-xs italic">{nameError}</p>}
 					</div>
-					{serviceTypeError && <p className="text-red-500 text-xs italic">{serviceTypeError}</p>}
+					<div className="mb-4 w-full">
+						<label className="block text-[#494949] text-sm mb-1 font-normal" htmlFor="email">
+							Email Address
+						</label>
+						<input
+							className={`shadow-md appearance-none border-none outline-none rounded-[8px] w-full py-4 px-4 placeholder:text-gray-400 text-black text-base font-medium ${
+								emailError ? "border-red-500 font-bold" : ""
+							}`}
+							id="email"
+							type="email"
+							placeholder="Email Address"
+							value={email}
+							onChange={(e) => setEmail(e.target.value)}
+							required
+						/>
+						{emailError && <p className="text-red-500 text-xs italic">{emailError}</p>}
+					</div>
 				</div>
-				<div className="mb-4">
-					<label className="block text-[#494949] text-base mb-1 font-normal" htmlFor="description">
-						Description (Brief Description of Health Concern)
-					</label>
-					<textarea
-						className={`shadow-md appearance-none border-none outline-none rounded-lg w-full py-2 px-3 placeholder:text-gray-400 text-black text-base  focus:outline-none ${
-							descriptionError ? "border-red-500 font-bold" : ""
-						}`}
-						id="description"
-						placeholder="Description"
-						value={description}
-						onChange={(e) => setDescription(e.target.value)}
-						rows="4"
-						required
-					/>
-					{descriptionError && <p className="text-red-500 text-xs italic">{descriptionError}</p>}
+				<div className="w-full flex flex-col md:flex-row md:gap-6">
+					<div className="mb-4 w-full">
+						<label className="block text-[#494949] text-base mb-1 font-normal" htmlFor="phoneNumber">
+							Phone Number
+						</label>
+						<input
+							className={`shadow-md appearance-none border-none outline-none rounded-[8px] w-full py-4 px-4 placeholder:text-gray-400 text-black text-base font-medium ${
+								phoneError ? "border-red-500 font-bold" : ""
+							}`}
+							id="phoneNumber"
+							type="tel"
+							placeholder="Phone Number"
+							value={phone}
+							onChange={(e) => setPhoneNumber(e.target.value)}
+							required
+						/>
+						{phoneError && <p className="text-red-500 text-xs italic">{phoneError}</p>}
+					</div>
+					<div className="mb-4 w-full">
+						<label className="block text-[#494949] text-base mb-1 font-normal" htmlFor="serviceType">
+							Type of Service Needed
+						</label>
+						<div className="relative w-full" onClick={() => setIsOpen(!isOpen)}>
+							<FaAngleDown
+								className={`absolute top-1/2 right-6 transform origin-center  transition-transform duration-300 pointer-events-none`}
+								style={isOpen ? { transform: "translateY(-50%) rotate(180deg)" } : { transform: "translateY(-50%)" }}
+							/>
+							<select
+								className={`shadow-md appearance-none border-none outline-none rounded-[8px] w-full py-4 px-4 placeholder:text-gray-400 text-gray-400 text-base font-medium ${
+									serviceTypeError ? "border-red-500 font-bold" : ""
+								}`}
+								id="serviceType"
+								value={type_of_service}
+								onChange={(e) => setServiceType(e.target.value)}
+								required
+							>
+								<option style={{ padding: "24px" }} value="">
+									Select Type of Service
+								</option>
+								<option value="Maternity Care">Maternity Care</option>
+								<option value="Vaccination">Vaccination</option>
+								<option value="Critical Care">Critical Care</option>
+								<option value="Dermatology">Dermatology</option>
+								<option value="General consultation">General consultation</option>
+							</select>
+						</div>
+						{serviceTypeError && <p className="text-red-500 text-xs italic">{serviceTypeError}</p>}
+					</div>
 				</div>
-				<div className="mb-4">
-					<label className="block text-[#494949] text-base mb-1 font-normal" htmlFor="medicalHistory">
-						Any Previous Medical History or Ongoing Treatments (optional)
-					</label>
-					<textarea
-						className="shadow-md appearance-none border-none outline-none rounded-lg w-full py-2 px-3 placeholder:text-gray-400 text-black text-base  focus:outline-none"
-						id="medicalHistory"
-						placeholder="Medical History"
-						value={medical_histor}
-						onChange={(e) => setMedicalHistory(e.target.value)}
-						rows="4"
-					/>
+				<div className="w-full flex flex-col lg:flex-row lg:gap-6">
+					<div className="mb-4 w-full">
+						<label className="block text-[#494949] text-base  mb-1 font-normal" htmlFor="description">
+							Description (Brief Description of Health Concern)
+						</label>
+						<textarea
+							className={`shadow-md appearance-none border-none outline-none rounded-lg w-full py-2 px-3 placeholder:text-gray-400 text-black text-base  focus:outline-none ${
+								descriptionError ? "border-red-500 font-bold" : ""
+							}`}
+							id="description"
+							placeholder="Description"
+							value={description}
+							onChange={(e) => setDescription(e.target.value)}
+							rows="4"
+							required
+						/>
+						{descriptionError && <p className="text-red-500 text-xs italic">{descriptionError}</p>}
+					</div>
+					<div className="mb-4 w-full">
+						<label className="block text-[#494949] text-base mb-1 font-normal" htmlFor="medicalHistory">
+							Any Previous Medical History or Ongoing Treatments (optional)
+						</label>
+						<textarea
+							className="shadow-md appearance-none border-none outline-none rounded-lg w-full py-2 px-3 placeholder:text-gray-400 text-black text-base  focus:outline-none"
+							id="medicalHistory"
+							placeholder="Medical History"
+							value={medical_histor}
+							onChange={(e) => setMedicalHistory(e.target.value)}
+							rows="4"
+						/>
+					</div>
 				</div>
 				<div className="flex items-center w-full justify-between">
 					<button className="w-full blue-gradient py-3 px-6  rounded-3xl text-center text-white text-xl font-bold " type="submit">
