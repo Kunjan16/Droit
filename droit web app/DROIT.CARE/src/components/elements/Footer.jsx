@@ -7,8 +7,8 @@ const Footer = () => {
 		<footer className="bg-white py-12">
 			<div className="py-4 px-8 md:flex md:items-start md:justify-between w-full md:gap-4">
 				<div className="md:w-1/2 xl:w-[40%]">
-					<img src={logo} alt="image not found" className="w-36 mb-8 " />
-					<p className="text-[#7C7C7C] text-xs font-normal mb-4 leading-[17px] max-w-sm mt-[12px]">
+					<img src={logo} alt="image not found" className="w-36 mb-4 " />
+					<p className="text-[#7C7C7C] text-xs font-normal mb-8 leading-[17px] max-w-sm mt-[12px]">
 						Droit is revolutionising healthcare delivery by bringing expert medical care to your doorstep. Our innovative approach
 						combines the expertise of top doctors via video consultations with the hands-on care of skilled nurses in your home.
 						We&apos;re committed to making quality healthcare accessible, comfortable, and personalised for every patient
@@ -31,7 +31,7 @@ const Footer = () => {
 				</div>
 				<div className="md:w-1/2 xl:w-[60%] ">
 					<h5 className="text-[#1F2B5B] text-lg font-bold sensation-bold capitalize">Links</h5>
-					<ul className="flex md:flex-col lg:flex-row items-start  justify-start flex-wrap md:gap-y-1  font-semibold text-neutral-400 text-lg capitalize">
+					<ul className="flex md:flex-col lg:flex-row lg:gap-4 items-start  justify-start flex-wrap md:gap-y-1  font-semibold text-neutral-400 text-lg capitalize">
 						<ul className="flex flex-col md:flex-row gap-4 items-start justify-start">
 							<Link to="/about">
 								<li className="text-[#9B9B9C] font-normal md:text-base  text-sm mt-2">About Us</li>

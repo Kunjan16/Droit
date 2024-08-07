@@ -149,9 +149,15 @@ import amita from "./amita.jpg";
 import sunil from "./sunil.jpg";
 import shrayansh from "./sharayansh.jpg.png";
 import doc5 from "./doc5.svg";
+import homecarousel from "./homecarousel.svg";
+import circularellipse from "./circularellipse.svg";
+import vector9 from "./Vector9.svg";
 
 export {
 	ann,
+	vector9,
+	homecarousel,
+	circularellipse,
 	prashant,
 	amita,
 	sunil,

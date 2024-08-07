@@ -6,7 +6,7 @@ import { Rating } from "react-simple-star-rating";
 
 const Testinomials = () => {
 	const [currentPage, setCurrentPage] = useState(1);
-	const testimonialsPerPage = 3;
+	const testimonialsPerPage = 10;
 	const totalPages = Math.ceil(testinomails.length / testimonialsPerPage);
 	const sectionRef = useRef(null);
 
@@ -40,39 +40,43 @@ const Testinomials = () => {
 
 	return (
 		<main className="w-full">
-			<section ref={sectionRef} className="w-full px-5">
-				<h2 className="text-[32px] mb-1 mt-8 text-balance font-bold text-center">The Honest Review From Our Client</h2>
-				<p className="text-base font-normal text-center text-balance w-11/12 mx-auto my-4">
-					Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget{" "}
+			<section ref={sectionRef} className="w-full flex flex-col items-center md:flex-row md:my-6 md:justify-between md:gap-4 px-5 md:px-10">
+				<h2 className="text-[32px] sm:w-2/3 md:text-5xl  text-balance font-bold leading-9 text-center md:text-left">
+					The Honest Review From Our Client
+				</h2>
+				<p className="text-base font-normal text-center md:text-left text-balance md:text-pretty w-11/12 md:w-2/5  mx-auto my-4">
+					Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget
 				</p>
 			</section>
-			<section className="w-full max-w-xl mx-auto mt-8 px-5">
-				{getCurrentTestimonials().map((testimonial, index) => (
-					<div key={index} className="bg-white shadow-lg p-6 relative rounded-xl mb-6">
-						<div className="flex gap-2 items-center">
-							<Rating
-								iconsCount={5}
-								initialValue={testimonial?.rating}
-								readonly={true}
-								size={20}
-								fillColor="red"
-								SVGstrokeColor="yellow"
-								className="w-full ratingss"
-								allowFraction={true}
-							/>
-							<p>{testimonial?.rating || 0}</p>
-						</div>
-						<img src={quotes} alt="vector quotes" className="absolute top-12 left-5" />
-						<p className="text-base w-11/12 text-balance font-normal mt-4 mb-8">{testimonial.heading}</p>
-						<div className="flex items-center gap-4">
-							<img src={testimonial.img} alt={testimonial.name} className="w-16 h-16 rounded-full mr-4" />
-							<div>
-								<h3 className="font-semibold text-xl text-[#1F2B5B]">{testimonial.name}</h3>
-								<p className="text-base">{testimonial.location}</p>
+			<section className="w-full max-w-xl md:max-w-full mx-auto mt-8 px-5 md:px-10">
+				<div className="w-full flex flex-col items-center md:flex-row md:justify-center md:flex-wrap justify-start gap-4">
+					{getCurrentTestimonials().map((testimonial, index) => (
+						<div key={index} className="bg-white shadow-lg p-6 relative rounded-xl mb-6 max-w-sm md:max-w-[375px]">
+							<div className="flex gap-2 items-center">
+								<Rating
+									iconsCount={5}
+									initialValue={testimonial?.rating}
+									readonly={true}
+									size={20}
+									fillColor="red"
+									SVGstrokeColor="yellow"
+									className="w-full ratingss"
+									allowFraction={true}
+								/>
+								<p>{testimonial?.rating || 0}</p>
+							</div>
+							<img src={quotes} alt="vector quotes" className="absolute top-12 left-5" />
+							<p className="text-base w-11/12 text-balance font-normal mt-4 mb-8">{testimonial.heading}</p>
+							<div className="flex items-center gap-4">
+								<img src={testimonial.img} alt={testimonial.name} className="w-16 h-16 rounded-full mr-4" />
+								<div>
+									<h3 className="font-semibold text-xl text-[#1F2B5B]">{testimonial.name}</h3>
+									<p className="text-base">{testimonial.location}</p>
+								</div>
 							</div>
 						</div>
-					</div>
-				))}
+					))}
+				</div>
 				<div className="flex justify-center mt-4">
 					<div className="flex">
 						{Array.from({ length: totalPages }, (_, i) => (
@@ -81,7 +85,7 @@ const Testinomials = () => {
 					</div>
 				</div>
 
-				<div className="flex justify-between px-8 items-center gap-4 mt-4 relative z-40 mb-12 select-none">
+				<div className="flex justify-between px-8 md:px-10 pb-32 items-center gap-4 mt-4 relative z-40 select-none">
 					<div>
 						<h2 className="text-2xl font-semibold text-[#5FD7ED]">
 							{currentPage < 10 ? "0" + currentPage : currentPage} <span className="text-black font-medium">/ {totalPages}</span>

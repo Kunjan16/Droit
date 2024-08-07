@@ -52,8 +52,16 @@ const Resource = () => {
 	return (
 		<main className="w-full">
 			<GalleryCorousel data={ResourcesData.corouselData} />
-			<Tabs value={activeTab} ref={sectionRef} onValueChange={handleTabChange} className="w-full">
-				<TabsList className="grid bg-transparent w-full grid-cols-4">
+			<section className="px-5 md:px-10 flex flex-col items-center w-full justify-start gap-5 mt-20 ">
+				<h2 className="text-[32px] md:text-5xl leading-[50px] sensation-bold max-w-sm md:max-w-lg text-center text-balance">
+					Explore Our Resources for Better Living
+				</h2>
+				<p className="text-base w-4/5 text-center text-balance">
+					Discover our expert-written articles and blog posts for the latest health trends, medical advancements, and wellness tips.
+				</p>
+			</section>
+			<Tabs value={activeTab} ref={sectionRef} onValueChange={handleTabChange} className="w-full mt-10 max-w-[550px] mx-auto">
+				<TabsList className="flex items-center justify-center gap-4 bg-transparent">
 					<TabsTrigger
 						className="text-base font-semibold data-[state=active]:whitespace-break-spaces whitespace-break-spaces data-[state=active]:bg-transparent data-[state=active]:shadow-none  data-[state=active]:underline "
 						value="all"
@@ -81,10 +89,10 @@ const Resource = () => {
 				</TabsList>
 			</Tabs>
 
-			<section className="mt-16 mb-12 px-5 w-full grid gap-4 select-none lg:grid-cols-2">
+			<section className="mt-10 mb-12 px-5 w-full gap-4 select-none flex flex-col items-center justify-start md:flex-row md:flex-wrap md:justify-center gap-6">
 				{paginatedData.map((item, index) => (
 					<Link to={`/resource/${item?.id}`} key={index}>
-						<Card className="overflow-hidden py-4 px-4 lg:py-2 lg:px-2 relative rounded-2xl">
+						<Card className="overflow-hidden py-4 px-4 lg:py-2 lg:px-2 relative rounded-2xl max-w-sm">
 							<CardHeader className="p-0">
 								<img src={item.imageUrl} alt={item.title} className="w-full  rounded-2xl object-cover" />
 							</CardHeader>

@@ -40,7 +40,7 @@ const Contact = () => {
 						</div>
 						<div className="flex items-center justify-start gap-5 md:flex-col md:items-start">
 							<div className="flex items-center justify-center w-16 h-16 lg:w-20 lg:h-20 bg-white rounded-full md:w-12 md:h-12">
-								<img src={emailus} alt="Mail us" className="w-10 h-10 md:w-8 md:h-8 lg:w-16 lg:h-16" />
+								<img src={emailus} alt="Mail us" className="w-10 h-10 md:w-8 md:h-8 lg:w-10 lg:h-10" />
 							</div>
 							<div className="flex flex-col items-start justify-center gap-1">
 								<h4 className="text-lg md:text-base lg:text-2xl sensation-bold font-bold tracking-wider">MAIL US</h4>
@@ -53,9 +53,9 @@ const Contact = () => {
 							</div>
 							<div className="flex flex-col items-start justify-center gap-1 flex-grow">
 								<h4 className="text-lg md:text-base lg:text-2xl sensation-bold font-bold tracking-wider">LOCATION</h4>
-								<p className="text-black max-w-sm text-sm lg:text-base font-normal lowercase leading-5">
-									Apratim Healthcare Private Limited <br /> CIN U86909KA2024PTC189045 <br /> GST: 29ABACA7711Q1Z7 <br /> No 849,
-									SESHNAG, 5th Main 14th Cross Mahalakshmipuram Layout Bangalore KA 560086 IN
+								<p className="text-black max-w-sm text-sm lg:text-base font-normal leading-5">
+									No 849, Seshnag, 5th Main, 14th Cross, Mahalakshmipuram Layout <br />
+									Bangalore-560086
 								</p>
 							</div>
 						</div>

@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { OurPartnersCorousel, QuestionCardList } from ".";
 import { Button } from "../ui/button";
-import { doc5, ellipse3, ellipse4, star2, vector4 } from "@/assets/images";
+import { circularellipse, doc5, ellipse3, ellipse4, star2, vector4, vector9 } from "@/assets/images";
 import { useState } from "react";
 
 const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown = false }) => {
@@ -57,11 +57,17 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 					<OurPartnersCorousel />
 				</section>
 			)}
-			<div className={isFAQsHOWN ? "mt-20 h-96 py-6 relative md:h-fit md:py-9 md:mt-20 md:px-16 md:mb-0" : "mt-0 relative h-96 py-6"}>
-				<h2 className="text-balance mb-8 text-4xl font-bold text-white w-3/4 md:w-[60%] md:mb-5 md:text-5xl lg:text-6xl">
+			<div
+				className={
+					isFAQsHOWN
+						? "mt-20 h-96 py-6 relative md:h-fit md:py-9 md:mt-20 md:px-16 md:mb-0"
+						: "md:h-fit md:py-9 md:mt-20 md:px-4 md:mb-0 mt-0 relative h-96 py-6"
+				}
+			>
+				<h2 className="text-balance mb-8 text-4xl font-bold text-white w-3/4 md:-translate-y-10 md:w-[60%] md:mb-5 md:text-5xl lg:text-6xl">
 					Ready to Start your Journey?
 				</h2>
-				<p className="text-sm font-normal text-[#C6C6C6] text-balance tracking-wider w-9/12 md:w-3/5 md:text-xl">
+				<p className="text-sm font-normal text-[#C6C6C6] text-balance md:-translate-y-10 tracking-wider w-9/12 md:w-3/5 md:text-xl">
 					Book your first consultation today and discover the convenience of expert care at home.
 				</p>
 				<Link to="/contact" className="">
@@ -69,13 +75,20 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 						onClick={() => {
 							window.open("https://wa.me/+919880891675?text=Hii", "_blank");
 						}}
-						className="blue-gradient relative z-40 px-12 mt-8 text-lg font-bold rounded-full py-6"
+						className="blue-gradient relative z-40 md:-translate-y-10 px-12 mt-8 text-lg font-bold rounded-full py-6"
 					>
 						Book Now
 					</Button>
 				</Link>
 				<img src={star2} alt="star" className="absolute bottom-5 left-20 md:top-16 md:w-5  md:left-[63%] " />
+				<img src={star2} alt="star" className="absolute bottom-5 left-20 md:top-16 md:w-5  md:left-[63%] " />
 				<img src={star2} alt="star" className="absolute bottom-5 left-20 hidden md:block md:top-72 md:w-3  md:left-[43%] " />
+				<img
+					src={circularellipse}
+					alt="circle"
+					className="absolute bottom-5 left-20 hidden md:block md:-top-[40%] md:w-[45%]  md:left-[40%] "
+				/>
+				<img src={vector9} alt="circle" className="absolute bottom-5 left-20 hidden md:block md:-top-[22%] md:w-[33%]  md:left-[65%] " />
 				<img src={star2} alt="star" className="absolute top-20 right-20" />
 				<img src={ellipse3} alt="star" className="absolute -bottom-100 right-0" />
 				<img src={ellipse4} alt="star" className="absolute -bottom-64 z-20 right-0" />

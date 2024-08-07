@@ -1,5 +1,5 @@
 // import "../styles/Home.css";
-import { Homepage5 } from "@/assets/images";
+import { homecarousel, Homepage5 } from "@/assets/images";
 import {
 	HealthServiceCallout,
 	HowDroitWorks,
@@ -26,10 +26,11 @@ const Home = () => {
 				<Separator className="my-4 w-full  bg-[#00000063]  h-[1px]  mx-auto" />
 			</div>
 			<OurSpecialities />
-			<Separator className="my-4 w-[90%]  bg-[#00000063]  h-[1px]  mx-auto" />
+			<Separator className="w-[90%]  bg-[#00000063]  h-[1px]  mx-auto" />
 			<WhyDroit />
-			<div className="w-full overflow-x-hidden">
-				<img src={Homepage5} alt="home corousel" className="w-[200%] max-w-[200%] -translate-x-1/4" />
+			<div className="w-full py-4 sm:py-8 overflow-x-hidden">
+				<img src={Homepage5} alt="home corousel" className="w-[200%] sm:hidden max-w-[200%] -translate-x-1/4" />
+				<img src={homecarousel} alt="home corousel" className="w-[200%]  sm:block hidden max-w-[200%] -translate-x-1/4" />
 			</div>
 			<HonestReview />
 			<WellnessInsights />
