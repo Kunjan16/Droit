@@ -27,8 +27,8 @@ export function WellnessCorousel() {
 
 	return (
 		<div>
-			<Carousel setApi={setApi} className="w-full max-w-sm ">
-				<CarouselContent className="w-[87%] mx-auto">
+			<Carousel setApi={setApi} className="w-full max-w-sm sm:max-w-xl md:max-w-3xl lg:max-w-5xl">
+				<CarouselContent className="w-[87%] mx-auto sm:w-2/4 md:w-2/5 lg:w-1/3">
 					{homeData?.wellnessCorousel?.data?.map((data, index) => (
 						<CarouselItem key={index} className="pl-0 px-1 w-full">
 							<Card className="bg-[#fff] border-none relative rounded-3xl">

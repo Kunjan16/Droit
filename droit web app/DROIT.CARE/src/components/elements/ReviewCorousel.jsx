@@ -26,13 +26,13 @@ export function ReviewCorousel() {
 
 	return (
 		<div>
-			<Carousel setApi={setApi} className="w-full max-w-sm ">
-				<CarouselContent className="w-[87%] mx-auto">
+			<Carousel setApi={setApi} className="w-full max-w-sm sm:max-w-xl md:max-w-3xl lg:max-w-5xl  ">
+				<CarouselContent className="w-[87%] sm:w-2/4 md:w-2/5 lg:w-1/3 mx-auto">
 					{homeData?.reviewCorousel?.data?.map((data, index) => (
-						<CarouselItem key={index} className="w-full pl-0 px-1">
-							<Card className="bg-[#00000053] border-none  relative">
-								<img src={vector5} className="absolute top-4 left-5 w-16" alt="vector 5" />
-								<img src={vector5} className="absolute top-4 left-24 w-16" alt="vector 5" />
+						<CarouselItem key={index} className="w-full lg:px-2 px-1">
+							<Card className="bg-[#00000053] border-none  relative lg:pt-5">
+								<img src={vector5} className="absolute top-4 left-5 w-16 md:w-10" alt="vector 5" />
+								<img src={vector5} className="absolute top-4 left-24 md:left-16 w-16 md:w-10" alt="vector 5" />
 								<CardContent className="flex aspect-square items-center justify-center flex-col p-6 gap-6">
 									<article className="text-white text-sm leading-5">{data?.description}</article>
 									<div className="flex items-center justify-start gap-6 w-full">
@@ -46,20 +46,7 @@ export function ReviewCorousel() {
 							</Card>
 						</CarouselItem>
 					))}
-					{/* {Array.from({ length: 5 }).map((_, index) => (
-						<CarouselItem key={index}>
-							<Card className="bg-[#00000053] border-none relative">
-								<img src={vector5} className="absolute top-10 left-5 w-16" alt="vector 5" />
-								<img src={vector5} className="absolute top-10 left-24 w-16" alt="vector 5" />
-								<CardContent className="flex aspect-square items-center justify-center p-6">
-									<span className="text-4xl font-semibold">{index + 1}</span>
-								</CardContent>
-							</Card>
-						</CarouselItem>
-					))} */}
 				</CarouselContent>
-				{/* <CarouselPrevious /> */}
-				{/* <CarouselNext /> */}
 			</Carousel>
 			<div className="w-full  mt-4 flex items-center justify-center gap-2">
 				{homeData?.reviewCorousel?.data?.map((_, index) => (
@@ -69,9 +56,6 @@ export function ReviewCorousel() {
 					></div>
 				))}
 			</div>
-			{/* <div className="py-2 text-center text-sm text-muted-foreground">
-				Slide {current} of {count}
-			</div> */}
 		</div>
 	);
 }

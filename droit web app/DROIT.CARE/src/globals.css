@@ -95,6 +95,33 @@ a {
 	}
 }
 
+.active {
+	color: #1f2b5b;
+	padding-bottom: 0rem;
+	/* border-bottom: 2px solid #1f2b5b !important; */
+	position: relative;
+}
+
+.active::after {
+	content: "";
+	position: absolute;
+	width: 50%;
+	height: 2px;
+	bottom: 0;
+	left: 0;
+	background-color: #1f2b5b;
+	animation: lineanim 500ms linear 0s 1 forwards;
+}
+
+@keyframes lineanim {
+	0% {
+		width: 0;
+	}
+	100% {
+		width: 50%;
+	}
+}
+
 .sensation-bold {
 	font-family: "sansation-bold", poppins;
 }

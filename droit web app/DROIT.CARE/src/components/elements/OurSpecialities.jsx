@@ -23,7 +23,7 @@ const Specialities = ({ data, idx }) => {
 			<div className="flex relative flex-col items-start gap-4 w-full md:px-12">
 				<div className="w-full md:flex md:items-start md:justify-between md:gap-2">
 					<div className="w-fit mr-12 mb-3">
-						<h2 className="text-xl uppercase sensation-bold font-bold text-left">{data?.title || ""}</h2>
+						<h2 className="text-xl  uppercase sensation-bold font-bold text-left">{data?.title || ""}</h2>
 					</div>
 					<div className="w-full">
 						<p className="text-left text-[13px] font-normal">{data?.description}</p>
