@@ -14,7 +14,7 @@ const SpecialtiesDetails = () => {
 
 	return (
 		<main className="w-full">
-			<section className="w-full my-12 px-5">
+			<section className="w-full md:hidden my-12 px-5">
 				<div className="w-full relative">
 					<h4 className="absolute px-6 sensation-bold text-balance top-7 left-1 text-white text-[67.32px] font-bold">
 						{SpecialtiesData?.services[params?.service]?.topHeader?.heading}

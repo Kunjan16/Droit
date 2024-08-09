@@ -13,7 +13,7 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 	};
 
 	return (
-		<section className="px-5 purple-gradient md:mt-12 relative pt-12 md:py-1  md:px-0 w-full">
+		<section className="px-5 purple-gradient md:mt-12 relative pt-12  md:py-1  md:px-0 w-full">
 			{isFAQsHOWN && (
 				<>
 					<img src={vector4} alt="vector 5" className="absolute top-0 left-0 rotate-180 md:hidden" />
