@@ -8,13 +8,13 @@ const loginUser = async(item)=>{
                 'Content-Type':'application/json'
             }
         });
-        if(response.status == 201){
+        if(response.status == 200){
             return response.data;
         }else{
             alert(response.data['msg'])
         }
     } catch (error) {
-        alert('An Error occured. Please try agmin later.')
+        console.log(error);
     }
 }
 

@@ -92,7 +92,7 @@ export default function Login() {
                 const user = await userData(token.email);
                 if (user.status == true) {
                     console.log(user.data);
-                    if (user.data[0].is_verified) {
+                    if (user.data.is_verified) {
                         const res = await checkUserDetails(userId);
                         console.log(res);
                         if (res.status == true) {
