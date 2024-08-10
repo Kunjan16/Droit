@@ -26,7 +26,7 @@ exports.getSpecializationById = async (req, res) => {
     try {
         const specialization = await SpecializationModel.findById(req.params.id);
         if (!specialization) {
-            return res.status(404).json({ message: 'Specialization not found' });
+            return res.status(200).json({ message: 'Specialization not found' });
         }
         res.status(200).json({ data: specialization });
     } catch (error) {
@@ -43,7 +43,7 @@ exports.updateSpecialization = async (req, res) => {
             { new: true }
         );
         if (!updatedSpecialization) {
-            return res.status(404).json({ message: 'Specialization not found' });
+            return res.status(200).json({ message: 'Specialization not found' });
         }
         res.status(200).json({ message: 'Specialization updated successfully', data: updatedSpecialization });
     } catch (error) {
@@ -56,7 +56,7 @@ exports.deleteSpecialization = async (req, res) => {
     try {
         const deletedSpecialization = await SpecializationModel.findByIdAndDelete(req.params.id);
         if (!deletedSpecialization) {
-            return res.status(404).json({ message: 'Specialization not found' });
+            return res.status(200).json({ message: 'Specialization not found' });
         }
         res.status(200).json({ message: 'Specialization deleted successfully' });
     } catch (error) {

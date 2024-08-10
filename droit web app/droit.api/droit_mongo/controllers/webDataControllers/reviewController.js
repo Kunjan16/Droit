@@ -7,7 +7,7 @@ exports.createReview = async (req, res) => {
         const savedReview = await newReview.save();
         res.status(201).json(savedReview);
     } catch (error) {
-        res.status(400).json({ message: 'Error creating review', error });
+        res.status(500).json({ message: 'Error creating review', error });
     }
 };
 
@@ -17,7 +17,7 @@ exports.getAllReviews = async (req, res) => {
         const reviews = await REVIEW.find();
         res.status(200).json(reviews);
     } catch (error) {
-        res.status(400).json({ message: 'Error fetching reviews', error });
+        res.status(500).json({ message: 'Error fetching reviews', error });
     }
 };
 
@@ -26,11 +26,11 @@ exports.getReviewById = async (req, res) => {
     try {
         const review = await REVIEW.findById(req.params.id);
         if (!review) {
-            return res.status(404).json({ message: 'Review not found' });
+            return res.status(200).json({ message: 'Review not found' });
         }
         res.status(200).json(review);
     } catch (error) {
-        res.status(400).json({ message: 'Error fetching review', error });
+        res.status(500).json({ message: 'Error fetching review', error });
     }
 };
 
@@ -39,11 +39,11 @@ exports.updateReviewById = async (req, res) => {
     try {
         const updatedReview = await REVIEW.findByIdAndUpdate(req.params.id, req.body, { new: true });
         if (!updatedReview) {
-            return res.status(404).json({ message: 'Review not found' });
+            return res.status(200).json({ message: 'Review not found' });
         }
         res.status(200).json(updatedReview);
     } catch (error) {
-        res.status(400).json({ message: 'Error updating review', error });
+        res.status(500).json({ message: 'Error updating review', error });
     }
 };
 
@@ -52,10 +52,10 @@ exports.deleteReviewById = async (req, res) => {
     try {
         const deletedReview = await REVIEW.findByIdAndDelete(req.params.id);
         if (!deletedReview) {
-            return res.status(404).json({ message: 'Review not found' });
+            return res.status(200).json({ message: 'Review not found' });
         }
         res.status(200).json({ message: 'Review deleted successfully' });
     } catch (error) {
-        res.status(400).json({ message: 'Error deleting review', error });
+        res.status(500).json({ message: 'Error deleting review', error });
     }
 };

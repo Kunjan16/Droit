@@ -7,7 +7,7 @@ exports.createDoctor = async (req, res) => {
         const savedDoctor = await newDoctor.save();
         res.status(201).json(savedDoctor);
     } catch (error) {
-        res.status(400).json({ message: 'Error creating doctor', error });
+        res.status(500).json({ message: 'Error creating doctor', error });
     }
 };
 
@@ -17,7 +17,7 @@ exports.getAllDoctors = async (req, res) => {
         const doctors = await DOCTOR.find();
         res.status(200).json(doctors);
     } catch (error) {
-        res.status(400).json({ message: 'Error fetching doctors', error });
+        res.status(500).json({ message: 'Error fetching doctors', error });
     }
 };
 
@@ -30,7 +30,7 @@ exports.getDoctorById = async (req, res) => {
         }
         res.status(200).json(doctor);
     } catch (error) {
-        res.status(400).json({ message: 'Error fetching doctor', error });
+        res.status(500).json({ message: 'Error fetching doctor', error });
     }
 };
 
@@ -39,11 +39,11 @@ exports.updateDoctorById = async (req, res) => {
     try {
         const updatedDoctor = await DOCTOR.findByIdAndUpdate(req.params.id, req.body, { new: true });
         if (!updatedDoctor) {
-            return res.status(404).json({ message: 'Doctor not found' });
+            return res.status(200).json({ message: 'Doctor not found' });
         }
         res.status(200).json(updatedDoctor);
     } catch (error) {
-        res.status(400).json({ message: 'Error updating doctor', error });
+        res.status(500).json({ message: 'Error updating doctor', error });
     }
 };
 
@@ -52,10 +52,10 @@ exports.deleteDoctorById = async (req, res) => {
     try {
         const deletedDoctor = await DOCTOR.findByIdAndDelete(req.params.id);
         if (!deletedDoctor) {
-            return res.status(404).json({ message: 'Doctor not found' });
+            return res.status(200).json({ message: 'Doctor not found' });
         }
         res.status(200).json({ message: 'Doctor deleted successfully' });
     } catch (error) {
-        res.status(400).json({ message: 'Error deleting doctor', error });
+        res.status(500).json({ message: 'Error deleting doctor', error });
     }
 };

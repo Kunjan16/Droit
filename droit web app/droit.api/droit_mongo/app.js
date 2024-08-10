@@ -16,11 +16,16 @@ const docRouter = require('./routers/webDataRouter/doctorRouter');
 const specializationRouter = require('./routers/webDataRouter/specializationRouter');
 const companyRouter = require('./routers/webDataRouter/companyRouter');
 const footerRouter = require('./routers/webDataRouter/footerRouter');
-const allDataRouter = require('./routers/webDataRouter/completeDataRouter')
+const allDataRouter = require('./routers/webDataRouter/completeDataRouter');
+const testimonialRouter = require('./routers/webDataRouter/testamonailRouter');
+const blogRouter = require('./routers/webDataRouter/blogsRouter');
+const articleRouter = require('./routers/webDataRouter/articleRouter');
+const newsRouter = require('./routers/webDataRouter/newsRouter');
+const menuRouter = require('./routers/webDataRouter/menuRouter');
 const app = express();
 
 // Middleware
-app.use(cors()); 
+app.use(cors());
 app.use(express.json())
 
 // Database Connection
@@ -45,6 +50,10 @@ app.use('/api', specializationRouter);
 app.use('/api', companyRouter);
 app.use('/api', footerRouter);
 app.use('/api', allDataRouter);
+app.use('/api', testimonialRouter);
+app.use('/api', blogRouter);
+app.use('/api', articleRouter);
+app.use('/api', newsRouter);
 
 // Home Route
 app.get('/', (req, res) => {

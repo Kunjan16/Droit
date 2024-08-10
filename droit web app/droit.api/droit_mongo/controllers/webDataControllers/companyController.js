@@ -26,7 +26,7 @@ exports.getCompanyDataById = async (req, res) => {
     try {
         const companyData = await CompanyData.findById(req.params.id);
         if (!companyData) {
-            return res.status(404).json({ message: 'Company data not found' });
+            return res.status(200).json({ message: 'Company data not found' });
         }
         res.status(200).json({ data: companyData });
     } catch (error) {
@@ -43,7 +43,7 @@ exports.updateCompanyData = async (req, res) => {
             { new: true }
         );
         if (!updatedCompanyData) {
-            return res.status(404).json({ message: 'Company data not found' });
+            return res.status(200).json({ message: 'Company data not found' });
         }
         res.status(200).json({ message: 'Company data updated successfully', data: updatedCompanyData });
     } catch (error) {
@@ -56,7 +56,7 @@ exports.deleteCompanyData = async (req, res) => {
     try {
         const deletedCompanyData = await CompanyData.findByIdAndDelete(req.params.id);
         if (!deletedCompanyData) {
-            return res.status(404).json({ message: 'Company data not found' });
+            return res.status(200).json({ message: 'Company data not found' });
         }
         res.status(200).json({ message: 'Company data deleted successfully' });
     } catch (error) {
