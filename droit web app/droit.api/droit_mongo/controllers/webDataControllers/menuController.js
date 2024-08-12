@@ -28,7 +28,7 @@ exports.getMenuById = async (req, res) => {
     try {
         const menuEntry = await MenuDATA.findById(req.params.id);
         if (!menuEntry) {
-            return res.status(200).json({ message: 'Menu entry not found' });
+            return res.status(404).json({ message: 'Menu entry not found' });
         }
         res.status(200).json(menuEntry);
     } catch (error) {
@@ -47,7 +47,7 @@ exports.updateMenuById = async (req, res) => {
             { new: true, runValidators: true }
         );
         if (!updatedMenu) {
-            return res.status(200).json({ message: 'Menu entry not found' });
+            return res.status(404).json({ message: 'Menu entry not found' });
         }
         res.status(200).json(updatedMenu);
     } catch (error) {
@@ -60,7 +60,7 @@ exports.deleteMenuById = async (req, res) => {
     try {
         const deletedMenu = await MenuDATA.findByIdAndDelete(req.params.id);
         if (!deletedMenu) {
-            return res.status(200).json({ message: 'Menu entry not found' });
+            return res.status(404).json({ message: 'Menu entry not found' });
         }
         res.status(200).json({ message: 'Menu entry deleted successfully' });
     } catch (error) {

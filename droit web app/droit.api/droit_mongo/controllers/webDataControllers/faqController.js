@@ -26,7 +26,7 @@ exports.getFAQById = async (req, res) => {
     try {
         const faq = await FAQ.findById(req.params.id);
         if (!faq) {
-            return res.status(200).json({ message: 'FAQ not found' });
+            return res.status(404).json({ message: 'FAQ not found' });
         }
         res.status(200).json(faq);
     } catch (error) {
@@ -39,7 +39,7 @@ exports.updateFAQById = async (req, res) => {
     try {
         const updatedFAQ = await FAQ.findByIdAndUpdate(req.params.id, req.body, { new: true });
         if (!updatedFAQ) {
-            return res.status(200).json({ message: 'FAQ not found' });
+            return res.status(404).json({ message: 'FAQ not found' });
         }
         res.status(200).json(updatedFAQ);
     } catch (error) {
@@ -52,7 +52,7 @@ exports.deleteFAQById = async (req, res) => {
     try {
         const deletedFAQ = await FAQ.findByIdAndDelete(req.params.id);
         if (!deletedFAQ) {
-            return res.status(200).json({ message: 'FAQ not found' });
+            return res.status(404).json({ message: 'FAQ not found' });
         }
         res.status(200).json({ message: 'FAQ deleted successfully' });
     } catch (error) {

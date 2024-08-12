@@ -26,11 +26,11 @@ exports.getSpecializationById = async (req, res) => {
     try {
         const specialization = await SpecializationModel.findById(req.params.id);
         if (!specialization) {
-            return res.status(200).json({ message: 'Specialization not found' });
+            return res.status(200).json({status:false, message: 'Specialization not found' });
         }
-        res.status(200).json({ data: specialization });
+        res.status(200).json({status:true,message: 'Data Found', data: specialization });
     } catch (error) {
-        res.status(500).json({ message: 'Error fetching specialization', error: error.message });
+        res.status(500).json({status: false, message: 'Error fetching specialization', error: error.message });
     }
 };
 
@@ -43,11 +43,11 @@ exports.updateSpecialization = async (req, res) => {
             { new: true }
         );
         if (!updatedSpecialization) {
-            return res.status(200).json({ message: 'Specialization not found' });
+            return res.status(200).json({status:false, message: 'Specialization not found' });
         }
-        res.status(200).json({ message: 'Specialization updated successfully', data: updatedSpecialization });
+        res.status(200).json({status:true, message: 'Specialization updated successfully', data: updatedSpecialization });
     } catch (error) {
-        res.status(500).json({ message: 'Error updating specialization', error: error.message });
+        res.status(500).json({status:false, message: 'Error updating specialization', error: error.message });
     }
 };
 
@@ -56,10 +56,10 @@ exports.deleteSpecialization = async (req, res) => {
     try {
         const deletedSpecialization = await SpecializationModel.findByIdAndDelete(req.params.id);
         if (!deletedSpecialization) {
-            return res.status(200).json({ message: 'Specialization not found' });
+            return res.status(200).json({status:false, message: 'Specialization not found' });
         }
-        res.status(200).json({ message: 'Specialization deleted successfully' });
+        res.status(200).json({status:true, message: 'Specialization deleted successfully' });
     } catch (error) {
-        res.status(500).json({ message: 'Error deleting specialization', error: error.message });
+        res.status(500).json({status: false, message: 'Error deleting specialization', error: error.message });
     }
 };

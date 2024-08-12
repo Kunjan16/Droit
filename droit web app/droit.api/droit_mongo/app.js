@@ -54,6 +54,7 @@ app.use('/api', testimonialRouter);
 app.use('/api', blogRouter);
 app.use('/api', articleRouter);
 app.use('/api', newsRouter);
+app.use('/api', menuRouter);
 
 // Home Route
 app.get('/', (req, res) => {

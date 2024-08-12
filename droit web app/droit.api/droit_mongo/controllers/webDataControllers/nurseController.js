@@ -26,7 +26,7 @@ exports.getNurseById = async (req, res) => {
     try {
         const nurse = await NURSE.findById(req.params.id);
         if (!nurse) {
-            return res.status(200).json({ message: 'Nurse not found' });
+            return res.status(404).json({ message: 'Nurse not found' });
         }
         res.status(200).json(nurse);
     } catch (error) {
@@ -39,7 +39,7 @@ exports.updateNurseById = async (req, res) => {
     try {
         const updatedNurse = await NURSE.findByIdAndUpdate(req.params.id, req.body, { new: true });
         if (!updatedNurse) {
-            return res.status(200).json({ message: 'Nurse not found' });
+            return res.status(404).json({ message: 'Nurse not found' });
         }
         res.status(200).json(updatedNurse);
     } catch (error) {
@@ -52,7 +52,7 @@ exports.deleteNurseById = async (req, res) => {
     try {
         const deletedNurse = await NURSE.findByIdAndDelete(req.params.id);
         if (!deletedNurse) {
-            return res.status(200).json({ message: 'Nurse not found' });
+            return res.status(404).json({ message: 'Nurse not found' });
         }
         res.status(200).json({ message: 'Nurse deleted successfully' });
     } catch (error) {

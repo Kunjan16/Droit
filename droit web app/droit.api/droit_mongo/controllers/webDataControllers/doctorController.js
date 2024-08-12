@@ -39,7 +39,7 @@ exports.updateDoctorById = async (req, res) => {
     try {
         const updatedDoctor = await DOCTOR.findByIdAndUpdate(req.params.id, req.body, { new: true });
         if (!updatedDoctor) {
-            return res.status(200).json({ message: 'Doctor not found' });
+            return res.status(404).json({ message: 'Doctor not found' });
         }
         res.status(200).json(updatedDoctor);
     } catch (error) {
@@ -52,7 +52,7 @@ exports.deleteDoctorById = async (req, res) => {
     try {
         const deletedDoctor = await DOCTOR.findByIdAndDelete(req.params.id);
         if (!deletedDoctor) {
-            return res.status(200).json({ message: 'Doctor not found' });
+            return res.status(404).json({ message: 'Doctor not found' });
         }
         res.status(200).json({ message: 'Doctor deleted successfully' });
     } catch (error) {

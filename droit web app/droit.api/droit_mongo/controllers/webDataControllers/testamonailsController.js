@@ -28,9 +28,9 @@ exports.getTestimonialById = async (req, res) => {
     try {
         const testimonial = await TestamonialsData.findById(req.params.id);
         if (!testimonial) {
-            return res.status(200).json({ message: 'Testimonial not found' });
+            return res.status(200).json({status: false, message: 'Testimonial not found' });
         }
-        res.status(200).json(testimonial);
+        res.status(200).json({status: true,message: 'Data Found', data: testimonial});
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -45,9 +45,9 @@ exports.updateTestimonialById = async (req, res) => {
             { new: true, runValidators: true }
         );
         if (!updatedTestimonial) {
-            return res.status(200).json({ message: 'Testimonial not found' });
+            return res.status(200).json({status:false, message: 'Testimonial not found' });
         }
-        res.status(200).json(updatedTestimonial);
+        res.status(200).json({status: true,message: 'Data Updated',data: updatedTestimonial});
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -58,9 +58,9 @@ exports.deleteTestimonialById = async (req, res) => {
     try {
         const deletedTestimonial = await TestamonialsData.findByIdAndDelete(req.params.id);
         if (!deletedTestimonial) {
-            return res.status(200).json({ message: 'Testimonial not found' });
+            return res.status(200).json({status:fasle, message: 'Testimonial not found' });
         }
-        res.status(200).json({ message: 'Testimonial deleted successfully' });
+        res.status(200).json({status:true, message: 'Testimonial deleted successfully' });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

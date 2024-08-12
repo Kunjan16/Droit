@@ -32,7 +32,7 @@ exports.getNewsById = async (req, res) => {
     try {
         const newsEntry = await NEWSDATA.findById(req.params.id);
         if (!newsEntry) {
-            return res.status(200).json({ message: 'News entry not found' });
+            return res.status(404).json({ message: 'News entry not found' });
         }
         res.status(200).json(newsEntry);
     } catch (error) {
@@ -55,7 +55,7 @@ exports.updateNewsById = async (req, res) => {
             { new: true, runValidators: true }
         );
         if (!updatedNews) {
-            return res.status(200).json({ message: 'News entry not found' });
+            return res.status(404).json({ message: 'News entry not found' });
         }
         res.status(200).json(updatedNews);
     } catch (error) {
@@ -68,7 +68,7 @@ exports.deleteNewsById = async (req, res) => {
     try {
         const deletedNews = await NEWSDATA.findByIdAndDelete(req.params.id);
         if (!deletedNews) {
-            return res.status(200).json({ message: 'News entry not found' });
+            return res.status(404).json({ message: 'News entry not found' });
         }
         res.status(200).json({ message: 'News entry deleted successfully' });
     } catch (error) {

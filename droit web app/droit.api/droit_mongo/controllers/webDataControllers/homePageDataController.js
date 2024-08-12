@@ -26,7 +26,7 @@ exports.getHomePageDataById = async (req, res) => {
     try {
         const homePageData = await HomeData.findById(req.params.id);
         if (!homePageData) {
-            return res.status(200).json({ message: 'HomePageData not found' });
+            return res.status(404).json({ message: 'HomePageData not found' });
         }
         res.status(200).json(homePageData);
     } catch (error) {
@@ -39,7 +39,7 @@ exports.updateHomePageDataById = async (req, res) => {
     try {
         const updatedHomePageData = await HomeData.findByIdAndUpdate(req.params.id, req.body, { new: true });
         if (!updatedHomePageData) {
-            return res.status(200).json({ message: 'HomePageData not found' });
+            return res.status(404).json({ message: 'HomePageData not found' });
         }
         res.status(200).json(updatedHomePageData);
     } catch (error) {
@@ -52,7 +52,7 @@ exports.deleteHomePageDataById = async (req, res) => {
     try {
         const deletedHomePageData = await HomeData.findByIdAndDelete(req.params.id);
         if (!deletedHomePageData) {
-            return res.status(200).json({ message: 'HomePageData not found' });
+            return res.status(404).json({ message: 'HomePageData not found' });
         }
         res.status(200).json({ message: 'HomePageData deleted successfully' });
     } catch (error) {
