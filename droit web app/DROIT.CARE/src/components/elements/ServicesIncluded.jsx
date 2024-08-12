@@ -30,10 +30,10 @@ const ServicesIncluded = ({ params, page = "specialties" }) => {
 	return (
 		<div>
 			<Carousel setApi={setApi} className="w-full">
-				<CarouselContent className="w-3/4 mx-auto">
+				<CarouselContent className="w-3/4 md:w-1/2 lg:w-1/3 mx-auto">
 					{data?.map((item, index) => (
 						<CarouselItem key={index} className="w-full">
-							<Card className="border-none bg-transparent relative shadow-none w-full ">
+							<Card className="border-none bg-transparent relative shadow-none w-full">
 								<div className="absolute w-full h-full bg-black opacity-20 rounded-md"></div>
 								<img src={item.img} className="w-full rounded-md" alt={item?.name || "service"} />
 								{page !== "home" && (

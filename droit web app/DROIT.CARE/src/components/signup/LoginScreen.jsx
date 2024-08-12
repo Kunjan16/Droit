@@ -128,7 +128,7 @@ export default function Login() {
 
 			<div className="place-content-start">
 				<div className="text-left py-8 pl-8">
-					<p className="text-cyan-300 text-[32px] font-bold font-sansation leading-9">Sign In</p>
+					<p className="text-cyan-300 text-[32px] sensation-bold font-bold font-sansation leading-9">Sign In</p>
 					<p className="w-[287px] mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
 						Login to Droit to Book Your Appointment Today!
 					</p>

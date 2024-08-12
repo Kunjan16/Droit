@@ -53,7 +53,7 @@ const Resource = () => {
 		<main className="w-full">
 			<GalleryCorousel data={ResourcesData.corouselData} />
 			<section className="px-5 md:px-10 flex flex-col items-center w-full justify-start gap-5 mt-20 ">
-				<h2 className="text-[32px] md:text-5xl leading-[50px] sensation-bold max-w-sm md:max-w-lg text-center text-balance">
+				<h2 className="text-[32px] sensation-bold md:text-5xl leading-[50px] sensation-bold max-w-sm md:max-w-lg text-center text-balance">
 					Explore Our Resources for Better Living
 				</h2>
 				<p className="text-base w-4/5 text-center text-balance">

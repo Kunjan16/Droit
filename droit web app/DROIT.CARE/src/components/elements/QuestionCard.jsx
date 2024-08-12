@@ -45,7 +45,9 @@ const QuestionCard = ({ service }) => {
 						<hr className="border-gray-600 my-4" />
 						<div className="flex justify-between items-center">
 							<div className="text-xl">
-								<span className="text-[#00BFFF] text-[32px] font-bold">{(questionIndex + 1).toString().padStart(2, "0")}</span>
+								<span className="text-[#00BFFF] text-[32px] sensation-bold font-bold">
+									{(questionIndex + 1).toString().padStart(2, "0")}
+								</span>
 								<span className="text-white">/{faqList.length.toString().padStart(2, "0")}</span>
 							</div>
 							<div className="flex space-x-4">

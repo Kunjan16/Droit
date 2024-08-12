@@ -11,7 +11,7 @@ const Contact = () => {
 		<main>
 			<div className="w-full md:px-8 flex flex-col lg:flex-row lg:items-start">
 				<section className="px-5 lg:w-2/5">
-					<h2 className="text-[32px] sensation-bold font-bold mb-4 mt-3">Get in Touch</h2>
+					<h2 className="text-[32px] sensation-bold sensation-bold font-bold mb-4 mt-3">Get in Touch</h2>
 					<p className="text-[#636463] text-base max-w-lg font-medium w-11/12">
 						Your health and satisfaction are our top priorities. Reach out to us today, and let us know how we can assist you on your
 						journey to better health.
@@ -22,7 +22,7 @@ const Contact = () => {
 			</div>
 			<div className="w-full md:px-8 flex flex-col md:flex-row md:items-start">
 				<section className="px-5 md:w-3/5 ">
-					<h2 className="text-[32px] sensation-bold font-bold mb-4 mt-3">Discover US</h2>
+					<h2 className="text-[32px] sensation-bold sensation-bold font-bold mb-4 mt-3">Discover US</h2>
 					<p className="text-sm font-normal w-11/12 max-w-sm">
 						We are here to help you;
 						<br className="md:hidden" />
