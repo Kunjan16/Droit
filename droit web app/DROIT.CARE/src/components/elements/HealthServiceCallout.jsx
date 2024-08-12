@@ -18,7 +18,7 @@ const HealthServiceCallout = ({ data, children, btnShow = true, orientation = "l
 			}`}
 		>
 			<div className="w-full flex flex-col items-start justify-start gap-4 lg:gap-6 lg:pl-6 lg:pr-4">
-				<h2 className="font-bold text-[32px] leading-10 relative z-40 w-full lg:text-4xl lg:w-8/12 sensation-bold">
+				<h2 className="font-bold text-[32px] sensation-bold leading-10 relative z-40 w-full lg:text-4xl lg:w-8/12 sensation-bold">
 					{data?.heading ? data?.heading : ""}
 				</h2>
 				<p className="font-medium text-base text-[#636463] w-[90%] lg:w-[70%] lg:text-lg">{data?.description ? data?.description : ""}</p>

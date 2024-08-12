@@ -20,7 +20,7 @@ const ResourceDetails = () => {
 		<main className="w-full">
 			<section className="px-5 mt-10 sm:mt-2 mb-8 w-full md:px-10">
 				<div className="flex flex-col items-start justify-start sm:items-center md:flex-row md:justify-between sm:pb-6">
-					<h2 className="text-[32px] max-w-md md:text-4xl font-bold sm:text-center sm:max-w-xl sm:text-balance md:text-left">
+					<h2 className="text-[32px] sensation-bold max-w-md md:text-4xl font-bold sm:text-center sm:max-w-xl sm:text-balance md:text-left">
 						{data?.heading || ""}
 					</h2>
 					<p className="text-base font-normal w-11/12 my-6 sm:max-w-md sm:text-center md:text-left">{data?.desc1 || ""}</p>

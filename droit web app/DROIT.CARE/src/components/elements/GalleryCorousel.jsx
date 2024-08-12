@@ -53,7 +53,9 @@ const GalleryCarousel = ({ data }) => {
 											  })
 											: null}
 									</div>
-									<h2 className="text-[32px] sensation-bold leading-9 text-left font-bold text-white">{item?.heading || ""}</h2>
+									<h2 className="text-[32px] sensation-bold sensation-bold leading-9 text-left font-bold text-white">
+										{item?.heading || ""}
+									</h2>
 									<p className="text-white text-base font-medium mt-2">{item?.description || ""}</p>
 									<Link to={item?.btnUrl || "/"}>
 										<button className="mt-4 btn-small blue-gradient">{item?.btnText || "Discover Our Specialties"}</button>

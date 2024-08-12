@@ -166,7 +166,7 @@ export default function SignUp() {
 
 			<div className="place-content-start">
 				<div className="text-left mt-[36.91px] ml-[20px]">
-					<p className="text-cyan-300 text-[32px] font-bold font-sansation leading-9">Sign Up</p>
+					<p className="text-cyan-300 text-[32px] sensation-bold font-bold font-sansation leading-9">Sign Up</p>
 					<p className="w-[287px] mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
 						Create Your Account and Book Your Appointment Today!
 					</p>

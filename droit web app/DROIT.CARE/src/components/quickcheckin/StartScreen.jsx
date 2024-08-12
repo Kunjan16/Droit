@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 export default function StartScreen({ onStart }) {
 	return (
 		<div className="w-full flex flex-col items-center justify-center py-16 gap-10">
-			<p className="w-full px-6 text-center text-cyan-300 text-[32px] font-bold sensation-bold leading-9">Quick Check-In</p>
+			<p className="w-full px-6 text-center text-cyan-300 text-[32px] sensation-bold font-bold sensation-bold leading-9">Quick Check-In</p>
 			<p className="w-full text-center px-8 text-zinc-100 text-base font-semibold font-urbanist leading-snug">
 				Help us tailor your healthcare experience by answering a few quick questions. Your information will help your doctor provide
 				personalized care.

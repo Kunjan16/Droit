@@ -71,7 +71,7 @@ const Layout = ({ children }) => {
 					window.open("https://wa.me/+919880891675?text=Hii", "_blank");
 				}}
 			>
-				<IoLogoWhatsapp className="text-[32px] text-white" />
+				<IoLogoWhatsapp className="text-[32px] sensation-bold text-white" />
 			</aside>
 			<Toaster />
 		</div>

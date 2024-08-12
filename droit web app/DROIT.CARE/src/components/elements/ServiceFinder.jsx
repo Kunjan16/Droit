@@ -2,10 +2,10 @@
 import { Link } from "react-router-dom";
 import { OurPartnersCorousel, QuestionCardList } from ".";
 import { Button } from "../ui/button";
-import { circularellipse, doc5, ellipse3, ellipse4, star2, vector4, vector9 } from "@/assets/images";
+import { circularellipse, doc5, ellipse3, ellipse4, linesellipse, star2, vector4, vector9 } from "@/assets/images";
 import { useState } from "react";
 
-const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown = false }) => {
+const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown = false, type = "normal" }) => {
 	const [page, setPage] = useState("maternity");
 
 	const handleButtonClick = (value) => {
@@ -13,12 +13,12 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 	};
 
 	return (
-		<section className="px-5 purple-gradient md:mt-12 relative pt-12  md:py-1  md:px-0 w-full">
+		<section className={`px-5 purple-gradient ${type === "about" ? "md:mt-0 md:pt-24" : "md:mt-12"} relative pt-12  md:py-1  md:px-0 w-full`}>
 			{isFAQsHOWN && (
 				<>
 					<img src={vector4} alt="vector 5" className="absolute top-0 left-0 rotate-180 md:hidden" />
 					<img src={vector4} alt="vector 5" className="absolute bottom-0 right-0 md:hidden" />
-					<h2 className="text-center sensation-bold text-balance text-[32px] font-bold text-white md:hidden">
+					<h2 className="text-center sensation-bold text-balance text-[32px] sensation-bold font-bold text-white md:hidden">
 						Find the Right Service for You
 					</h2>
 					<p className="text-balance w-11/12 mx-auto text-sm font-normal text-center text-white my-4 md:hidden">
@@ -49,7 +49,7 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 			)}
 			{partnerShown && (
 				<section className="w-full pb-12 relative">
-					<h2 className="my-4 px-5 text-[32px] font-bold text-white text-center">Our Partners</h2>
+					<h2 className="my-4 px-5 text-[32px] sensation-bold font-bold text-white text-center">Our Partners</h2>
 					<p className="text-base text-white mb-6 px-5 text-center text-balance font-normal">
 						We are proud to collaborate with a network of partners, including hospitals, research institutions, and community
 						organizations.

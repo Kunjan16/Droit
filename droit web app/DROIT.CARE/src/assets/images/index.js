@@ -152,6 +152,8 @@ import doc5 from "./doc5.svg";
 import homecarousel from "./homecarousel.svg";
 import circularellipse from "./circularellipse.svg";
 import vector9 from "./Vector9.svg";
+import linesellipse from "./linesellipse.svg";
+import doc8 from "./doc8.svg";
 
 export {
 	ann,
@@ -213,6 +215,8 @@ export {
 	documentation,
 	newborn,
 	doc5,
+	linesellipse,
+	doc8,
 
 	// !!need to change below
 	sthethoscope,
