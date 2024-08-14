@@ -2,9 +2,9 @@ const express = require('express');
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const User = require('../modles/userDataModel'); // Corrected typo in the path
-
+const bcrypt = require('bcryptjs');
 const router = express.Router();
-
+const SECRET_KEY = 'Erdtsa85Rt';
 // SignIn function
 const signIn = async (req, res) => {
     console.log('signing in');
@@ -23,15 +23,16 @@ const signIn = async (req, res) => {
         }
 
         // Check if password matches
-        if (user.password !== password) {
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch) {
             return res.status(200).json({ msg: "Username or Password is incorrect" });
         }
-        console.log("genrating token");
+        console.log("generating token");
         
         // Generate JWT token
         const token = jwt.sign(
             { id: user._id, email: user.email }, 
-           'Erdtsa85Rt', // Use environment variable or default
+            SECRET_KEY, // Use environment variable or default
             { expiresIn: '1h' } // Optionally set expiration time
         );
 
@@ -41,7 +42,7 @@ const signIn = async (req, res) => {
         console.error('Error during sign-in:', error);
         res.status(500).json({ msg: 'Server error' });
     }
-}
+};
 
 // Verify token middleware
 const verifyToken = (req, res, next) => {
@@ -53,7 +54,7 @@ const verifyToken = (req, res, next) => {
     }
 
     try {
-        const decoded = jwt.verify(token, 'Erdtsa85Rt');
+        const decoded = jwt.verify(token, SECRET_KEY);
         req.user = decoded;
         next();
     } catch (error) {
