@@ -20,18 +20,18 @@ export default function GoogelLoginCheck(){
         console.log('User Details:', userdetail);
 
         if (userdetail.status) {
-            if (userdetail.data[0].is_verified) {
-                const res = await checkUserDetails(userdetail.data[0].id);
+            if (userdetail.data.is_verified) {
+                const res = await checkUserDetails(userdetail.data._id);
                 console.log('Check User Details:', res);
                 if (res.status === true) {
                     navigate('/login-success', { state: { isGoogleLogin: true } });
                 } else {
-                    navigate('/user-details', { state: { id: userdetail.data[0].id, isGoogleLogin: true } });
+                    navigate('/user-details', { state: { id: userdetail.data._id, isGoogleLogin: true } });
                 }
             } else {
                 const data = {
                     email: user.email,
-                    id: userdetail.data[0].id
+                    id: userdetail.data._id
                 };
                 var res = await getOtpForVerification(data);
                 if (res.status === true) {

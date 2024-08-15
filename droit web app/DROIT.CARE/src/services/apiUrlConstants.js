@@ -1,4 +1,5 @@
-const serverUrl = "http://localhost:3000/api/";
+// const serverUrl = "http://localhost:3000/api/";
+const serverUrl = "https://droit.care/api/"; 
 
 const addHealthFormDetailApi = `${serverUrl}submitHealthForm`;
 const createUser = `${serverUrl}create-user`;
