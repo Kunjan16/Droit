@@ -2,8 +2,9 @@
 import { Link } from "react-router-dom";
 import { OurPartnersCorousel, QuestionCardList } from ".";
 import { Button } from "../ui/button";
-import { circularellipse, doc5, ellipse3, ellipse4, linesellipse, star2, vector4, vector9 } from "@/assets/images";
+import { circularellipse, doc5, ellipse3, ellipse4, star2, vector4, vector9 } from "@/assets/images";
 import { useState } from "react";
+import { Separator } from "@radix-ui/react-menubar";
 
 const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown = false, type = "normal" }) => {
 	const [page, setPage] = useState("maternity");
@@ -13,7 +14,8 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 	};
 
 	return (
-		<section className={`px-5 purple-gradient ${type === "about" ? "md:mt-0 md:pt-24" : "md:mt-12"} relative pt-12  md:py-1  md:px-0 w-full`}>
+		<section className={`px-5 purple-gradient ${type === "about" ? "md:mt-0 " : "md:mt-12"} relative pt-12  md:py-1  md:px-0 w-full`}>
+			{type === "about" && <Separator className="my-0  w-[87%] mb-5 md:mb-52  bg-[#54C4E1] opacity-30  h-[1.7px]  mx-auto " />}
 			{isFAQsHOWN && (
 				<>
 					<img src={vector4} alt="vector 5" className="absolute top-0 left-0 rotate-180 md:hidden" />
@@ -64,10 +66,10 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 						: "md:h-fit md:py-9 md:mt-20 md:px-4 md:mb-0 mt-0 relative h-96 py-6"
 				}
 			>
-				<h2 className="text-balance mb-8 text-4xl font-bold text-white w-3/4 md:-translate-y-10 md:w-[60%] md:mb-5 md:text-5xl lg:text-6xl">
+				<h2 className="text-balance mb-8 text-4xl font-bold text-white w-3/4 md:-translate-y-16 md:w-[60%] md:mb-5 md:text-5xl lg:text-6xl">
 					Ready to Start your Journey?
 				</h2>
-				<p className="text-sm font-normal text-[#C6C6C6] text-balance md:-translate-y-10 tracking-wider w-9/12 md:w-3/5 md:text-xl">
+				<p className="text-sm font-normal text-[#C6C6C6] text-balance md:-translate-y-16 tracking-wider w-9/12 md:w-3/5 md:text-xl">
 					Book your first consultation today and discover the convenience of expert care at home.
 				</p>
 				<Link to="/contact" className="">
@@ -75,7 +77,7 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 						onClick={() => {
 							window.open("https://wa.me/+919880891675?text=Hii", "_blank");
 						}}
-						className="blue-gradient relative z-40 md:-translate-y-10 px-12 mt-8 text-lg font-bold rounded-full py-6"
+						className="blue-gradient relative z-40 md:-translate-y-16 px-12 mt-8 text-lg font-bold rounded-full py-6"
 					>
 						Book Now
 					</Button>

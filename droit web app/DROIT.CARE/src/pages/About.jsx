@@ -9,13 +9,13 @@ const About = () => {
 		window.scrollTo(0, 0);
 	}, []);
 	return (
-		<main className="w-full">
-			<section className="w-full px-5 mb-12">
+		<main className="w-full pt-6">
+			<section className="w-full px-3 md:px-6 mb-12">
 				<div className="w-full bg-[#393E56] rounded-3xl pt-12  md:pt-6 lg:pt-0 text-white flex flex-col items-start justify-between gap-3 md:flex-row md:items-center md:justify-between md:gap-1">
 					<div className="flex flex-col items-start justify-start gap-3 md:pb-3 lg:pl-7 lg:gap-6">
-						<h1 className="text-[32px] sensation-bold sensation-bold w-9/12 max-w-md md:text-5xl px-5 text-balance font-bold md:max-w-4xl md:w-full lg:max-w-full">
+						<h2 className="text-[32px] sensation-bold sensation-bold leading-9 w-10/12 max-w-md md:text-5xl px-5 text-balance font-bold md:max-w-4xl md:w-full lg:max-w-full">
 							Caring for Your Health, Every Step of the Way
-						</h1>
+						</h2>
 						<p className="text-base max-w-md font-medium px-5 mt-5 w-9/12 md:mt-1">
 							Dedicated to Providing Compassionate, Patient-Centered Healthcare
 						</p>
@@ -65,6 +65,7 @@ const About = () => {
 				</p>
 			</section> */}
 			{/* <TeamCorousel aboutUsData={aboutUsData} /> */}
+
 			<ServiceFinder type="about" isFAQsHOWN={false} partnerShown={false} />
 		</main>
 	);

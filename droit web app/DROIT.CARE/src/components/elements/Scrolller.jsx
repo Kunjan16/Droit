@@ -69,7 +69,7 @@ function Scroller() {
 	const cardsData = [SpecialtiesData?.services["dermatology"], SpecialtiesData?.services["maternity"]];
 
 	return (
-		<section className="w-full py-4 px-2 overflow-hidden">
+		<section className="w-full py-4 md:hidden px-2 overflow-hidden">
 			<Slider ref={sliderRef} {...settings}>
 				{cardsData.map((card, index) => (
 					<Link key={index} to={card?.topHeader?.link}>

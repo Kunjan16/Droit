@@ -29,26 +29,26 @@ const Footer = () => {
 						{/* <img src={facebook} alt="" className="" /> */}
 					</div>
 				</div>
-				<div className="md:w-1/2 xl:w-[60%] ">
-					<h5 className="text-[#1F2B5B] text-lg font-bold sensation-bold capitalize">Links</h5>
-					<ul className="flex md:flex-col lg:flex-row lg:gap-4 items-start  justify-start flex-wrap md:gap-y-1  font-semibold text-neutral-400 text-lg capitalize">
+				<div className="md:w-1/2 mt-6 md:mt-0 xl:w-[60%] ">
+					<h5 className="text-[#1F2B5B] text-lg mb-4 font-bold sensation-bold capitalize">Links</h5>
+					<ul className="flex md:flex-col lg:flex-row pb-4 gap-4 lg:gap-4 items-start  justify-start flex-wrap md:gap-y-1  font-semibold text-neutral-400 text-lg capitalize">
 						<ul className="flex flex-col md:flex-row gap-4 items-start justify-start">
 							<Link to="/about">
-								<li className="text-[#9B9B9C] font-normal md:text-base  text-sm mt-2">About Us</li>
+								<li className="text-[#9B9B9C] font-normal md:text-base  text-sm">About Us</li>
 							</Link>
 							<Link to="/contact">
-								<li className="text-[#9B9B9C] font-normal md:text-base text-sm mt-2">Contact us</li>
+								<li className="text-[#9B9B9C] font-normal md:text-base text-sm">Contact us</li>
 							</Link>
 							<Link to="/specialities">
-								<li className="text-[#9B9B9C] font-normal md:text-base text-sm mt-2">Specialties</li>
+								<li className="text-[#9B9B9C] font-normal md:text-base text-sm">Specialties</li>
 							</Link>
 						</ul>
 						<ul className="flex flex-col md:flex-row gap-4 items-start justify-start">
 							<Link to="resource">
-								<li className="text-[#9B9B9C] font-normal md:text-base text-sm mt-2">Resources</li>
+								<li className="text-[#9B9B9C] font-normal md:text-base text-sm">Resources</li>
 							</Link>
 							<Link to="/testinomials">
-								<li className="text-[#9B9B9C] font-normal md:text-base text-sm mt-2">Testimonials</li>
+								<li className="text-[#9B9B9C] font-normal md:text-base text-sm">Testimonials</li>
 							</Link>
 						</ul>
 					</ul>

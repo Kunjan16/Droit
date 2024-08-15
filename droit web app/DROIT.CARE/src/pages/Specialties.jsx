@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { doc8, specialtiesimg2, vector9 } from "@/assets/images";
-import { ServiceFinder } from "@/components/elements";
+import { ServiceCorousel, ServiceFinder } from "@/components/elements";
 import Scroller from "@/components/elements/Scrolller";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -9,12 +9,13 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
 const Specialties = () => {
-	// useEffect(() => {
-	// 	window.scrollTo(0, 0);
-	// }, []);
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, []);
 	return (
 		<main className="w-full">
 			<Scroller SpecialtiesData={SpecialtiesData} />
+			<ServiceCorousel data={SpecialtiesData.corouselData} />
 			<section className="mt-12 px-5">
 				<h2 className="text-[32px] sensation-bold font-bold text-center md:text-5xl">Our Specialties</h2>
 				<p className="text-sm font-normal text-center my-6 max-w-xl mx-auto md:text-base">
@@ -22,7 +23,7 @@ const Specialties = () => {
 					consultations and skilled nursing at home or our empanelled clinics. Enjoy a safe, new approach to healthcare, eliminating
 					traditional visits.
 				</p>
-				<Separator className="my-6 w-[100%]  bg-[#000000] opacity-30  h-[1.7px]  mx-auto" />
+				{/* <Separator className="my-6 w-[100%]  bg-[#000000] opacity-30  h-[1.7px]  mx-auto" /> */}
 			</section>
 			<section className="w-full flex items-center justify-center gap-4 flex-col px-5">
 				{SpecialtiesData?.serviceOptionsData?.map((data, idx) => (
@@ -55,22 +56,22 @@ const Service = ({ data }) => {
 	return (
 		<div className="w-full py-4">
 			<div className="w-full flex items-start justify-center flex-col gap-6 md:flex-row md:items-center md:justify-between md:px-8">
-				<div className="flex flex-col items-start justify-start gap-3 max-w-md md:items-start md:justify-center">
+				<div className="flex flex-col items-start w-full justify-start gap-3 max-w-md md:items-start md:justify-center">
 					<h2 className="text-2xl sensation-bold font-bold">{data?.title || ""}</h2>
-					<p className="text-sm font-normal mb-4">{data?.description || ""}</p>
-					<div className="flex items-center gap-2">
+					<p className="text-sm w-[95%] font-normal mb-4">{data?.description || ""}</p>
+					<div className="flex items-center w-[95%] flex-wrap max-w-sm gap-2">
 						<Button
 							onClick={() => {
 								window.open("https://wa.me/+919880891675?text=Hii", "_blank");
 							}}
-							className="blue-gradient blue-button"
+							className="blue-gradient service-button"
 							variant="secondary"
 						>
 							Book Now
 						</Button>
 						<Link to={data?.btnUrl || "/specialties"}>
 							<Button
-								className="black-button bg-transparent border-blue-300 border-2 text-black hover:bg-transparent"
+								className="serviceb-button bg-transparent border-blue-300 border-2 text-black hover:bg-transparent"
 								variant="primary"
 							>
 								Know More
