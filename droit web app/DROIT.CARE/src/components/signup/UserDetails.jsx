@@ -2,6 +2,7 @@ import { useState } from "react";
 import ResidenceCity from "./ResidenceCity";
 import { postUserDetails } from "../../services/userDetailsServices";
 import { useLocation, useNavigate } from "react-router-dom";
+import { loginbanner } from "@/assets/images";
 
 export default function UserDetails() {
 	const [city, setCity] = useState("");
@@ -80,74 +81,81 @@ export default function UserDetails() {
 			const res = await postUserDetails(items);
 			console.log(res);
 			if (res["status"]) {
-				navigate("/login-success", { state: { isGoogleLogin: isGoogleLogin } });
+				navigate("/", { state: { isGoogleLogin: isGoogleLogin } });
 			}
 		}
 	};
 
 	return (
-		<div className="relative max-w-md w-full wrapper mx-auto overflow-hidden bg-[#3D425B]">
-			<img src="src/assets/images/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px] ml-[30px]" />
-			<img src="src/assets/images/Vector.png" alt="Vector" className="absolute top-0 right-0" />
-			<img src="src/assets/images/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
-
-			<div className="place-content-start">
-				<div className="text-left mt-[36.91px] ml-[20px]">
-					<p className="w-[272px] text-[#5fd7ed] text-[32px] sensation-bold font-bold font-['Sansation'] leading-9">
-						Tell us more about yourself
-					</p>
-					<p className="w-[287px] mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
-						Login to Droit to Book Your Appointment Today!
-					</p>
-				</div>
-				<div className="ml-[20px] mr-[20px] mt-[26px]">
-					<input
-						type="date"
-						name="DOB"
-						placeholder="DOB"
-						onChange={handleDOBChange}
-						className={`w-[95%] h-[58px] mt-[16px] p-2 text-white border ${
-							dobError ? "border-red-500" : "border-white/40"
-						} bg-[#5f6375] rounded-lg backdrop-blur-sm text-sm font-light font-['Poppins']`}
-					/>
-					{dobError && <p className="text-red-500 text-sm font-light font-['Poppins'] leading-loose mt-1">{dobError}</p>}
-					<ResidenceCity onChange={handleCityChange} />
-					{cityError && <p className="text-red-500 text-sm font-light font-['Poppins'] leading-loose mt-1">{cityError}</p>}
-					<p className="text-[#fefefe] text-left ml-[20px] mt-[34px] text-sm font-bold font-['Poppins'] uppercase leading-loose">Gender</p>
-
-					<div className="flex space-x-5 ml-[20px] mt-[13px]">
-						<label className="flex items-center space-x-2">
-							<input
-								type="radio"
-								name="gender"
-								value="male"
-								onChange={handleGenderChange}
-								className={`form-radio w-[22px] h-[22px] relative z-40 ${genderError ? "border-red-500" : ""}`}
-							/>
-							<span className="text-[#fefefe] text-sm font-light font-['Poppins'] leading-loose">Male</span>
-						</label>
-						<label className="flex items-center space-x-2">
-							<input
-								type="radio"
-								name="gender"
-								value="female"
-								onChange={handleGenderChange}
-								className={`form-radio w-[22px] h-[22px] relative z-40 ${genderError ? "border-red-500" : ""}`}
-							/>
-							<span className="text-[#fefefe] text-sm font-light font-['Poppins'] leading-loose">Female</span>
-						</label>
-					</div>
-					{genderError && <p className="text-red-500 text-sm font-light font-['Poppins'] leading-loose mt-1 ml-[20px]">{genderError}</p>}
-
-					<button
-						onClick={handleSubmit}
-						className="w-[335px] h-[49px] mt-[231px] mb-[89px] bg-gradient-to-r from-cyan-300 to-sky-700 rounded-3xl relative z-40 text-white text-xl font-bold font-urbanist text-center pt-[10px]"
-					>
-						Done
-					</button>
-				</div>
+		<div className="relative max-w-full min-h-screen px-6 lg:pr-12 lg:flex lg:items-start lg:justify-between sm:max-w-full flex  w-full mx-auto overflow-hidden bg-[#3D425B]">
+			<div className="py-6 hidden lg:block px-12 w-3/5">
+				<img src={loginbanner} alt="login banner" />
 			</div>
-			<div className="w-[305px] h-[305px] bg-cyan-300/opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
+			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start sm:items-center mx-auto justify-center">
+				<img src="src/assets/images/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px]" />
+				<img src="src/assets/images/Vector.png" alt="Vector" className="absolute top-0 right-0" />
+				<img src="src/assets/images/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
+
+				<div className="w-full place-content-start sm:flex flex-col items-center">
+					<div className="text-left sm:text-center mt-[36.91px] ">
+						<p className="w-[272px] text-[#5fd7ed] text-[32px] mb-5 sensation-bold font-bold font-['Sansation'] leading-9">
+							Tell us more about yourself
+						</p>
+						<p className="w-[287px] mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
+							Login to Droit to Book Your Appointment Today!
+						</p>
+					</div>
+					<div className="w-full mt-[26px]">
+						<input
+							type="date"
+							name="DOB"
+							placeholder="DOB"
+							onChange={handleDOBChange}
+							className={`w-full h-[58px] mt-[16px] p-2 text-white border ${
+								dobError ? "border-red-500" : "border-white/40"
+							} bg-[#5f6375] rounded-lg backdrop-blur-sm text-sm font-light font-['Poppins']`}
+						/>
+						{dobError && <p className="text-red-500 text-sm font-light font-['Poppins'] leading-loose mt-1">{dobError}</p>}
+						<ResidenceCity onChange={handleCityChange} />
+						{cityError && <p className="text-red-500 text-sm font-light font-['Poppins'] leading-loose mt-1">{cityError}</p>}
+						<p className="text-[#fefefe] text-left mt-[34px] text-sm font-bold font-['Poppins'] uppercase leading-loose">Gender</p>
+
+						<div className="flex space-x-5 mt-[13px]">
+							<label className="flex items-center space-x-2">
+								<input
+									type="radio"
+									name="gender"
+									value="male"
+									onChange={handleGenderChange}
+									className={`form-radio w-[22px] h-[22px] relative z-40 ${genderError ? "border-red-500" : ""}`}
+								/>
+								<span className="text-[#fefefe] text-sm font-light font-['Poppins'] leading-loose">Male</span>
+							</label>
+							<label className="flex items-center space-x-2">
+								<input
+									type="radio"
+									name="gender"
+									value="female"
+									onChange={handleGenderChange}
+									className={`form-radio w-[22px] h-[22px] relative z-40 ${genderError ? "border-red-500" : ""}`}
+								/>
+								<span className="text-[#fefefe] text-sm font-light font-['Poppins'] leading-loose">Female</span>
+							</label>
+						</div>
+						{genderError && (
+							<p className="text-red-500 text-sm font-light font-['Poppins'] leading-loose mt-1 ml-[20px]">{genderError}</p>
+						)}
+
+						<button
+							onClick={handleSubmit}
+							className="w-full h-[49px] my-6 bg-gradient-to-r from-cyan-300 to-sky-700 rounded-3xl relative z-40 text-white text-xl font-bold font-urbanist text-center pt-[10px]"
+						>
+							Done
+						</button>
+					</div>
+				</div>
+				<div className="w-[305px] h-[305px] bg-cyan-300/opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
+			</div>
 		</div>
 	);
 }

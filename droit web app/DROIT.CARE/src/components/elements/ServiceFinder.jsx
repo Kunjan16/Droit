@@ -18,8 +18,8 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 			{type === "about" && <Separator className="my-0  w-[87%] mb-5 md:mb-52  bg-[#54C4E1] opacity-30  h-[1.7px]  mx-auto " />}
 			{isFAQsHOWN && (
 				<>
-					<img src={vector4} alt="vector 5" className="absolute top-0 left-0 rotate-180 md:hidden" />
-					<img src={vector4} alt="vector 5" className="absolute bottom-0 right-0 md:hidden" />
+					<img src={vector4} alt="vector 5" className="absolute select-none top-0 left-0 rotate-180 md:hidden" />
+					<img src={vector4} alt="vector 5" className="absolute select-none bottom-0 right-0 md:hidden" />
 					<h2 className="text-center sensation-bold text-balance text-[32px] sensation-bold font-bold text-white md:hidden">
 						Find the Right Service for You
 					</h2>
@@ -82,19 +82,31 @@ const ServiceFinder = ({ currentPage = "home", isFAQsHOWN = true, partnerShown =
 						Book Now
 					</Button>
 				</Link>
-				<img src={star2} alt="star" className="absolute bottom-5 left-20 md:top-16 md:w-5  md:left-[63%] " />
-				<img src={star2} alt="star" className="absolute bottom-5 left-20 md:top-16 md:w-5  md:left-[63%] " />
-				<img src={star2} alt="star" className="absolute bottom-5 left-20 hidden md:block md:top-72 md:w-3  md:left-[43%] " />
+				<img src={star2} alt="star" className="absolute pointer-events-none  bottom-5 left-20 md:top-16 md:w-5  md:left-[63%] " />
+				<img src={star2} alt="star" className="absolute pointer-events-none  bottom-5 left-20 md:top-16 md:w-5  md:left-[63%] " />
+				<img
+					src={star2}
+					alt="star"
+					className="absolute pointer-events-none  bottom-5 left-20 hidden md:block md:top-72 md:w-3  md:left-[43%] "
+				/>
 				<img
 					src={circularellipse}
 					alt="circle"
-					className="absolute bottom-5 left-20 hidden md:block md:-top-[40%] md:w-[45%]  md:left-[40%] "
+					className="absolute pointer-events-none  bottom-5 left-20 hidden md:block md:-top-[40%] md:w-[45%]  md:left-[40%] "
 				/>
-				<img src={vector9} alt="circle" className="absolute bottom-5 left-20 hidden md:block md:-top-[22%] md:w-[33%]  md:left-[65%] " />
-				<img src={star2} alt="star" className="absolute top-20 right-20" />
-				<img src={ellipse3} alt="star" className="absolute -bottom-100 right-0" />
-				<img src={ellipse4} alt="star" className="absolute -bottom-64 z-20 right-0" />
-				<img src={doc5} className="absolute -right-10 md:right-0 lg:right-10 w-2/3 -bottom-1 md:w-[564px]" alt="doctor" />
+				<img
+					src={vector9}
+					alt="circle"
+					className="absolute pointer-events-none  bottom-5 left-20 hidden md:block md:-top-[22%] md:w-[33%]  md:left-[65%] "
+				/>
+				<img src={star2} alt="star" className="absolute pointer-events-none top-20 right-20" />
+				<img src={ellipse3} alt="star" className="absolute pointer-events-none   -bottom-100 right-0" />
+				<img src={ellipse4} alt="star" className="absolute pointer-events-none  -bottom-64 z-20 right-0" />
+				<img
+					src={doc5}
+					className="absolute  pointer-events-none  -right-10 md:right-0 lg:right-10 w-2/3 -bottom-1 md:w-[564px]"
+					alt="doctor"
+				/>
 			</div>
 		</section>
 	);

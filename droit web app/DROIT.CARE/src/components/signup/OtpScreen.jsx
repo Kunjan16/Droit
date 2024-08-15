@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { checkOtp, resendOtpService } from "../../services/otpService";
+import { loginbanner } from "@/assets/images";
 
 export default function OTP() {
 	const [otp, setOtp] = useState(["", "", "", ""]);
@@ -108,57 +109,64 @@ export default function OTP() {
 	};
 
 	return (
-		<div className="relative max-w-md w-full wrapper mx-auto overflow-hidden bg-[#3D425B]">
-			<img src="src/assets/images/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px] ml-[30px]" />
-			<img src="src/assets/images/Vector.png" alt="Vector" className="absolute top-0 right-0" />
-			<img src="src/assets/images/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
-
-			<div className="mt-[36.91px] ml-[20px]">
-				<p className="text-cyan-300 text-[32px] sensation-bold mr-[119px] font-bold font-sansation leading-9">OTP Verification</p>
-				<p className="w-[287px] text-left mr-[68px] mb-[32px]">
-					<span className="text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
-						We have sent a verification code on
-					</span>
-					<span
-						className="text-cyan-300 text-lg font-semibold font-['Urbanist'] underline lowercase leading-snug"
-						style={{ marginLeft: "8px" }}
-					>
-						{user.email}
-					</span>
-				</p>
-				<div className="flex space-x-5 mb-4">
-					{otp.map((value, index) => (
-						<input
-							key={index}
-							id={`otp-${index}`}
-							type="text"
-							value={value}
-							onChange={(e) => handleChange(e, index)}
-							className="w-[69px] h-[69px] bg-[#5f6375] rounded-lg border border-white/opacity-40 backdrop-blur-sm text-xl text-center"
-							maxLength="1"
-						/>
-					))}
-				</div>
-				<p className="text-center text-white text-sm font-normal font-['Poppins'] leading-[25px] ml-[105px] mr-[117.5px]">
-					{canResend ? (
-						<span className="text-cyan-300 cursor-pointer relative z-40 cursor:pointer" onClick={resendCode}>
-							Resend code
-						</span>
-					) : (
-						<span>
-							Resend code in{" "}
-							<span className="text-cyan-300 text-sm font-bold font-['Poppins'] leading-[25px]">{formatTime(timer)}s</span>
-						</span>
-					)}
-				</p>
-				<button
-					className="w-[335px] h-[49px] mt-[330px] relative z-40 mb-[69px] bg-gradient-to-r from-cyan-300 to-sky-700 rounded-3xl"
-					onClick={handleSubmit}
-				>
-					Verify
-				</button>
+		<div className="relative max-w-full min-h-screen px-6 lg:pr-12 lg:flex lg:items-start lg:justify-between sm:max-w-full flex  w-full mx-auto overflow-hidden bg-[#3D425B]">
+			<div className="py-6 hidden lg:block px-12 w-3/5">
+				<img src={loginbanner} alt="login banner" />
 			</div>
-			<div className="w-[305px] h-[305px] bg-cyan-300/opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
+			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start sm:items-center mx-auto justify-center">
+				<img src="src/assets/images/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px]" />
+				<img src="src/assets/images/Vector.png" alt="Vector" className="absolute top-0 right-0" />
+				<img src="src/assets/images/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
+
+				<div className="w-full sm:flex flex-col items-center mt-10">
+					<p className="text-cyan-300 text-[32px] sensation-bold mr-[119px] font-bold sm:text-center sm:mx-auto font-sansation leading-9 mb-6">
+						OTP Verification
+					</p>
+					<p className=" text-left sm:text-center mb-10 w-full">
+						<span className="text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
+							We have sent a verification code on
+						</span>
+						<span
+							className="text-cyan-300 text-lg font-semibold font-['Urbanist'] underline lowercase leading-snug"
+							style={{ marginLeft: "8px" }}
+						>
+							{user.email}
+						</span>
+					</p>
+					<div className="w-full items-center sm:justify-center flex gap-3 mb-4">
+						{otp.map((value, index) => (
+							<input
+								key={index}
+								id={`otp-${index}`}
+								type="text"
+								value={value}
+								onChange={(e) => handleChange(e, index)}
+								className="w-16 h-16 bg-[#5f6375] rounded-lg border border-white/opacity-40 backdrop-blur-sm text-xl text-center"
+								maxLength="1"
+							/>
+						))}
+					</div>
+					<p className="text-center text-white text-sm font-normal font-['Poppins'] leading-[25px] ml-[105px] mr-[117.5px]">
+						{canResend ? (
+							<span className="text-cyan-300 cursor-pointer relative z-40 cursor:pointer" onClick={resendCode}>
+								Resend code
+							</span>
+						) : (
+							<span>
+								Resend code in{" "}
+								<span className="text-cyan-300 text-sm font-bold font-['Poppins'] leading-[25px]">{formatTime(timer)}s</span>
+							</span>
+						)}
+					</p>
+					<button
+						className="w-[335px] h-[49px] mt-4 relative z-40 mb-[69px] bg-gradient-to-r from-cyan-300 to-sky-700 rounded-3xl"
+						onClick={handleSubmit}
+					>
+						Verify
+					</button>
+				</div>
+				<div className="w-[305px] h-[305px] bg-cyan-300/opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
+			</div>
 		</div>
 	);
 }

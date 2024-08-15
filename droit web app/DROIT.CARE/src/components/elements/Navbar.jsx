@@ -41,7 +41,9 @@ const Navbar = () => {
 			<button className="py-2 px-1 mr-4  md:block hidden bg-white rounded-lg">
 				<FaSearch className="w-12" />
 			</button>
-			{/* <button className="blue-gradient py-3 px-9 text-white sensation-bold text-xs font-bold rounded-full">Sign In</button> */}
+			<Link to="/login">
+				<button className="blue-gradient py-3 px-9 text-white sensation-bold text-xs font-bold rounded-full">Sign In</button>
+			</Link>
 		</header>
 	);
 };
