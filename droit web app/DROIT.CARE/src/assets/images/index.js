@@ -154,6 +154,7 @@ import circularellipse from "./circularellipse.svg";
 import vector9 from "./Vector9.svg";
 import linesellipse from "./linesellipse.svg";
 import doc8 from "./doc8.svg";
+import loginbanner from "./loginbanner.png";
 
 export {
 	ann,
@@ -217,6 +218,7 @@ export {
 	doc5,
 	linesellipse,
 	doc8,
+	loginbanner,
 
 	// !!need to change below
 	sthethoscope,

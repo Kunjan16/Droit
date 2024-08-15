@@ -1,4 +1,4 @@
-import serverUrl from "@/apiConstants";
+import { serverUrl } from "@/services/apiUrlConstants";
 import axios from "axios";
 
 const submitQueryForm = async (item) => {

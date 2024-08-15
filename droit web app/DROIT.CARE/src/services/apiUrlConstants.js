@@ -1,5 +1,4 @@
-// const serverUrl = 'http://localhost:3000/api/';
-const serverUrl = 'https://droit.care/api/';
+const serverUrl = "http://localhost:3000/api/";
 
 const addHealthFormDetailApi = `${serverUrl}submitHealthForm`;
 const createUser = `${serverUrl}create-user`;
@@ -12,5 +11,20 @@ const addUserDetails = `${serverUrl}addUserDetails`;
 const getUserDetails = `${serverUrl}getUserDetails/`;
 const getUserData = `${serverUrl}get-user/`;
 const getOTP = `${serverUrl}verification-otp`;
-const logOut = `${serverUrl}logout`
-export { getUserData, addHealthFormDetailApi,logOut, getOTP, createUser, verifyOtp, resentOtp, login, passwordUpdate, resetPassword, addUserDetails, getUserDetails };
+const logOut = `${serverUrl}logout`;
+
+export {
+	getUserData,
+	addHealthFormDetailApi,
+	logOut,
+	getOTP,
+	createUser,
+	verifyOtp,
+	resentOtp,
+	login,
+	passwordUpdate,
+	resetPassword,
+	addUserDetails,
+	getUserDetails,
+	serverUrl,
+};

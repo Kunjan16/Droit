@@ -1,7 +1,7 @@
 export default function FinalScreen() {
 	return (
 		<>
-			<div className="relative max-w-md w-full wrapper mx-auto overflow-hidden bg-[#3D425B]">
+			<div className="relative max-w-full w-full wrapper mx-auto overflow-hidden bg-[#3D425B]">
 				<img src="src/assets/images/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px] ml-[30px]" />
 				<img src="src/assets/images/Vector.png" alt="Vector" className="absolute top-0 right-0" />
 				<img src="src/assets/images/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />

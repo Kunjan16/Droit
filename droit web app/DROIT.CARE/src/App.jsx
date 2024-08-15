@@ -41,6 +41,7 @@ const Layout = ({ children }) => {
 		"/otp-verify",
 		"/login-success",
 		"/login",
+		"/logIn",
 		"/forget-password",
 		"/reset-password",
 		"/user-details",
