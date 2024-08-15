@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 import { homeData } from "@/constants";
 import { vector4 } from "@/assets/images";
+import { Separator } from "@radix-ui/react-menubar";
 
 const OurMission = () => {
 	return (
