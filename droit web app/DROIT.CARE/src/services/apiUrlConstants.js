@@ -9,10 +9,20 @@ const login = `${serverUrl}login`;
 const passwordUpdate = `${serverUrl}update-password`;
 const resetPassword = `${serverUrl}reset-password`;
 const addUserDetails = `${serverUrl}addUserDetails`;
-const getUserDetails = `${serverUrl}getUserDetails/`;
+const getUserDetails = `${serverUrl}getUserDetails/`; //get user details like gender and all
 const getUserData = `${serverUrl}get-user/`;
 const getOTP = `${serverUrl}verification-otp`;
 const logOut = `${serverUrl}logout`;
+const getSearchData = `${serverUrl}fetch-search-data` //search data api
+const updateUserDetails = `${serverUrl}updaste-user-details/` //send user id in params   
+
+				/**
+				 * sample data 
+				 * {
+						"dob": "1990-01-01",
+						"cityOfResidence": "New York",
+						"gender": "Male"
+					}*/
 
 export {
 	getUserData,
@@ -28,4 +38,6 @@ export {
 	addUserDetails,
 	getUserDetails,
 	serverUrl,
+	getSearchData,
+	updateUserDetails
 };
