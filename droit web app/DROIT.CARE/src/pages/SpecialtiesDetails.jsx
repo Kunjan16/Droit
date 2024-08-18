@@ -10,6 +10,8 @@ const SpecialtiesDetails = () => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		const capitalizedService = params?.service?.charAt(0).toUpperCase() + params?.service?.slice(1);
+		document.title = `Droit | ${capitalizedService}`;
 	}, []);
 
 	return (

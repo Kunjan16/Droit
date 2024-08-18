@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { checkOtp, resendOtpService } from "../../services/otpService";
 import { loginbanner } from "@/assets/images";
+import { logo } from "@/assets/signinimages";
+import { lightBlueCircles, vector } from "@/assets/signinimages";
 
 export default function OTP() {
 	const [otp, setOtp] = useState(["", "", "", ""]);
@@ -114,9 +116,9 @@ export default function OTP() {
 				<img src={loginbanner} alt="login banner" />
 			</div>
 			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start sm:items-center mx-auto justify-center">
-				<img src="src/assets/images/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px]" />
-				<img src="src/assets/images/Vector.png" alt="Vector" className="absolute top-0 right-0" />
-				<img src="src/assets/images/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
+				<img src={logo} alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px]" />
+				<img src={vector} alt="Vector" className="absolute top-0 right-0" />
+				<img src={lightBlueCircles} alt="Light Blue Circle" className="absolute bottom-0 left-0" />
 
 				<div className="w-full sm:flex flex-col items-center mt-10">
 					<p className="text-cyan-300 text-[32px] sensation-bold mr-[119px] font-bold sm:text-center sm:mx-auto font-sansation leading-9 mb-6">
@@ -165,7 +167,7 @@ export default function OTP() {
 						Verify
 					</button>
 				</div>
-				<div className="w-[305px] h-[305px] bg-cyan-300/opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
+				<div className="w-[305px] h-[305px] bg-cyan-300 pointer-events-none opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
 			</div>
 		</div>
 	);

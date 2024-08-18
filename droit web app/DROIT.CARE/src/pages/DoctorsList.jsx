@@ -2,14 +2,15 @@ import { doctorPage1, polygon1 } from "@/assets/images";
 import { doctorsPaginationData } from "@/assets/doctors";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Rating } from "react-simple-star-rating";
 import { Link } from "react-router-dom";
 import { ServiceFinder } from "@/components/elements";
+import { FaClock } from "react-icons/fa6";
 
 const DoctorsList = () => {
 	const itemsPerPage = 6;
-	const [visibleItems, setVisibleItems] = useState(itemsPerPage); // Initial number of items to display
+	const [visibleItems, setVisibleItems] = useState(itemsPerPage);
 	const [activeTab, setActiveTab] = useState("doctor");
 
 	const filteredData = useMemo(() => {
@@ -19,15 +20,31 @@ const DoctorsList = () => {
 
 	const handleTabChange = (value) => {
 		setActiveTab(value);
-		setVisibleItems(itemsPerPage); // Reset visible items count when the tab changes
+		setVisibleItems(itemsPerPage);
 	};
 
 	const handleLoadMore = () => {
 		setVisibleItems((prevVisibleItems) => prevVisibleItems + itemsPerPage);
 	};
 
+	useEffect(() => {
+		window.scrollTo(0, 0);
+		document.title = "Droit | Doctors";
+	}, []);
+
+	const ComingSoonMessage = () => (
+		<div className="w-full flex flex-col items-center justify-center py-20">
+			<h3 className="text-3xl font-bold text-[#393E56] mb-4 flex items-center">
+				<FaClock className="mr-2" /> Coming Soon
+			</h3>
+			<p className="text-lg text-gray-600 text-center max-w-md">
+				We&apos;re working on bringing you the best healthcare professionals. Check back soon for updates! 🏥👨‍⚕️👩‍⚕️
+			</p>
+		</div>
+	);
+
 	return (
-		<main>
+		<main className="mt-5">
 			<section className="w-full px-5 mb-12">
 				<div className="w-full bg-[#393E56] rounded-3xl pt-12 text-white md flex flex-col items-start justify-start md:flex-row md:items-center">
 					<div className=" flex flex-col items-start justify-start md:mb-12 lg:mb-0 lg:gap-4 lg:pl-6">
@@ -70,42 +87,46 @@ const DoctorsList = () => {
 				</TabsList>
 			</Tabs>
 
-			<section className="mt-10 mb-12 px-5 w-full flex flex-col items-center justify-start sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4">
-				{filteredData.slice(0, visibleItems).map((item, index) => (
-					<Link target="_block" to={item?.url} key={index}>
-						<Card
-							key={index}
-							className="overflow-hidden py-4 px-4 relative rounded-3xl flex flex-row items-start gap-4 min-w-[396px] max-w-[396px] sm:w-full"
-						>
-							<div className="w-1/3">
-								<img src={item.imageUrl} alt={item?.name || "not found"} className="w-full h-32 rounded-md" />
-							</div>
-							<div className="w-2/3 flex flex-col items-start  justify-start gap-1 py-2">
-								<h3 className="text-lg font-bold">{item?.name || ""}</h3>
-								<h5 className="text-sm font-medium opacity-50">{item?.position || ""}</h5>
-								<p>{item?.yoe} years experience overall</p>
-								<div className="flex gap-2 items-center">
-									<Rating
-										iconsCount={5}
-										initialValue={item?.ratings || 0}
-										readonly={true}
-										size={20}
-										fillColor="red"
-										SVGstrokeColor="yellow"
-										className="w-full ratingss"
-										allowFraction={true}
-									/>
-									<p>
-										{item?.ratings || 0} ({item.totalRatings})
-									</p>
+			<section className="mt-10 mb-12 px-5 w-full flex flex-col items-center justify-start sm:flex-row sm:flex-wrap sm:justify-center gap-4 sm:gap-4">
+				{filteredData.length > 0 ? (
+					filteredData.slice(0, visibleItems).map((item, index) => (
+						<Link target="_block" to={item?.url} key={index}>
+							<Card
+								key={index}
+								className="overflow-hidden py-4 px-4 relative rounded-3xl flex flex-row items-start gap-4 min-w-[396px] max-w-[396px] sm:w-full"
+							>
+								<div className="w-1/3">
+									<img src={item.imageUrl} alt={item?.name || "not found"} className="w-full h-32 rounded-md" />
 								</div>
-								<Link to={item?.url}>
-									<button className="text-base font-bold py-2 px-7 blue-gradient rounded-3xl">Book Now</button>
-								</Link>
-							</div>
-						</Card>
-					</Link>
-				))}
+								<div className="w-2/3 flex flex-col items-start  justify-start gap-1 py-2">
+									<h3 className="text-lg font-bold">{item?.name || ""}</h3>
+									<h5 className="text-sm font-medium opacity-50">{item?.position || ""}</h5>
+									<p>{item?.yoe} years experience overall</p>
+									<div className="flex gap-2 items-center">
+										<Rating
+											iconsCount={5}
+											initialValue={item?.ratings || 0}
+											readonly={true}
+											size={20}
+											fillColor="red"
+											SVGstrokeColor="yellow"
+											className="w-full ratingss"
+											allowFraction={true}
+										/>
+										<p>
+											{item?.ratings || 0} ({item.totalRatings})
+										</p>
+									</div>
+									<Link to={item?.url}>
+										<button className="text-base font-bold py-2 px-7 blue-gradient rounded-3xl">Book Now</button>
+									</Link>
+								</div>
+							</Card>
+						</Link>
+					))
+				) : (
+					<ComingSoonMessage />
+				)}
 			</section>
 
 			{visibleItems < filteredData.length && (

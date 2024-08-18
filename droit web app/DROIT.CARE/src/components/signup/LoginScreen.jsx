@@ -7,6 +7,8 @@ import { userData } from "../../services/userService";
 import { getOtpForVerification } from "../../services/otpService";
 import { useAuth0 } from "@auth0/auth0-react";
 import { loginbanner } from "@/assets/images";
+import { eyeClosed, eyeOpened, googleLogo, lightBlueCircles, logo, vector } from "@/assets/signinimages";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function Login() {
 	const [formData, setFormData] = useState({
@@ -17,6 +19,7 @@ export default function Login() {
 	const [errors, setErrors] = useState({});
 	const [showPassword, setShowPassword] = useState(false);
 	const navigate = useNavigate();
+	const { setUser } = useAuth();
 
 	const useLogin = async () => {
 		try {
@@ -84,16 +87,26 @@ export default function Login() {
 					password: formData.password,
 				};
 
-				console.log(items);
+				// console.log(items);
 				const response = await loginUser(items);
 				console.log(response["accessToken"]);
 				localStorage.setItem("token", response["accessToken"]);
 				const token = jwtDecode(response["accessToken"]);
+				// console.log(token);
 				const userId = token.id;
 				const user = await userData(token.email);
+				console.log(user);
 				if (user.status == true) {
 					console.log(user.data);
-					if (user.data[0]?.is_verified) {
+					if (user.data?.is_verified) {
+						const userData = {
+							id: userId,
+							email: user?.data?.email,
+							name: user?.data?.name,
+						};
+						setUser(userData);
+						localStorage.setItem("user", JSON.stringify(userData));
+						// console.log("12344");
 						const res = await checkUserDetails(userId);
 						console.log(res);
 						if (res.status == true) {
@@ -127,15 +140,15 @@ export default function Login() {
 			<div className="py-6 hidden lg:block px-12 w-3/5">
 				<img src={loginbanner} alt="login banner" />
 			</div>
-			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start mx-auto justify-center">
-				<img src="src/assets/signinimages/logo.png" alt="Logo" className=" w-[125px] h-[30.09px] mt-[49px] mr-[21px] ml-[30px]" />
-				<img src="src/assets/signinimages/Vector.png" alt="Vector" className="absolute top-0 right-0" />
-				<img src="src/assets/signinimages/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
+			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start sm:items-center mx-auto justify-center">
+				<img src={logo} alt="Logo" className=" w-[125px] h-[30.09px] mt-[49px] mr-[21px] ml-[30px]" />
+				<img src={vector} alt="Vector" className="absolute top-0 right-0" />
+				<img src={lightBlueCircles} alt="Light Blue Circle" className="absolute bottom-0 left-0" />
 
 				<div className="w-full place-content-start">
-					<div className="text-left py-6 pl-8">
+					<div className="text-left sm:text-center py-6 pl-8">
 						<p className="text-cyan-300  text-[32px] sensation-bold font-bold font-sansation leading-9">Sign In</p>
-						<p className="w-[287px] mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
+						<p className="w-full mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
 							Login to Droit to Book Your Appointment Today!
 						</p>
 					</div>
@@ -167,11 +180,7 @@ export default function Login() {
 								className=" w-6 flex items-center justify-center absolute right-4 top-1/2 transform -translate-y-1/2"
 								onClick={() => setShowPassword(!showPassword)}
 							>
-								<img
-									src={showPassword ? "src/assets/signinimages/eye-closed.png" : "src/assets/signinimages/eye-open.png"}
-									alt="Toggle Password Visibility"
-									className="w-full"
-								/>
+								<img src={showPassword ? eyeClosed : eyeOpened} alt="Toggle Password Visibility" className="w-full" />
 							</div>
 						</div>
 						{errors.password && <p className="text-red-500 text-xs">{errors.password}</p>}
@@ -193,7 +202,7 @@ export default function Login() {
 							onClick={useLogin}
 						>
 							<span className="text-black text-base font-bold font-sansation">Google</span>
-							<img className="w-12" src="src/assets/signinimages/google-logo.png" alt="Google" />
+							<img className="w-12" src={googleLogo} alt="Google" />
 						</div>
 						<button
 							className="px-4 py-4 mt-5 sensation-bold w-10/12 bg-gradient-to-r from-cyan-300 to-sky-700 rounded-full relative z-40 text-white text-base font-bold font-urbanist text-center"
@@ -215,7 +224,7 @@ export default function Login() {
 						</p>
 					</div>
 				</div>
-				<div className="w-[305px] h-[305px] bg-cyan-300/opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
+				<div className="w-[305px] h-[305px] bg-cyan-300 pointer-events-none opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
 			</div>
 		</div>
 	);

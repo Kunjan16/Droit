@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 const About = () => {
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		document.title = "Droit | About";
 	}, []);
 	return (
 		<main className="w-full pt-6">
