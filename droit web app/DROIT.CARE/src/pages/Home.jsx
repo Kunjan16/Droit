@@ -13,8 +13,12 @@ import {
 
 import { Separator } from "@/components/ui/separator";
 import { HeroSectionImage, homeData } from "@/constants";
+import { useEffect } from "react";
 
 const Home = () => {
+	useEffect(() => {
+		document.title = "Droit | Home";
+	}, []);
 	return (
 		<main className="homepage-UI">
 			<HealthServiceCallout data={homeData.heroSection}>{<HeroSectionImage />}</HealthServiceCallout>

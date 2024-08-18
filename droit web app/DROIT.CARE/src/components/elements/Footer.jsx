@@ -62,11 +62,14 @@ const Footer = () => {
 							<img src={email} alt="" className="h-6 w-6 mr-2" />
 							<span className="text-[#9B9B9C] text-sm font-normal">hello@droit.care</span>
 						</li>
-						<li className="flex items-start gap-1 xl:max-w-[300px] ">
+						<li className="flex items-start gap-1 xl:max-w-[330px] ">
 							<img src={location} alt="" className="h-6 w-6 mr-2" />
 							<span className="text-[#9B9B9C] text-sm font-normal w-10/12 xl:w-full ">
-								Apratim Healthcare Private Limited <br /> CIN U86909KA2024PTC189045 <br /> GST: 29ABACA7711Q1Z7 <br /> No 849,
-								SESHNAG, 5th Main 14th Cross Mahalakshmipuram Layout Bangalore KA 560086 IN
+								<strong className="text-black">Apratim Healthcare Private Limited</strong> <br />
+								Registered Address: No 849, Seshnag,
+								<br /> 5th main 14th Cross Mahalakshmipuram
+								<br /> Layout Banglore KA 560086 IN <br />
+								CIN U86909KA2024PTC189045 <br /> GST: 29ABACA7711Q1Z7
 							</span>
 						</li>
 					</ul>

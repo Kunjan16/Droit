@@ -26,12 +26,14 @@ import FaqAccordion from "./FaqAccordion";
 import ConfirmationScreen from "./ConfirmationScreen";
 import ServiceCorousel from "./ServiceCorousel";
 import { Toast } from "./Toast";
+import Loader from "./Loader";
 
 export {
 	Navbar,
 	ServiceCorousel,
 	submitQueryForm,
 	Toast,
+	Loader,
 	ConfirmationScreen,
 	FaqAccordion,
 	TeamCorousel,

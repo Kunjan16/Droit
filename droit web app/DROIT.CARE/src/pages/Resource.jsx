@@ -47,6 +47,7 @@ const Resource = () => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		document.title = "Droit | Resources";
 	}, [window.on]);
 
 	return (
@@ -89,26 +90,36 @@ const Resource = () => {
 				</TabsList>
 			</Tabs>
 
-			<section className="mt-10 mb-12 px-5 w-full gap-4 select-none flex flex-col items-center justify-start md:flex-row md:flex-wrap md:justify-center gap-6">
-				{paginatedData.map((item, index) => (
-					<Link to={`/resource/${item?.id}`} key={index}>
-						<Card className="overflow-hidden py-4 px-4 lg:py-2 lg:px-2 relative rounded-2xl max-w-sm">
-							<CardHeader className="p-0">
-								<img src={item.imageUrl} alt={item.title} className="w-full  rounded-2xl object-cover" />
-							</CardHeader>
-							<CardContent className="p-4">
-								<CardTitle className="text-sm font-normal bg-gray-200 inline-block px-2 py-1 rounded">{item.type}</CardTitle>
-								<h3 className="text-lg font-semibold mt-2">{item.title}</h3>
-								<p className="text-sm text-gray-600 mt-1">{item.description}</p>
-							</CardContent>
-							<Link to={`/resource/${item?.id}`}>
-								<div className="p-3 flex items-center scale-125 float-right blue-gradient w-fit rounded-full">
-									<img src={arrowLink} alt="link" />
-								</div>
-							</Link>
-						</Card>
-					</Link>
-				))}
+			<section className="mt-10 mb-12 px-5 w-full select-none flex flex-col items-center justify-start md:flex-row md:flex-wrap md:justify-center gap-6">
+				{paginatedData.length > 0 ? (
+					paginatedData.map((item, index) => (
+						<Link to={`/resource/${item?.id}`} key={index}>
+							<Card className="overflow-hidden py-4 px-4 lg:py-2 lg:px-2 relative rounded-2xl max-w-sm">
+								<CardHeader className="p-0">
+									<img src={item.imageUrl} alt={item.title} className="w-full  rounded-2xl object-cover" />
+								</CardHeader>
+								<CardContent className="p-4">
+									<CardTitle className="text-sm font-normal bg-gray-200 inline-block px-2 py-1 rounded">{item.type}</CardTitle>
+									<h3 className="text-lg font-semibold mt-2">{item.title}</h3>
+									<p className="text-sm text-gray-600 mt-1">{item.description}</p>
+								</CardContent>
+								<Link to={`/resource/${item?.id}`}>
+									<div className="p-3 flex items-center scale-125 float-right blue-gradient w-fit rounded-full">
+										<img src={arrowLink} alt="link" />
+									</div>
+								</Link>
+							</Card>
+						</Link>
+					))
+				) : (
+					<div className="flex flex-col items-center justify-center w-full py-20">
+						<div className="text-6xl mb-4">🚀</div>
+						<h3 className="text-3xl font-bold text-[#5FD7ED] mb-2">Coming Soon!</h3>
+						<p className="text-xl text-gray-600 text-center max-w-md">
+							We&apos;re working on bringing you amazing content for better living. Stay tuned for updates!
+						</p>
+					</div>
+				)}
 			</section>
 
 			{pageCount > 1 && (

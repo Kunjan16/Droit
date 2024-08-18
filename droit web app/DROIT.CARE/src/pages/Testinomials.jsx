@@ -36,6 +36,7 @@ const Testinomials = () => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		document.title = "Droit | Testinomials";
 	}, []);
 
 	return (
