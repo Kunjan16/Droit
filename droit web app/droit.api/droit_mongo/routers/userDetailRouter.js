@@ -6,5 +6,5 @@ router.post('/addUserDetails', userDetailsController.addUserDetails);
 
 // Route to get user details by userId
 router.get('/getUserDetails/:userId', userDetailsController.getUserDetails);
-
+router.put('/updaste-user-details/:userId',userDetailsController.updateDetails);
 module.exports = router;
