@@ -5,8 +5,10 @@ import { logowhite } from "@/assets/images";
 import { Separator } from "@/components/ui/separator";
 import { Link, NavLink } from "react-router-dom";
 import { FaUserCircle, FaPen } from "react-icons/fa";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Sidebar = () => {
+	const { user, logout } = useAuth();
 	return (
 		<nav className="w-full h-auto relative">
 			<SheetContent side={"left"} className="w-full no-scrollbar h-auto sm:w-full bg-[#E4EBF2] overflow-y-auto flex flex-col">
@@ -21,20 +23,26 @@ const Sidebar = () => {
 					</SheetClose>
 				</SheetHeader>
 				<div className="w-full px-0 pb-6   flex-grow">
-					{/* <div className="w-full rounded-xl py-4 mb-4 mt-2 pl-4 bg-white flex items-center justify-start relative gap-1">
-						<FaUserCircle className="text-6xl mr-2" />
-						<div className="flex w-8/12 flex-col items-start justify-start gap-1">
-							<h3 className="font-bold sensation-bold text-lg">Smit Jonish</h3>
-							<p className="text-sm text-gray-600">9876538876</p>
-							<div className="bg-gray-200 w-full rounded-full h-2.5">
-								<div className="blue-gradient h-2.5 rounded-full" style={{ width: "100%" }}></div>
+					{user && (
+						<div className="w-full rounded-xl py-4 mb-4 mt-2 pl-4 bg-white flex items-center justify-start relative gap-1">
+							<FaUserCircle className="text-6xl mr-2" />
+							<div className="flex w-8/12 flex-col items-start justify-start gap-1">
+								<h3 className="font-bold sensation-bold text-lg">{user?.name}</h3>
+								{user?.contact && <p className="text-sm text-gray-600">{user?.contact}</p>}
+								<div className="bg-gray-200 w-full rounded-full h-2.5">
+									<div className="blue-gradient h-2.5 rounded-full" style={{ width: "100%" }}></div>
+								</div>
+								<p className="text-sm text-gray-600">
+									Your Profile is <span className="text-[#1F2B5B] font-bold">100% </span>Complete
+								</p>
 							</div>
-							<p className="text-sm text-gray-600">
-								Your Profile is <span className="text-[#1F2B5B] font-bold">100% </span>Complete
-							</p>
+							<SheetClose asChild className="mt-0 m-0">
+								<Link to="/profile">
+									<FaPen className="absolute top-5 right-6 text-gray-400 cursor-pointer" />
+								</Link>
+							</SheetClose>
 						</div>
-						<FaPen className="absolute top-5 right-6 text-gray-400 cursor-pointer" />
-					</div> */}
+					)}
 					<SheetClose asChild>
 						<NavLink to="/about" className="text-xl sensation-bold font-bold">
 							About Us
@@ -85,11 +93,13 @@ const Sidebar = () => {
 					</SheetClose>
 					<Separator className="my-2 opacity-0 w-full bg-[#1F2B5B] h-[1.5px] mx-auto" />
 				</div>
-				{/* <SheetClose asChild>
-					<NavLink to="/" className="text-xl flex items-center justify-start gap-3 mt-auto sensation-bold font-bold ml-4">
-						<IoIosLogOut className="rotate-180 font-bold text-2xl" /> Logout
-					</NavLink>
-				</SheetClose> */}
+				{user && (
+					<SheetClose asChild>
+						<div onClick={() => logout()} className="text-xl flex items-center justify-start gap-3 mt-auto sensation-bold font-bold ml-4">
+							<IoIosLogOut className="rotate-180 font-bold text-2xl" /> Logout
+						</div>
+					</SheetClose>
+				)}
 			</SheetContent>
 		</nav>
 	);

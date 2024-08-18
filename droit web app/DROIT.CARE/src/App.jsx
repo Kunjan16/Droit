@@ -1,36 +1,45 @@
 /* eslint-disable react/prop-types */
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import {
-	About,
-	Contact,
-	DoctorDetails,
-	DoctorsList,
-	Error,
-	Home,
-	Resource,
-	ResourceDetails,
-	Specialties,
-	SpecialtiesDetails,
-	Testinomials,
-} from "@/pages";
-import { Footer, Navbar, SearchBar, Sidebar } from "@/components/elements";
+import { Suspense, lazy } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Sheet } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
 import { IoLogoWhatsapp } from "react-icons/io";
-import AdminLayout, { AddBlog, AddDoctors } from "./pages/admin";
 import { Toaster } from "./components/ui/toaster";
-import { Carousel, FinalScreen } from "./components/quickcheckin";
-import {
-	ChangePasswordScreen,
-	GoogelLoginCheck,
-	GoogelLoginCheckSignUp,
-	Login,
-	OTP,
-	RequestResetPassword,
-	SignUp,
-	SignUpSuccess,
-	UserDetails,
-} from "./components/signup";
+import { Footer, Loader, Navbar, SearchBar, Sidebar } from "@/components/elements";
+
+// Lazy load components
+const Home = lazy(() => import("@/pages/Home"));
+const About = lazy(() => import("@/pages/About"));
+const Contact = lazy(() => import("@/pages/Contact"));
+const DoctorsList = lazy(() => import("@/pages/DoctorsList"));
+const DoctorDetails = lazy(() => import("@/pages/DoctorDetails"));
+const Specialties = lazy(() => import("@/pages/Specialties"));
+const SpecialtiesDetails = lazy(() => import("@/pages/SpecialtiesDetails"));
+const Resource = lazy(() => import("@/pages/Resource"));
+const ResourceDetails = lazy(() => import("@/pages/ResourceDetails"));
+const Testinomials = lazy(() => import("@/pages/Testinomials"));
+const Profile = lazy(() => import("@/pages/Profile"));
+const Error = lazy(() => import("@/pages/Error"));
+
+const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
+const AddBlog = lazy(() => import("./pages/admin/AddBlog"));
+const AddDoctors = lazy(() => import("./pages/admin/AddDoctors"));
+
+const Carousel = lazy(() => import("./components/quickcheckin/Carousel"));
+const FinalScreen = lazy(() => import("./components/quickcheckin/FinalScreen"));
+
+const SignUp = lazy(() => import("./components/signup/SignUp"));
+const OTP = lazy(() => import("./components/signup/OtpScreen"));
+const SignUpSuccess = lazy(() => import("./components/signup/SignUpSccess"));
+const Login = lazy(() => import("./components/signup/LoginScreen"));
+const RequestResetPassword = lazy(() => import("./components/signup/RequestResetPasswordScreen"));
+const ChangePasswordScreen = lazy(() => import("./components/signup/ChangePasswordScreen"));
+const UserDetails = lazy(() => import("./components/signup/UserDetails"));
+const GoogelLoginCheck = lazy(() => import("./components/signup/GoogleLoding"));
+const GoogelLoginCheckSignUp = lazy(() => import("./components/signup/GoogleLodingForSignUp"));
+
+// Fallback components
+const LoadingFallback = () => <Loader />;
 
 const Layout = ({ children }) => {
 	const location = useLocation();
@@ -48,16 +57,17 @@ const Layout = ({ children }) => {
 		"/google-check",
 		"/google-check-signup",
 		"/error/404",
+		"/profile",
 	];
 
 	const shouldExcludeLayout = excludedRoutes.includes(location.pathname);
 
 	if (shouldExcludeLayout) {
-		return <div className=" w-full  bg-[#3d425b] mx-auto overflow-hidden">{children}</div>;
+		return <div className="w-full bg-[#3d425b] mx-auto overflow-hidden">{children}</div>;
 	}
 
 	return (
-		<div className=" w-full wrapper mx-auto overflow-hidden">
+		<div className="w-full wrapper mx-auto overflow-hidden">
 			<Navbar />
 			<SearchBar />
 			<div className="w-full px-5 md:px-10">
@@ -78,11 +88,12 @@ const Layout = ({ children }) => {
 		</div>
 	);
 };
+
 function App() {
 	return (
 		<Sheet>
-			<BrowserRouter>
-				<Layout>
+			<Layout>
+				<Suspense fallback={<LoadingFallback />}>
 					<Routes>
 						<Route path="/" element={<Home />} />
 						<Route path="/about" element={<About />} />
@@ -94,8 +105,9 @@ function App() {
 						<Route path="/resource" element={<Resource />} />
 						<Route path="/resource/:id" element={<ResourceDetails />} />
 						<Route path="/testinomials" element={<Testinomials />} />
-						{/*//!! vibhu routes starts   */}
+						<Route path="/profile" element={<Profile />} />
 
+						{/* vibhu routes start */}
 						<Route path="/carousel" element={<Carousel />} />
 						<Route path="/form-submitted" element={<FinalScreen />} />
 						<Route path="/sign-up" element={<SignUp />} />
@@ -107,21 +119,19 @@ function App() {
 						<Route path="/user-details" element={<UserDetails />} />
 						<Route path="/google-check" element={<GoogelLoginCheck />} />
 						<Route path="/google-check-signup" element={<GoogelLoginCheckSignUp />} />
-
-						{/*//!! vibhu routes ends  */}
-						{/*!! secured admin panel routes  */}
+						{/* vibhu routes ends  */}
 						<Route path="/admin" element={<AdminLayout />}>
 							<Route path="home/data/update" element={<AddBlog />} />
 							<Route path="blog/new" element={<AddBlog />} />
 							<Route path="doctor/new" element={<AddDoctors />} />
 						</Route>
+
 						<Route path="/error/404" element={<Error />} />
 						<Route path="*" element={<Navigate to="/error/404" />} />
 					</Routes>
-					{/* <Footer /> */}
-					<Toaster />
-				</Layout>
-			</BrowserRouter>
+				</Suspense>
+				<Toaster />
+			</Layout>
 		</Sheet>
 	);
 }

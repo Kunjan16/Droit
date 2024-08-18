@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 const Specialties = () => {
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		document.title = "Droit | Specialties";
 	}, []);
 	return (
 		<main className="w-full">

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { createNewUser, userData } from "../../services/userService";
 import { useAuth0 } from "@auth0/auth0-react";
 import { loginbanner } from "@/assets/images";
+import { eyeClosed, eyeOpened, googleLogo, lightBlueCircles, logo, vector } from "@/assets/signinimages";
 
 export default function SignUp() {
 	const { loginWithPopup } = useAuth0();
@@ -162,17 +163,17 @@ export default function SignUp() {
 			<div className="py-6 hidden lg:block px-12 w-3/5">
 				<img src={loginbanner} alt="login banner" />
 			</div>
-			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start mx-auto justify-center">
+			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-center mx-auto justify-center">
 				<Link to="/">
-					<img src="src/assets/signinimages/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px] ml-[30px]" />
+					<img src={logo} alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px] " />
 				</Link>
-				<img src="src/assets/signinimages/Vector.png" alt="Vector" className="absolute top-0 right-0" />
-				<img src="src/assets/signinimages/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
+				<img src={vector} alt="Vector" className="absolute top-0 right-0" />
+				<img src={lightBlueCircles} alt="Light Blue Circle" className="absolute bottom-0 left-0" />
 
 				<div className="w-full place-content-start">
-					<div className="w-full text-left mt-[36.91px] ml-[20px]">
+					<div className="w-full sm:text-center text-left mt-[36.91px] ">
 						<p className="text-cyan-300 text-[32px] sensation-bold font-bold font-sansation leading-9">Sign Up</p>
-						<p className="w-[287px] mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
+						<p className="w-2/3 sm:mx-auto mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
 							Create Your Account and Book Your Appointment Today!
 						</p>
 					</div>
@@ -215,10 +216,7 @@ export default function SignUp() {
 								className=" w-6 flex items-center justify-center absolute right-4 top-1/2 transform -translate-y-1/2"
 								onClick={() => setShowPassword(!showPassword)}
 							>
-								<img
-									src={showPassword ? "src/assets/signinimages/eye-closed.png" : "src/assets/signinimages/eye-open.png"}
-									alt="Toggle Password Visibility"
-								/>
+								<img src={showPassword ? eyeClosed : eyeOpened} alt="Toggle Password Visibility" />
 							</div>
 						</div>
 						{errors.password && <p className="text-red-500 text-xs mt-1 font-medium">{errors.password}</p>}
@@ -258,10 +256,7 @@ export default function SignUp() {
 								className=" w-6 flex items-center justify-center absolute right-4 top-1/2 transform -translate-y-1/2"
 								onClick={() => setShowConfirmPassword(!showConfirmPassword)}
 							>
-								<img
-									src={showConfirmPassword ? "src/assets/signinimages/eye-closed.png" : "src/assets/signinimages/eye-open.png"}
-									alt="Toggle Password Visibility"
-								/>
+								<img src={showConfirmPassword ? eyeClosed : eyeOpened} alt="Toggle Password Visibility" />
 							</div>
 						</div>
 						{errors.confirmPassword && <p className="text-red-500 text-xs mt-1 font-medium">{errors.confirmPassword}</p>}
@@ -276,7 +271,7 @@ export default function SignUp() {
 						onClick={handleSignup}
 					>
 						<span className="text-black text-base font-bold font-sansation">Sign Up Google</span>
-						<img className="w-12" src="src/assets/signinimages/google-logo.png" alt="Google" />
+						<img className="w-12" src={googleLogo} alt="Google" />
 					</div>
 					<button
 						onClick={handleSubmit}
@@ -297,7 +292,7 @@ export default function SignUp() {
 						</span>
 					</p>
 				</div>
-				<div className="w-[305px] h-[305px] bg-cyan-300/opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
+				<div className="w-[305px] h-[305px] pointer-events-none bg-cyan-300 opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
 			</div>
 		</div>
 	);
