@@ -11,6 +11,7 @@ import Screen4 from "./Screen4";
 import Screen5 from "./Screen5";
 import Screen6 from "./Screen6";
 import SubmitHealthForm from "@/services/submitHealthForm";
+import { backArraow, lightBlueCircles, logo, vector } from "@/assets/signinimages";
 
 export default function Carousel() {
 	const sliderRef = useRef(null);
@@ -102,11 +103,11 @@ export default function Carousel() {
 		<div>
 			<div className="relative max-w-md w-full overflow-hidden bg-[#3D425B]">
 				<div className="flex items-center justify-start gap-7 py-6 px-6">
-					<img src="src/assets/signinimages/arrow-back.png" alt="" className="w-6 h-6 cursor-pointer relative" onClick={handlePrev} />
-					<img src="src/assets/signinimages/logo.png" alt="Logo" className="w-[125px] h-[30.09px]" />
+					<img src={backArraow} alt="" className="w-6 h-6 cursor-pointer relative" onClick={handlePrev} />
+					<img src={logo} alt="Logo" className="w-[125px] h-[30.09px]" />
 				</div>
-				<img src="src/assets/signinimages/Vector.png" alt="Vector" className="absolute top-0 right-0" />
-				<img src="src/assets/signinimages/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
+				<img src={vector} alt="Vector" className="absolute top-0 right-0" />
+				<img src={lightBlueCircles} alt="Light Blue Circle" className="absolute bottom-0 left-0" />
 
 				{currentSlide >= 1 ? (
 					<div className="ml-[30px] mr-[18px] mt-[38px]">
