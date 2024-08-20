@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import logo from "../../assets/images/logo.png";
+import { logo } from "../../assets/images";
 import { SheetTrigger } from "@/components/ui/sheet";
 import { FaSearch, FaUserCircle } from "react-icons/fa";
 import { IoIosMenu } from "react-icons/io";

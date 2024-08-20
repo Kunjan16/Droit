@@ -76,6 +76,7 @@ const Layout = ({ children }) => {
 			<Sidebar />
 			{children}
 			<Footer />
+
 			<aside
 				className="h-16 w-16 cursor-pointer flex items-center justify-center rounded-full fixed z-50 bottom-5 right-5 bg-[#128c7e]"
 				onClick={() => {

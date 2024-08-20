@@ -8,22 +8,21 @@ import { CalendarIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { IoIosClose } from "react-icons/io";
 import { cn } from "@/lib/utils";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { toast } from "react-toastify";
 
 function Profile() {
 	const { user } = useAuth();
-
+	const navigate = useNavigate();
 	const [formData, setFormData] = useState({
-		gender: "",
+		gender: user?.gender,
 		name: user?.name,
 		email: user?.email,
-		contact: "",
-		dob: null,
-		city: "",
+		contact: Number(user?.contact),
+		dob: user?.dob,
+		city: user?.city,
 	});
-
-	// console.log(user);
 
 	useEffect(() => {
 		document.title = "Droit | Profile";
@@ -37,12 +36,6 @@ function Profile() {
 		}));
 	};
 
-	const handleSubmit = (e) => {
-		e.preventDefault();
-		console.log("Form Data Submitted:", formData);
-		// Handle form submission logic here
-	};
-
 	const handleDateChange = (date) => {
 		setFormData((prevData) => ({
 			...prevData,
@@ -50,13 +43,57 @@ function Profile() {
 		}));
 	};
 
+	const validateEmail = (email) => {
+		const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+		return re.test(String(email).toLowerCase());
+	};
+
+	const handleSubmit = (e) => {
+		e.preventDefault();
+
+		// Check if all fields are filled
+		const { gender, name, email, contact, dob, city } = formData;
+		if (!gender || !name || !email || !contact || !dob || !city) {
+			toast.error("All fields are required!");
+			return;
+		}
+
+		// Email validation
+		if (!validateEmail(email)) {
+			toast.error("Please enter a valid email address!");
+			return;
+		}
+
+		// Contact validation
+		if (contact.toString().length != 10 || isNaN(contact)) {
+			toast.error("Please enter a valid 10-digit mobile number!");
+			return;
+		}
+
+		toast.success("Profile Updated ✔️");
+
+		// Submit form data
+		console.log("Form Data Submitted:", formData);
+		// Handle form submission logic here
+	};
+
 	return (
 		<main className="w-full min-h-screen bg-[#e4ebf2] relative flex items-center justify-center">
-			<Link to="/">
-				<IoIosClose className="text-5xl fixed top-5 right-5" />
-			</Link>
+			<IoIosClose
+				onClick={() => {
+					navigate(-1);
+				}}
+				className="text-5xl fixed top-5 cursor-pointer right-5"
+			/>
 			<section className="max-w-xl px-6 w-full h-96 flex flex-col items-center justify-center gap-10">
-				<img src={logo} alt="Logo" className="w-52" />
+				<img
+					src={logo}
+					alt="Logo"
+					className="w-52 cursor-pointer"
+					onClick={() => {
+						navigate(-1);
+					}}
+				/>
 				<form className="flex w-full flex-col items-center gap-4" onSubmit={handleSubmit}>
 					{/* Gender and Name Fields */}
 					<div className="w-full flex items-center gap-4 justify-center">

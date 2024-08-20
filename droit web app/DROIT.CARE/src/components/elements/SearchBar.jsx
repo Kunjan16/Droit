@@ -1,5 +1,5 @@
 import { Button } from "../ui/button";
-import searchIcon from "../../assets/images/searchIcon.svg";
+import { searchIcon } from "../../assets/images";
 
 const SearchBar = () => {
 	return (
