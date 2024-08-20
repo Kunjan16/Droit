@@ -109,6 +109,7 @@ export default function Login() {
 						// console.log("12344");
 						const res = await checkUserDetails(userId);
 						console.log(res);
+						console.log(res);
 						if (res.status == true) {
 							navigate("/", { state: { isGoogleLogin: false } });
 						} else {

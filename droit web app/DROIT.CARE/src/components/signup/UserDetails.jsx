@@ -3,6 +3,7 @@ import ResidenceCity from "./ResidenceCity";
 import { postUserDetails } from "../../services/userDetailsServices";
 import { useLocation, useNavigate } from "react-router-dom";
 import { loginbanner } from "@/assets/images";
+import { lightBlueCircles, logo, vector } from "@/assets/signinimages";
 
 export default function UserDetails() {
 	const [city, setCity] = useState("");
@@ -92,9 +93,9 @@ export default function UserDetails() {
 				<img src={loginbanner} alt="login banner" />
 			</div>
 			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start sm:items-center mx-auto justify-center">
-				<img src="src/assets/images/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px]" />
-				<img src="src/assets/images/Vector.png" alt="Vector" className="absolute top-0 right-0" />
-				<img src="src/assets/images/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
+				<img src={logo} alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px]" />
+				<img src={vector} alt="Vector" className="absolute top-0 right-0" />
+				<img src={lightBlueCircles} alt="Light Blue Circle" className="absolute bottom-0 left-0" />
 
 				<div className="w-full place-content-start sm:flex flex-col items-center">
 					<div className="text-left sm:text-center mt-[36.91px] ">

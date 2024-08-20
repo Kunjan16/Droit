@@ -4,56 +4,68 @@ import { useNavigate } from "react-router-dom";
 import { userData } from "../../services/userService";
 import { checkUserDetails } from "../../services/userDetailsServices";
 import { getOtpForVerification } from "../../services/otpService";
+import { useAuth } from "@/contexts/AuthContext";
+import { Loader } from "../elements";
 
-export default function GoogelLoginCheck(){
-    const { user, isAuthenticated } = useAuth0();
-    const navigate = useNavigate();
+export default function GoogelLoginCheck() {
+	const { user, isAuthenticated } = useAuth0();
+	const { setUser } = useAuth();
+	const navigate = useNavigate();
 
+	const checkGoogleUserLogin = async () => {
+		// console.log(user);
 
-    const checkGoogleUserLogin = async ()=>{
-        console.log(user);
-    if (isAuthenticated && user) {
-        console.log('User:', user);
+		if (isAuthenticated && user) {
+			console.log("User:", user);
 
-        // Fetch user details
-        const userdetail = await userData(user.email);
-        console.log('User Details:', userdetail);
+			// Fetch user details
+			const userdetail = await userData(user.email);
+			console.log("User Details:", userdetail);
 
-        if (userdetail.status) {
-            if (userdetail.data.is_verified) {
-                const res = await checkUserDetails(userdetail.data._id);
-                console.log('Check User Details:', res);
-                if (res.status === true) {
-                    navigate('/login-success', { state: { isGoogleLogin: true } });
-                } else {
-                    navigate('/user-details', { state: { id: userdetail.data._id, isGoogleLogin: true } });
-                }
-            } else {
-                const data = {
-                    email: user.email,
-                    id: userdetail.data._id
-                };
-                var res = await getOtpForVerification(data);
-                if (res.status === true) {
-                    alert('Verify With OTP sent to your email');
-                    navigate('/otp-verify', { state: { user: { email: user.email, id: data.id } } });
-                }
-            }
-        } else {
-            alert('User Not Found. Please Sign Up');
-            navigate('/sign-up')
-        }
-    } else {
-        alert('Authentication failed. Please try again.');
-        navigate('/logIn');
-    }}
+			if (userdetail.status) {
+				if (userdetail.data.is_verified) {
+					const userData = {
+						id: userdetail?.data?._id,
+						email: userdetail?.data?.email,
+						name: userdetail?.data?.name,
+					};
+					setUser(userData);
+					localStorage.setItem("user", JSON.stringify(userData));
+					const res = await checkUserDetails(userdetail.data._id);
+					console.log("Check User Details:", res);
+					if (res.status === true) {
+						navigate("/", { state: { isGoogleLogin: true } });
+					} else {
+						navigate("/user-details", { state: { id: userdetail.data._id, isGoogleLogin: true } });
+					}
+				} else {
+					const data = {
+						email: user.email,
+						id: userdetail.data._id,
+					};
+					var res = await getOtpForVerification(data);
+					if (res.status === true) {
+						// alert("Verify With OTP sent to your email");
+						navigate("/otp-verify", { state: { user: { email: user.email, id: data.id } } });
+					}
+				}
+			} else {
+				alert("User Not Found. Please Sign Up");
+				navigate("/sign-up");
+			}
+		} else {
+			alert("Authentication failed. Please try again.");
+			navigate("/login");
+		}
+	};
 
-    useEffect(()=>{
-        checkGoogleUserLogin()
-    },[])
-    return(
-        <div>
-            <p>Loding....</p>
-        </div>
-    );
+	useEffect(() => {
+		checkGoogleUserLogin();
+	}, []);
+
+	return (
+		<div>
+			<Loader />
+		</div>
+	);
 }

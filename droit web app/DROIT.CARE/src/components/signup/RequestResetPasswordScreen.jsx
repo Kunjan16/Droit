@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { requestPasswordLink } from "../../services/resetPasswordServices";
+import { loginbanner } from "@/assets/images";
+import { lightBlueCircles, logo, vector } from "@/assets/signinimages";
 
 export default function RequestResetPassword() {
 	const [formData, setFormData] = useState({
@@ -59,9 +61,9 @@ export default function RequestResetPassword() {
 
 				console.log(items);
 				const response = await requestPasswordLink(items);
-				alert(`${response["msg"]}`);
+				alert(`${response}`);
 			} catch (error) {
-				alert("An error occurred while creating the user. Please try again.");
+				alert("An error occurred while resetting the password. Please try again.");
 			}
 		} else {
 			setErrors(validationErrors);
@@ -69,40 +71,45 @@ export default function RequestResetPassword() {
 	};
 
 	return (
-		<div className="relative max-w-md w-full wrapper mx-auto overflow-hidden bg-[#3D425B]">
-			<img src="src/assets/images/logo.png" alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px] ml-[30px]" />
-			<img src="src/assets/images/Vector.png" alt="Vector" className="absolute top-0 right-0" />
-			<img src="src/assets/images/light-blue-circle.png" alt="Light Blue Circle" className="absolute bottom-0 left-0" />
-
-			<div className="place-content-start">
-				<div className="text-left mt-[36.91px] ml-[20px]">
-					<p className="text-cyan-300 text-[32px] sensation-bold font-bold font-sansation leading-9">Forget Password?</p>
-					<p className="w-[287px] mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
-						Enter the email ID you used to log in. A password reset link will be sent to that email ID.
-					</p>
-				</div>
-				<div className="ml-[20px] mr-[20px] mt-[29px]">
-					<input
-						type="text"
-						name="email"
-						value={formData.email}
-						onChange={handleChange}
-						placeholder="Email"
-						className={`w-[95%] h-[58px] mt-[16px] p-2 text-white ${
-							errors.email ? "border-red-500" : "border-white/opacity-40"
-						} bg-[#5f6375] rounded-lg border backdrop-blur-sm text-sm font-light font-['Poppins']`}
-					/>
-					{errors.email && <p className="text-red-500 text-xs">{errors.email}</p>}
-
-					<button
-						className="w-[335px] h-[49px] mt-[391px] mb-[46px] bg-gradient-to-r from-cyan-300 to-sky-700 rounded-3xl relative z-40 text-white text-xl font-bold font-urbanist text-center pt-[10px]"
-						onClick={handleSubmit}
-					>
-						Send Link
-					</button>
-				</div>
+		<div className="relative min-h-screen sm:px-0 px-6 lg:pr-12 lg:flex lg:items-center lg:justify-between sm:max-w-full flex  w-full mx-auto overflow-hidden bg-[#3D425B]">
+			<div className="py-6 hidden lg:block px-12 w-3/5">
+				<img src={loginbanner} alt="login banner" />
 			</div>
-			<div className="w-[305px] h-[305px] bg-cyan-300/opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
+			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start sm:items-center mx-auto justify-center">
+				<img src={logo} alt="Logo" className="w-[125px] pointer-events-none h-[30.09px] mt-[49px] " />
+				<img src={vector} alt="Vector" className="absolute pointer-events-none top-0 right-0" />
+				<img src={lightBlueCircles} alt="Light Blue Circle" className="absolute pointer-events-none bottom-0 left-0" />
+
+				<div className="w-full place-content-start">
+					<div className="text-left sm:text-center py-6">
+						<p className="text-cyan-300 text-[32px] sensation-bold font-bold font-sansation leading-9">Forget Password?</p>
+						<p className="w-full mt-10 text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
+							Enter the email ID you used to log in. A password reset link will be sent to that email ID.
+						</p>
+					</div>
+					<div className="mt-8 w-full">
+						<input
+							type="text"
+							name="email"
+							value={formData.email}
+							onChange={handleChange}
+							placeholder="Email"
+							className={`w-full h-[58px]  px-3 py-4 text-white ${
+								errors.email ? "border-red-500" : "border-white/opacity-40"
+							} bg-[#5f6375] rounded-lg border backdrop-blur-sm text-sm font-light font-['Poppins']`}
+						/>
+						{errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+
+						<button
+							className="w-full  mt-16 py-4 bg-gradient-to-r from-cyan-300 to-sky-700 rounded-3xl relative z-40 text-white text-xl font-bold font-urbanist text-center"
+							onClick={handleSubmit}
+						>
+							Send Link
+						</button>
+					</div>
+				</div>
+				<div className="w-[305px] h-[305px] bg-cyan-300 pointer-events-none opacity-20 rounded-full blur-[100px] absolute bottom-0 right-0" />
+			</div>
 		</div>
 	);
 }
