@@ -6,7 +6,7 @@ import { IoIosMenu } from "react-icons/io";
 import { useAuth } from "@/contexts/AuthContext";
 
 const Navbar = () => {
-	const { user, logout } = useAuth();
+	const { user, logout, isAuthenticated } = useAuth();
 	return (
 		<header className="flex w-full items-center justify-between px-6 py-5 md:px-10">
 			<SheetTrigger className="cursor-pointer desktop:hidden rounded-full items-center justify-center" asChild>
@@ -48,12 +48,12 @@ const Navbar = () => {
 			<button className="py-2 px-1 mr-4  md:block hidden bg-white rounded-lg">
 				<FaSearch className="w-12" />
 			</button>
-			{!user && (
+			{!isAuthenticated && (
 				<Link to="/login">
 					<button className="blue-gradient py-3 px-9 text-white sensation-bold text-xs font-bold rounded-full">Sign In</button>
 				</Link>
 			)}
-			{user && (
+			{isAuthenticated && (
 				<button
 					onClick={() => logout()}
 					className="blue-gradient hidden lg:block py-3 px-9 text-white sensation-bold text-xs font-bold rounded-full"

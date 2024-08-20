@@ -17,16 +17,18 @@ export const AuthProvider = ({ children }) => {
 		dob: null,
 		city: "",
 	});
+	const [isAuthenticated, setIsAuthenticated] = useState(false);
 	const navigate = useNavigate();
 
 	useEffect(() => {
 		const token = localStorage.getItem("token");
 		const storedUser = JSON.parse(localStorage.getItem("user"));
 
-		// console.log(token);
-		// console.log(storedUser);
+		console.log(token);
+		console.log(storedUser);
 
 		if (token) {
+			console.log(1);
 			try {
 				const decodedToken = jwtDecode(token);
 				const now = Math.floor(Date.now() / 1000);
@@ -37,7 +39,7 @@ export const AuthProvider = ({ children }) => {
 						// console.log(storedUser);
 						checkUserDetails(storedUser.id).then((data) => {
 							if (data) {
-								// console.log(data);
+								console.log(data);
 								setUser({
 									id: data?.data?._id,
 									name: storedUser.name,
@@ -47,16 +49,21 @@ export const AuthProvider = ({ children }) => {
 									city: data?.data?.cityOfResidence,
 									contact: 7777777777,
 								});
+								setIsAuthenticated(true);
 							} else {
-								setUser(storedUser);
+								// setUser(storedUser);
+								setIsAuthenticated(false);
+								logout();
 							}
 						});
 					} else {
 						// If no user in localStorage, log out
+						setIsAuthenticated(false);
 						logout();
 					}
 				} else {
 					// Token has expired, clear everything and navigate to login
+					setIsAuthenticated(false);
 					logout();
 				}
 			} catch (error) {
@@ -73,7 +80,7 @@ export const AuthProvider = ({ children }) => {
 		navigate("/"); // Redirect to login page
 	};
 
-	return <AuthContext.Provider value={{ user, setUser, logout }}>{children}</AuthContext.Provider>;
+	return <AuthContext.Provider value={{ user, isAuthenticated, setUser, logout }}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = () => useContext(AuthContext);

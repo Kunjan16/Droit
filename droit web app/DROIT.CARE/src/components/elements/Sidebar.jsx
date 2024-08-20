@@ -8,7 +8,7 @@ import { FaUserCircle, FaPen } from "react-icons/fa";
 import { useAuth } from "@/contexts/AuthContext";
 
 const Sidebar = () => {
-	const { user, logout } = useAuth();
+	const { user, logout, isAuthenticated } = useAuth();
 	return (
 		<nav className="w-full h-auto relative">
 			<SheetContent side={"left"} className="w-full no-scrollbar h-auto sm:w-full bg-[#E4EBF2] overflow-y-auto flex flex-col">
@@ -23,7 +23,7 @@ const Sidebar = () => {
 					</SheetClose>
 				</SheetHeader>
 				<div className="w-full px-0 pb-6   flex-grow">
-					{user && (
+					{isAuthenticated && (
 						<div className="w-full rounded-xl py-4 mb-4 mt-2 pl-4 bg-white flex items-center justify-start relative gap-1">
 							<FaUserCircle className="text-6xl mr-2" />
 							<div className="flex w-8/12 flex-col items-start justify-start gap-1">
@@ -93,7 +93,7 @@ const Sidebar = () => {
 					</SheetClose>
 					<Separator className="my-2 opacity-0 w-full bg-[#1F2B5B] h-[1.5px] mx-auto" />
 				</div>
-				{user && (
+				{isAuthenticated && (
 					<SheetClose asChild>
 						<div onClick={() => logout()} className="text-xl flex items-center justify-start gap-3 mt-auto sensation-bold font-bold ml-4">
 							<IoIosLogOut className="rotate-180 font-bold text-2xl" /> Logout
