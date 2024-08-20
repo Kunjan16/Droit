@@ -5,6 +5,8 @@ import App from "./App";
 import { Auth0Provider } from "@auth0/auth0-react";
 import { AuthProvider } from "./contexts/AuthContext";
 import { BrowserRouter } from "react-router-dom";
+import "react-toastify/dist/ReactToastify.css";
+import { Flip, ToastContainer } from "react-toastify";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
 	<React.StrictMode>
@@ -20,6 +22,19 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 					}}
 				>
 					<App />
+					<ToastContainer
+						position="bottom-center"
+						autoClose={2000}
+						hideProgressBar={false}
+						newestOnTop
+						closeOnClick
+						rtl={false}
+						pauseOnFocusLoss
+						draggable
+						pauseOnHover
+						theme="colored"
+						transition={Flip}
+					/>
 				</Auth0Provider>
 			</AuthProvider>
 		</BrowserRouter>

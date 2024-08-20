@@ -15,9 +15,9 @@ import {
 	why2,
 	why3,
 	why4,
-	women3,
-	women4,
-	meditatingWomen1,
+	// women3,
+	// women4,
+	// meditatingWomen1,
 	reviewimg1,
 	wellness1,
 	specialtiesimg1,
@@ -183,11 +183,11 @@ export const homeData = {
 				img: why4,
 			},
 		],
-		img: {
-			1: women3,
-			2: women4,
-			3: meditatingWomen1,
-		},
+		// img: {
+		// 	1: women3,
+		// 	2: women4,
+		// 	3: meditatingWomen1,
+		// },
 	},
 
 	reviewCorousel: {
