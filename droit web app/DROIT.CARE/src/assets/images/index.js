@@ -1,7 +1,7 @@
 // import doc2 from "./doc2.png";
 // import doc3 from "./doc3.png";
 // import doc7 from "./doc7.png";
-// import sthethoscope from "./sthethoscope.svg";
+
 // import dp1 from "./dp1.png";
 // import dp2 from "./dp2.png";
 // import dp3 from "./dp3.png";
@@ -151,12 +151,11 @@ import prashant from "./prashant.jpeg";
 import amita from "./amita.jpg";
 import sunil from "./sunil.jpg";
 import shrayansh from "./sharayansh.jpg.png";
-
 import homecarousel from "./homecarousel.svg";
 import circularellipse from "./circularellipse.svg";
 import vector9 from "./Vector9.svg";
 import linesellipse from "./linesellipse.svg";
-
+import sthethoscope from "./sthethoscope.svg";
 import loginbanner from "./loginbanner.png";
 
 export {
@@ -273,6 +272,7 @@ export {
 	arrowLink,
 	contact1,
 	searchIcon,
+	sthethoscope,
 
 	// !!need to change below
 
