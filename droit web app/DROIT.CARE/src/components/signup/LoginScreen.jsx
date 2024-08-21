@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../../services/loginService";
 import { jwtDecode } from "jwt-decode";
 import { checkUserDetails } from "../../services/userDetailsServices";
@@ -9,6 +9,7 @@ import { useAuth0 } from "@auth0/auth0-react";
 import { loginbanner } from "@/assets/images";
 import { eyeClosed, eyeOpened, googleLogo, lightBlueCircles, logo, vector } from "@/assets/signinimages";
 import { useAuth } from "@/contexts/AuthContext";
+import { toast } from "react-toastify";
 
 export default function Login() {
 	const [formData, setFormData] = useState({
@@ -111,6 +112,7 @@ export default function Login() {
 						console.log(res);
 						console.log(res);
 						if (res.status == true) {
+							toast.success("✔️ Logged in successfully");
 							navigate("/", { state: { isGoogleLogin: false } });
 						} else {
 							navigate("/user-details", { state: { id: userId, isGoogleLogin: false } });
@@ -122,14 +124,14 @@ export default function Login() {
 						};
 						var res = await getOtpForVerification(data);
 						if (res.status == true) {
-							alert("Verify With OTP sent to your email");
+							toast.info("OTP sent to your email for verification");
 							navigate("/otp-verify", { state: { user: { email: token.email, id: userId } } });
 						}
 					}
 				}
 			} catch (error) {
 				console.error(error);
-				alert("An error occurred while creating the user. Please try again.");
+				toast.error("⚠️ Invalid Credentials! Try Again!");
 			}
 		} else {
 			setErrors(validationErrors);
@@ -137,23 +139,25 @@ export default function Login() {
 	};
 
 	return (
-		<div className="relative max-w-md lg:pr-12 lg:flex lg:items-start lg:justify-between sm:max-w-full flex  w-full mx-auto overflow-hidden bg-[#3D425B]">
+		<div className="relative w-full px-6 sm:px-0  lg:pr-12 lg:flex lg:items-start lg:justify-between sm:max-w-full flex  mx-auto overflow-hidden bg-[#3D425B]">
 			<div className="py-6 hidden lg:block px-12 w-3/5">
 				<img src={loginbanner} alt="login banner" />
 			</div>
-			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start sm:items-center mx-auto justify-center">
-				<img src={logo} alt="Logo" className=" w-[125px] h-[30.09px] mt-[49px] mr-[21px] ml-[30px]" />
+			<div className="w-full  sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start sm:items-center mx-auto justify-center">
+				<Link to="/">
+					<img src={logo} alt="Logo" className=" w-[125px] h-[30.09px] mt-[49px] " />
+				</Link>
 				<img src={vector} alt="Vector" className="absolute top-0 right-0" />
 				<img src={lightBlueCircles} alt="Light Blue Circle" className="absolute bottom-0 left-0" />
 
 				<div className="w-full place-content-start">
-					<div className="text-left sm:text-center py-6 pl-8">
+					<div className="text-left sm:text-center py-6">
 						<p className="text-cyan-300  text-[32px] sensation-bold font-bold font-sansation leading-9">Sign In</p>
 						<p className="w-full mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
 							Login to Droit to Book Your Appointment Today!
 						</p>
 					</div>
-					<div className="py-2 w-full px-5 flex flex-col items-center justify-start gap-4">
+					<div className="py-2 w-full flex flex-col items-center justify-start gap-4">
 						<input
 							type="text"
 							name="email"

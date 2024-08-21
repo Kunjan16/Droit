@@ -1,13 +1,11 @@
 /* eslint-disable react/prop-types */
 import { logo } from "@/assets/images";
-import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { format } from "date-fns";
+import { format, parse } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { IoIosClose } from "react-icons/io";
-import { cn } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "react-toastify";
@@ -207,22 +205,43 @@ function Profile() {
 export default Profile;
 
 const DatePicker = ({ date, onDateChange }) => {
+	const [inputValue, setInputValue] = useState(date ? format(date, "dd-MM-yyyy") : "");
+
+	// Handle input change
+	const handleInputChange = (e) => {
+		const inputDate = e.target.value;
+		setInputValue(inputDate);
+
+		// Parse the input date
+		const parsedDate = parse(inputDate, "dd-MM-yyyy", new Date());
+		if (!isNaN(parsedDate)) {
+			onDateChange(parsedDate);
+		}
+	};
+
+	// Handle calendar date selection
+	const handleDateSelect = (selectedDate) => {
+		const formattedDate = format(selectedDate, "dd-MM-yyyy");
+		setInputValue(formattedDate);
+		onDateChange(selectedDate);
+	};
+
 	return (
-		<Popover className="bg-transparent">
-			<PopoverTrigger asChild>
-				<Button
-					variant={"primary"}
-					className={cn(
-						"w-full m-0 text-base justify-start text-left font-semibold py-0 bg-transparent outline-none border-none",
-						!date && "text-muted-foreground"
-					)}
-				>
-					{date ? format(date, "PPP") : <span>Pick a date</span>}
-					<CalendarIcon className=" ml-auto mr-2 h-4 w-4" />
-				</Button>
+		<Popover className="w-full bg-transparent">
+			<PopoverTrigger asChild className="bg-gray-600">
+				<div className="relative w-full bg-gray-600 hover:outline-none focus:outline-none">
+					<input
+						type="text"
+						value={inputValue}
+						onChange={handleInputChange}
+						placeholder="dd-mm-yyyy"
+						className="w-full px-4 py-2 rounded-b-md focus:outline-none bg-[#D9D9D9]  focus:border-none"
+					/>
+					<CalendarIcon className="absolute top-2 right-3 h-5 w-5 text-gray-500" />
+				</div>
 			</PopoverTrigger>
-			<PopoverContent className="w-auto p-0">
-				<Calendar mode="single" selected={date} onSelect={onDateChange} initialFocus />
+			<PopoverContent className="w-full p-0">
+				<Calendar mode="single" selected={date} onSelect={handleDateSelect} initialFocus />
 			</PopoverContent>
 		</Popover>
 	);

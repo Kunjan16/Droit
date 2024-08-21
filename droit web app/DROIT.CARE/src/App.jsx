@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { IoLogoWhatsapp } from "react-icons/io";
 import { Toaster } from "./components/ui/toaster";
 import { Footer, Loader, Navbar, SearchBar, Sidebar } from "@/components/elements";
+import ScrollToTopButton from "./components/elements/ScrollToTop";
 
 // Lazy load components
 const Home = lazy(() => import("@/pages/Home"));
@@ -86,6 +87,7 @@ const Layout = ({ children }) => {
 				<IoLogoWhatsapp className="text-[32px] sensation-bold text-white" />
 			</aside>
 			<Toaster />
+			<ScrollToTopButton />
 		</div>
 	);
 };

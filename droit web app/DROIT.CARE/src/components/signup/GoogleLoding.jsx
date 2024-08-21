@@ -6,6 +6,7 @@ import { checkUserDetails } from "../../services/userDetailsServices";
 import { getOtpForVerification } from "../../services/otpService";
 import { useAuth } from "@/contexts/AuthContext";
 import { Loader } from "../elements";
+import { toast } from "react-toastify";
 
 export default function GoogelLoginCheck() {
 	const { user, isAuthenticated } = useAuth0();
@@ -28,12 +29,16 @@ export default function GoogelLoginCheck() {
 						id: userdetail?.data?._id,
 						email: userdetail?.data?.email,
 						name: userdetail?.data?.name,
+						picture: user?.picture,
 					};
+					// console.log(userData);
 					setUser(userData);
+
 					localStorage.setItem("user", JSON.stringify(userData));
 					const res = await checkUserDetails(userdetail.data._id);
 					console.log("Check User Details:", res);
 					if (res.status === true) {
+						toast.success("✔️ logged in successfully");
 						navigate("/", { state: { isGoogleLogin: true } });
 					} else {
 						navigate("/user-details", { state: { id: userdetail.data._id, isGoogleLogin: true } });
@@ -46,15 +51,16 @@ export default function GoogelLoginCheck() {
 					var res = await getOtpForVerification(data);
 					if (res.status === true) {
 						// alert("Verify With OTP sent to your email");
+						toast.info("OTP sent to your email for verification");
 						navigate("/otp-verify", { state: { user: { email: user.email, id: data.id } } });
 					}
 				}
 			} else {
-				alert("User Not Found. Please Sign Up");
+				toast.error("⚠️ User not registered! sign up");
 				navigate("/sign-up");
 			}
 		} else {
-			alert("Authentication failed. Please try again.");
+			toast.error("���️ Login failed! try again");
 			navigate("/login");
 		}
 	};
