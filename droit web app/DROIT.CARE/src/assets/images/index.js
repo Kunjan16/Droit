@@ -146,11 +146,7 @@ import documentation from "./documentation.jpg";
 import newborn from "./newborn.jpg";
 import arrowUpRight from "./arrow-up-right.svg";
 import profile from "./profile.png";
-import ann from "./ann.png";
-import prashant from "./prashant.jpeg";
-import amita from "./amita.jpg";
-import sunil from "./sunil.jpg";
-import shrayansh from "./sharayansh.jpg.png";
+
 import homecarousel from "./homecarousel.svg";
 import circularellipse from "./circularellipse.svg";
 import vector9 from "./Vector9.svg";
@@ -158,18 +154,36 @@ import linesellipse from "./linesellipse.svg";
 import sthethoscope from "./sthethoscope.svg";
 import loginbanner from "./loginbanner.png";
 
+// doctors
+
+import ann from "./ann.png";
+import prashant from "./prashant.jpeg";
+import amita from "./amita.jpg";
+import sunil from "./sunil.jpg";
+import shrayansh from "./sharayansh.jpg.png";
+
+// nurses
+import nurse_anindita from "./nurse_anindita_dey.jpg";
+import nurse_amrita from "./nurse_amrita_kumari.jpeg";
+
 export {
+	// doctors
 	ann,
-	vector9,
-	homecarousel,
-	circularellipse,
 	prashant,
 	amita,
 	sunil,
 	shrayansh,
+	// nurses
+	nurse_anindita,
+	nurse_amrita,
+
+	// --------------------------------
 	arrowUpRight,
+	circularellipse,
 	profile,
+	homecarousel,
 	error,
+	vector9,
 	bgPattern,
 	Homepage1,
 	Homepage2,

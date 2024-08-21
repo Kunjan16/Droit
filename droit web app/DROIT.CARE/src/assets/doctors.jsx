@@ -1,4 +1,4 @@
-import { amita, ann, doctor1, doctor7, prashant, shrayansh, sunil } from "./images";
+import { amita, ann, doctor1, nurse_amrita, nurse_anindita, prashant, shrayansh, sunil } from "./images";
 
 export const doctorsPaginationData = [
 	{
@@ -61,33 +61,33 @@ export const doctorsPaginationData = [
 		city: "Bengaluru",
 		education: "MSc Food and Nutritional Sciences",
 		imageUrl: shrayansh,
-		ratings: 4,
+		ratings: 5,
 		totalRatings: 26,
 		id: "101",
 		url: "https://consult.droit.care/widget/65b88e8c39cb795650a90704/mssharanya-menon-nutrition-dietetics",
 	},
-	// {
-	// 	type: "nurse",
-	// 	name: "Dr. Sarah Thompson",
-	// 	position: "dermatologist | Mercy Hospital",
-	// 	yoe: 28,
-	// 	imageUrl: doctor7,
-	// 	ratings: 5,
-	// 	totalRatings: 8,
-	// 	id: "101",
-	// 	url: "/doctor/107",
-	// },
-	// {
-	// 	type: "nurse",
-	// 	name: "Dr. Sarah Thompson",
-	// 	position: "dermatologist | Mercy Hospital",
-	// 	yoe: 28,
-	// 	imageUrl: doctor1,
-	// 	ratings: 5,
-	// 	totalRatings: 15,
-	// 	id: "101",
-	// 	url: "/doctor/108",
-	// },
+	{
+		type: "nurse",
+		name: "Anindita Dey",
+		position: "Maternity care, Aesthetics, Skin care, Hair PRP",
+		yoe: 2,
+		imageUrl: nurse_anindita,
+		ratings: 5,
+		totalRatings: 8,
+		id: "101",
+		url: "/doctor/107",
+	},
+	{
+		type: "nurse",
+		name: "Amrita Kumari",
+		position: "Maternity care, Aesthetics, Skin care",
+		yoe: 1,
+		imageUrl: nurse_amrita,
+		ratings: 5,
+		totalRatings: 9,
+		id: "102",
+		url: "/doctor/108",
+	},
 ];
 
 export const doctorData = {

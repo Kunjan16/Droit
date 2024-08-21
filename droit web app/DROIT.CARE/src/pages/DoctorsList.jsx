@@ -11,7 +11,7 @@ import { FaClock } from "react-icons/fa6";
 const DoctorsList = () => {
 	const itemsPerPage = 6;
 	const [visibleItems, setVisibleItems] = useState(itemsPerPage);
-	const [activeTab, setActiveTab] = useState("doctor");
+	const [activeTab, setActiveTab] = useState("all");
 
 	const filteredData = useMemo(() => {
 		if (activeTab === "all") return doctorsPaginationData;
