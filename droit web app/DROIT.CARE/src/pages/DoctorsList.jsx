@@ -117,9 +117,11 @@ const DoctorsList = () => {
 											{item?.ratings || 0} ({item.totalRatings})
 										</p>
 									</div>
-									<Link to={item?.url}>
-										<button className="text-base font-bold py-2 px-7 blue-gradient rounded-3xl">Book Now</button>
-									</Link>
+									{item?.type == "doctor" && (
+										<Link to={item?.url}>
+											<button className="text-base font-bold py-2 px-7 blue-gradient rounded-3xl">Book Now</button>
+										</Link>
+									)}
 								</div>
 							</Card>
 						</Link>
