@@ -9,9 +9,10 @@ import { IoIosClose } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "react-toastify";
+import { Loader } from "@/components/elements";
 
 function Profile() {
-	const { user } = useAuth();
+	const { isAuthenticated, user } = useAuth();
 	const navigate = useNavigate();
 	const [formData, setFormData] = useState({
 		gender: user?.gender,
@@ -74,6 +75,10 @@ function Profile() {
 		console.log("Form Data Submitted:", formData);
 		// Handle form submission logic here
 	};
+
+	if (!isAuthenticated) {
+		return <Loader />;
+	}
 
 	return (
 		<main className="w-full min-h-screen bg-[#e4ebf2] relative flex items-center justify-center">
