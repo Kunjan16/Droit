@@ -102,6 +102,27 @@ export const AuthProvider = ({ children }) => {
 		localStorage.removeItem("user");
 		setUser(null);
 		setIsAuthenticated(false);
+
+		// Remove Google OAuth cookie (if present)
+		const cookies = document.cookie.split(";");
+		for (let i = 0; i < cookies.length; i++) {
+			const cookie = cookies[i].trim();
+			if (cookie.startsWith("access_token=")) {
+				const cookieName = cookie.substring(0, cookie.indexOf("="));
+				document.cookie = cookieName + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+				break;
+			}
+		}
+
+		// Remove Auth0 cookies (if present)
+		const auth0Cookies = [
+			"auth0.vJ5xreb84RsqfOTOzBQ9jF77Rtabo6q5.is.authenticated",
+			"_legacy_auth0.vJ5xreb84RsqfOTOzBQ9jF77Rtabo6q5.is.authenticated",
+		];
+		for (const cookieName of auth0Cookies) {
+			document.cookie = cookieName + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+		}
+
 		toast.success("✔️ Logged out successfully");
 		navigate("/"); // Redirect to login page
 	};
