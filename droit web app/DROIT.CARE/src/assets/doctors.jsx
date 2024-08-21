@@ -75,7 +75,7 @@ export const doctorsPaginationData = [
 		ratings: 5,
 		totalRatings: 8,
 		id: "101",
-		url: "/doctor/107",
+		url: "https://consult.droit.care",
 	},
 	{
 		type: "nurse",
@@ -86,7 +86,7 @@ export const doctorsPaginationData = [
 		ratings: 5,
 		totalRatings: 9,
 		id: "102",
-		url: "/doctor/108",
+		url: "https://consult.droit.care",
 	},
 ];
 
