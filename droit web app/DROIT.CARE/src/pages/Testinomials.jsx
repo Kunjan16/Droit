@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { testinomails } from "@/assets/testinomials";
-import { arrowright, quotes } from "@/assets/images";
+import { arrowright, quotes } from "@/assets/webp";
 import { ServiceFinder } from "@/components/elements";
 import { Rating } from "react-simple-star-rating";
 
@@ -49,7 +49,7 @@ const Testinomials = () => {
 					Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget
 				</p>
 			</section>
-			<section className="w-full max-w-xl md:max-w-full mx-auto mt-8 px-5 md:px-10">
+			<section className={`w-full max-w-xl md:max-w-full mx-auto mt-8 px-5 md:px-10 ${currentPage > 1 ? "" : "mb-24"} `}>
 				<div className="w-full flex flex-col items-center md:flex-row md:justify-center md:flex-wrap justify-start gap-4">
 					{getCurrentTestimonials().map((testimonial, index) => (
 						<div key={index} className="bg-white shadow-lg p-6 relative rounded-xl mb-6 max-w-sm md:max-w-[375px]">
@@ -86,29 +86,31 @@ const Testinomials = () => {
 					</div>
 				</div>
 
-				<div className="flex justify-between px-8 md:px-10 pb-32 items-center gap-4 mt-4 relative z-40 select-none">
-					<div>
-						<h2 className="text-2xl font-semibold text-[#5FD7ED]">
-							{currentPage < 10 ? "0" + currentPage : currentPage} <span className="text-black font-medium">/ {totalPages}</span>
-						</h2>
+				{currentPage > 1 && (
+					<div className="flex justify-between px-8 md:px-10 pb-32 items-center gap-4 mt-4 relative z-40 select-none">
+						<div>
+							<h2 className="text-2xl font-semibold text-[#5FD7ED]">
+								{currentPage < 10 ? "0" + currentPage : currentPage} <span className="text-black font-medium">/ {totalPages}</span>
+							</h2>
+						</div>
+						<div className="flex items-center justify-center gap-2">
+							<button
+								onClick={prevPage}
+								disabled={currentPage === 1}
+								className="p-4 border-2 border-slate-400 hover:border-black flex items-center justify-center hover:scale-105 duration-300 rounded-full transition-all cursor-pointer"
+							>
+								<img src={arrowright} alt="previous page" className="w-6 rotate-180" />
+							</button>
+							<button
+								onClick={nextPage}
+								disabled={currentPage === totalPages}
+								className="p-4 border-2 border-slate-400 hover:border-black flex items-center justify-center hover:scale-105 duration-300 rounded-full transition-all cursor-pointer"
+							>
+								<img src={arrowright} alt="next page" className="w-6" />
+							</button>
+						</div>
 					</div>
-					<div className="flex items-center justify-center gap-2">
-						<button
-							onClick={prevPage}
-							disabled={currentPage === 1}
-							className="p-4 border-2 border-slate-400 hover:border-black flex items-center justify-center hover:scale-105 duration-300 rounded-full transition-all cursor-pointer"
-						>
-							<img src={arrowright} alt="previous page" className="w-6 rotate-180" />
-						</button>
-						<button
-							onClick={nextPage}
-							disabled={currentPage === totalPages}
-							className="p-4 border-2 border-slate-400 hover:border-black flex items-center justify-center hover:scale-105 duration-300 rounded-full transition-all cursor-pointer"
-						>
-							<img src={arrowright} alt="next page" className="w-6" />
-						</button>
-					</div>
-				</div>
+				)}
 			</section>
 			<ServiceFinder isFAQsHOWN={false} />
 		</main>

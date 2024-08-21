@@ -1,5 +1,6 @@
 // import "../styles/Home.css";
-import { homecarousel, Homepage5 } from "@/assets/images";
+// import { homecarousel, Homepage5 } from "@/assets/images";
+import { homecarousel, Homepage5 } from "@/assets/webp";
 import {
 	HealthServiceCallout,
 	HowDroitWorks,

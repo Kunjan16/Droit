@@ -25,7 +25,11 @@ const Sidebar = () => {
 				<div className="w-full px-0 pb-6   flex-grow">
 					{isAuthenticated && (
 						<div className="w-full rounded-xl py-4 mb-4 mt-2 pl-4 bg-white flex items-center justify-start relative gap-1">
-							<FaUserCircle className="text-6xl mr-2" />
+							{user?.picture ? (
+								<img src={user?.picture} alt="user profile" className="w-16 rounded-full mr-2 self-start" />
+							) : (
+								<FaUserCircle className="text-6xl mr-2" />
+							)}
 							<div className="flex w-8/12 flex-col items-start justify-start gap-1">
 								<h3 className="font-bold sensation-bold text-lg">{user?.name}</h3>
 								{user?.contact && <p className="text-sm text-gray-600">{user?.contact}</p>}

@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { polygon3, polygon2, ellipse1, arrowUpRight } from "@/assets/images";
+import { polygon3, polygon2, ellipse1, arrowUpRight } from "@/assets/webp";
 import { homeData } from "@/constants";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/button";

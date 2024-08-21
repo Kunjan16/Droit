@@ -2,7 +2,8 @@
 import { Link } from "react-router-dom";
 import { OurPartnersCorousel, QuestionCardList } from ".";
 import { Button } from "../ui/button";
-import { circularellipse, doc5, ellipse3, ellipse4, star2, vector4, vector9 } from "@/assets/images";
+import { doc5 } from "@/assets/images";
+import { circularellipse, ellipse3, ellipse4, star2, vector4, vector9 } from "@/assets/webp";
 import { useState } from "react";
 import { Separator } from "@radix-ui/react-menubar";
 

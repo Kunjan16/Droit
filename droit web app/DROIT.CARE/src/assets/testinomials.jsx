@@ -1,4 +1,4 @@
-import { testinomail1, testinomail2 } from "@/assets/images";
+import { testinomail1, testinomail2 } from "@/assets/webp";
 
 export const testinomails = [
 	{

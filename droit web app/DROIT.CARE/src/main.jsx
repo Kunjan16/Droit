@@ -6,7 +6,7 @@ import { Auth0Provider } from "@auth0/auth0-react";
 import { AuthProvider } from "./contexts/AuthContext";
 import { BrowserRouter } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
-import { Flip, ToastContainer } from "react-toastify";
+import { Bounce, ToastContainer } from "react-toastify";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
 	<React.StrictMode>
@@ -33,7 +33,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 						draggable
 						pauseOnHover
 						theme="colored"
-						transition={Flip}
+						transition={Bounce}
 					/>
 				</Auth0Provider>
 			</AuthProvider>
