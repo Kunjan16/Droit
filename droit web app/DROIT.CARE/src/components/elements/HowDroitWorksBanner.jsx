@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
-import { aboutUs2, Homepage3 } from "@/assets/images";
+import { aboutUs2, Homepage3 } from "@/assets/webp";
 
 const HowDroitWorksBanner = ({ image, page }) => {
 	return (

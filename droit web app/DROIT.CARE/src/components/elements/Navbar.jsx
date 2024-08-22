@@ -6,12 +6,16 @@ import { IoIosMenu } from "react-icons/io";
 import { useAuth } from "@/contexts/AuthContext";
 
 const Navbar = () => {
-	const { user, logout } = useAuth();
+	const { user, logout, isAuthenticated } = useAuth();
 	return (
 		<header className="flex w-full items-center justify-between px-6 py-5 md:px-10">
 			<SheetTrigger className="cursor-pointer desktop:hidden rounded-full items-center justify-center" asChild>
 				<div className="relative">
-					<FaUserCircle className="text-4xl text-[#1F2B5B]" />
+					{user?.picture ? (
+						<img src={user?.picture} alt="user profile" className="w-12 rounded-full" />
+					) : (
+						<FaUserCircle className="text-4xl text-[#1F2B5B]" />
+					)}
 					<div className="w-6 h-6 absolute flex rounded-full top-1/3 left-1/2 items-center justify-center bg-[#1F2B5B]">
 						<IoIosMenu className="text-white text-lg" />
 					</div>
@@ -39,7 +43,7 @@ const Navbar = () => {
 				<NavLink to="/contact" className="text-base sensation-bold font-bold">
 					Contact Us
 				</NavLink>
-				{user && (
+				{isAuthenticated && (
 					<NavLink to="/profile" className="text-base  sensation-bold font-bold">
 						Profile
 					</NavLink>
@@ -48,12 +52,12 @@ const Navbar = () => {
 			<button className="py-2 px-1 mr-4  md:block hidden bg-white rounded-lg">
 				<FaSearch className="w-12" />
 			</button>
-			{!user && (
+			{!isAuthenticated && (
 				<Link to="/login">
 					<button className="blue-gradient py-3 px-9 text-white sensation-bold text-xs font-bold rounded-full">Sign In</button>
 				</Link>
 			)}
-			{user && (
+			{isAuthenticated && (
 				<button
 					onClick={() => logout()}
 					className="blue-gradient hidden lg:block py-3 px-9 text-white sensation-bold text-xs font-bold rounded-full"

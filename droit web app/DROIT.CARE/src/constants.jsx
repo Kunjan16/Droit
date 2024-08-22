@@ -15,24 +15,16 @@ import {
 	why2,
 	why3,
 	why4,
-	// women3,
-	// women4,
-	// meditatingWomen1,
 	reviewimg1,
 	wellness1,
 	specialtiesimg1,
-	doc4,
 	vector2,
 	vector3,
-	women2,
 	polygon2,
-	women1,
 	service2,
-	doc6,
 	leader1,
 	leader2,
 	team1,
-	Homepage1,
 	Homepage2,
 	Homepage4,
 	maternity2,
@@ -61,6 +53,7 @@ import {
 	newborn,
 	documentation,
 } from "@/assets/images";
+import { Homepage1, doc6, doc4, women2, women1 } from "@/assets/webp";
 
 export const homeData = {
 	heroSection: {

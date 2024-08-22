@@ -159,25 +159,25 @@ export default function SignUp() {
 	};
 
 	return (
-		<div className="relative max-w-md lg:pr-12 lg:flex lg:items-start lg:justify-between sm:max-w-full flex  w-full mx-auto overflow-hidden bg-[#3D425B]">
+		<div className="relative w-full px-6 sm:px-0  lg:pr-12 lg:flex lg:items-start lg:justify-between sm:max-w-full flex  mx-auto overflow-hidden bg-[#3D425B]">
 			<div className="py-6 hidden lg:block px-12 w-3/5">
 				<img src={loginbanner} alt="login banner" />
 			</div>
-			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-center mx-auto justify-center">
+			<div className="w-full  sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start sm:items-center mx-auto justify-center">
 				<Link to="/">
-					<img src={logo} alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px] " />
+					<img src={logo} alt="Logo" className=" w-[125px] h-[30.09px] mt-[49px] " />
 				</Link>
 				<img src={vector} alt="Vector" className="absolute top-0 right-0" />
 				<img src={lightBlueCircles} alt="Light Blue Circle" className="absolute bottom-0 left-0" />
 
 				<div className="w-full place-content-start">
-					<div className="w-full sm:text-center text-left mt-[36.91px] ">
-						<p className="text-cyan-300 text-[32px] sensation-bold font-bold font-sansation leading-9">Sign Up</p>
-						<p className="w-2/3 sm:mx-auto mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
+					<div className="text-left sm:text-center py-6">
+						<p className="text-cyan-300  text-[32px] sensation-bold font-bold font-sansation leading-9">Sign Up</p>
+						<p className="w-full mt-[9px] text-zinc-100 text-lg font-semibold font-urbanist capitalize leading-snug">
 							Create Your Account and Book Your Appointment Today!
 						</p>
 					</div>
-					<div className="w-full py-6 px-4 flex flex-col items-center justify-start gap-4">
+					<div className="py-2 w-full flex flex-col items-center justify-start gap-4">
 						<input
 							type="text"
 							name="name"
