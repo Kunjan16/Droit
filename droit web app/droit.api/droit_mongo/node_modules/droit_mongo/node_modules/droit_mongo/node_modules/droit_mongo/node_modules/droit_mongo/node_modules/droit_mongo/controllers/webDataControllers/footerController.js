@@ -1,7 +1,7 @@
-const FooterData = require('../../modles/webData/FooterData');
+import FooterData from '../../modles/webData/FooterData.js';
 
 // Create new footer data
-exports.createFooterData = async (req, res) => {
+export async function createFooterData(req, res) {
     try {
         const newFooterData = new FooterData(req.body);
         await newFooterData.save();
@@ -9,20 +9,20 @@ exports.createFooterData = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error creating footer data', error: error.message });
     }
-};
+}
 
 // Get all footer data
-exports.getAllFooterData = async (req, res) => {
+export async function getAllFooterData(req, res) {
     try {
         const footerData = await FooterData.find();
         res.status(200).json({ data: footerData });
     } catch (error) {
         res.status(500).json({ message: 'Error fetching footer data', error: error.message });
     }
-};
+}
 
 // Get a single footer data entry by ID
-exports.getFooterDataById = async (req, res) => {
+export async function getFooterDataById(req, res) {
     try {
         const footerData = await FooterData.findById(req.params.id);
         if (!footerData) {
@@ -32,10 +32,10 @@ exports.getFooterDataById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error fetching footer data', error: error.message });
     }
-};
+}
 
 // Update footer data by ID
-exports.updateFooterData = async (req, res) => {
+export async function updateFooterData(req, res) {
     try {
         const updatedFooterData = await FooterData.findByIdAndUpdate(
             req.params.id,
@@ -49,10 +49,10 @@ exports.updateFooterData = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error updating footer data', error: error.message });
     }
-};
+}
 
 // Delete footer data by ID
-exports.deleteFooterData = async (req, res) => {
+export async function deleteFooterData(req, res) {
     try {
         const deletedFooterData = await FooterData.findByIdAndDelete(req.params.id);
         if (!deletedFooterData) {
@@ -62,4 +62,4 @@ exports.deleteFooterData = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error deleting footer data', error: error.message });
     }
-};
+}

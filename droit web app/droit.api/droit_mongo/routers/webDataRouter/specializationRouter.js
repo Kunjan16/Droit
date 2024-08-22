@@ -1,20 +1,20 @@
-const express = require('express');
-const router = express.Router();
-const specializationController = require('../../controllers/webDataControllers/specializationController');
+import { Router } from 'express';
+const router = Router();
+import { createSpecialization, getAllSpecializations, getSpecializationById, updateSpecialization, deleteSpecialization } from '../../controllers/webDataControllers/specializationController.js';
 
 // Create a new specialization
-router.post('/specializations', specializationController.createSpecialization);
+router.post('/specializations', createSpecialization);
 
 // Get all specializations
-router.get('/specializations', specializationController.getAllSpecializations);
+router.get('/specializations', getAllSpecializations);
 
 // Get a single specialization by ID
-router.get('/specializations/:id', specializationController.getSpecializationById);
+router.get('/specializations/:id', getSpecializationById);
 
 // Update a specialization by ID
-router.put('/specializations/:id', specializationController.updateSpecialization);
+router.put('/specializations/:id', updateSpecialization);
 
 // Delete a specialization by ID
-router.delete('/specializations/:id', specializationController.deleteSpecialization);
+router.delete('/specializations/:id', deleteSpecialization);
 
-module.exports = router;
+export default router;

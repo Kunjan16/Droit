@@ -1,20 +1,20 @@
-const express = require('express');
-const router = express.Router();
-const newsController = require('../../controllers/webDataControllers/newsDataController');
+import { Router } from 'express';
+const router = Router();
+import { createNews, getAllNews, getNewsById, updateNewsById, deleteNewsById } from '../../controllers/webDataControllers/newsDataController.js';
 
 // Create a new news entry
-router.post('/news', newsController.createNews);
+router.post('/news', createNews);
 
 // Get all news entries
-router.get('/news', newsController.getAllNews);
+router.get('/news', getAllNews);
 
 // Get a news entry by ID
-router.get('/news/:id', newsController.getNewsById);
+router.get('/news/:id', getNewsById);
 
 // Update a news entry by ID
-router.put('/news/:id', newsController.updateNewsById);
+router.put('/news/:id', updateNewsById);
 
 // Delete a news entry by ID
-router.delete('/news/:id', newsController.deleteNewsById);
+router.delete('/news/:id', deleteNewsById);
 
-module.exports = router;
+export default router;

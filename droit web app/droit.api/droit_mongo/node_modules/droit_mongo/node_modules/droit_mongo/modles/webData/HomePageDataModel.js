@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 
 // Define the main schema
@@ -111,6 +111,6 @@ const homeDataSchema = new Schema({
 });
 
 // Create the model
-const HomeData = mongoose.model('HomePageData', homeDataSchema);
+const HomeData = model('HomePageData', homeDataSchema);
 
-module.exports = HomeData;
+export default HomeData;

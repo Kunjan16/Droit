@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 const otpSchema = new Schema({
   otp: {
@@ -7,13 +7,13 @@ const otpSchema = new Schema({
     required: true,
   },
   userId: {
-    type: mongoose.Schema.Types.ObjectId,
+    type: _Schema.Types.ObjectId,
     required: true,
   },
 }, {
   timestamps: true // This will automatically add `createdAt` and `updatedAt` fields
 });
 
-const Otp = mongoose.model('Otp', otpSchema);
+const Otp = model('Otp', otpSchema);
 
-module.exports = Otp;
+export default Otp;

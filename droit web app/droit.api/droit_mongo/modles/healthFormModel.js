@@ -1,6 +1,6 @@
 // models/HealthForm.js
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 const healthFormSchema = new Schema({
     name: {
@@ -57,6 +57,6 @@ const healthFormSchema = new Schema({
     }
 });
 
-const HealthForm = mongoose.model('HealthForm', healthFormSchema);
+const HealthForm = model('HealthForm', healthFormSchema);
 
-module.exports = HealthForm;
+export default HealthForm;

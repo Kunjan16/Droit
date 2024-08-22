@@ -1,6 +1,6 @@
-const HealthForm = require('../modles/healthFormModel'); // Ensure this path is correct
-const { sendEmail } = require('../utilities/emailService');
-const { appendToHealthFormSheet } = require('../utilities/healthFormGoogleSheetService');
+import HealthForm from '../modles/healthFormModel.js'; // Ensure this path is correct
+import { sendEmail } from '../utilities/emailService.js';
+import { appendToHealthFormSheet } from '../utilities/healthFormGoogleSheetService.js';
 
 const addHealthForm = async (req, res) => {
     const {
@@ -154,6 +154,6 @@ const addHealthForm = async (req, res) => {
     }
 }
 
-module.exports = {
+export default {
     addHealthForm,
 }

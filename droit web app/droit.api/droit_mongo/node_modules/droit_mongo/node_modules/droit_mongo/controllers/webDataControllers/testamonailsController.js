@@ -1,7 +1,7 @@
-const TestamonialsData = require('../../modles/webData/testamonialsDataModel');
+import TestamonialsData from '../../modles/webData/testamonialsDataModel.js';
 
 // Create a new testimonial
-exports.createTestimonial = async (req, res) => {
+export async function createTestimonial(req, res) {
     try {
         const newTestimonial = new TestamonialsData({
             data: req.body.data
@@ -11,20 +11,20 @@ exports.createTestimonial = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Get all testimonials
-exports.getAllTestimonials = async (req, res) => {
+export async function getAllTestimonials(req, res) {
     try {
         const testimonials = await TestamonialsData.find();
         res.status(200).json(testimonials);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Get a testimonial by ID
-exports.getTestimonialById = async (req, res) => {
+export async function getTestimonialById(req, res) {
     try {
         const testimonial = await TestamonialsData.findById(req.params.id);
         if (!testimonial) {
@@ -34,10 +34,10 @@ exports.getTestimonialById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Update a testimonial by ID
-exports.updateTestimonialById = async (req, res) => {
+export async function updateTestimonialById(req, res) {
     try {
         const updatedTestimonial = await TestamonialsData.findByIdAndUpdate(
             req.params.id,
@@ -51,10 +51,10 @@ exports.updateTestimonialById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Delete a testimonial by ID
-exports.deleteTestimonialById = async (req, res) => {
+export async function deleteTestimonialById(req, res) {
     try {
         const deletedTestimonial = await TestamonialsData.findByIdAndDelete(req.params.id);
         if (!deletedTestimonial) {
@@ -64,4 +64,4 @@ exports.deleteTestimonialById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}

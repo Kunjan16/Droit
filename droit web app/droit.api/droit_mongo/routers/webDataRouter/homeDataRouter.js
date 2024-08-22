@@ -1,11 +1,11 @@
-const express = require('express');
-const router = express.Router();
-const homePageController = require('../../controllers/webDataControllers/homePageDataController');
+import { Router } from 'express';
+const router = Router();
+import { createHomePageData, getAllHomePageData, getHomePageDataById, updateHomePageDataById, deleteHomePageDataById } from '../../controllers/webDataControllers/homePageDataController.js';
 
-router.post('/homepagedata', homePageController.createHomePageData);
-router.get('/homepagedata', homePageController.getAllHomePageData);
-router.get('/homepagedata/:id', homePageController.getHomePageDataById);
-router.put('/homepagedata/:id', homePageController.updateHomePageDataById);
-router.delete('/homepagedata/:id', homePageController.deleteHomePageDataById);
+router.post('/homepagedata', createHomePageData);
+router.get('/homepagedata', getAllHomePageData);
+router.get('/homepagedata/:id', getHomePageDataById);
+router.put('/homepagedata/:id', updateHomePageDataById);
+router.delete('/homepagedata/:id', deleteHomePageDataById);
 
-module.exports = router;
+export default router;

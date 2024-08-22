@@ -1,5 +1,7 @@
-const router = require('express').Router();
-const otpController = require('../controllers/otpController');
+import { Router } from 'express';
+
+const router = Router();
+import otpController from '../controllers/otpController.js';
 
 // Route to send OTP for verification
 router.post('/verification-otp', otpController.sendOtpForVerification);
@@ -13,4 +15,4 @@ router.get('/getOtpDetails/:userId/:otp', otpController.getOtpDetails);
 // Route to update and resend an OTP by user ID
 router.patch('/resend-otp/:userId', otpController.updateOtp);
 
-module.exports = router;
+export default router;

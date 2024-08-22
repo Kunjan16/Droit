@@ -1,7 +1,7 @@
-const MenuDATA = require('../../modles/webData/menuDataModel');
+import MenuDATA from '../../modles/webData/menuDataModel.js';
 
 // Create a new menu entry
-exports.createMenu = async (req, res) => {
+export async function createMenu(req, res) {
     try {
         const menuEntry = new MenuDATA({
             genral: req.body.genral,
@@ -11,20 +11,20 @@ exports.createMenu = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Get all menu entries
-exports.getAllMenus = async (req, res) => {
+export async function getAllMenus(req, res) {
     try {
         const menuEntries = await MenuDATA.find();
         res.status(200).json(menuEntries);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Get a menu entry by ID
-exports.getMenuById = async (req, res) => {
+export async function getMenuById(req, res) {
     try {
         const menuEntry = await MenuDATA.findById(req.params.id);
         if (!menuEntry) {
@@ -34,10 +34,10 @@ exports.getMenuById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Update a menu entry by ID
-exports.updateMenuById = async (req, res) => {
+export async function updateMenuById(req, res) {
     try {
         const updatedMenu = await MenuDATA.findByIdAndUpdate(
             req.params.id,
@@ -53,10 +53,10 @@ exports.updateMenuById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Delete a menu entry by ID
-exports.deleteMenuById = async (req, res) => {
+export async function deleteMenuById(req, res) {
     try {
         const deletedMenu = await MenuDATA.findByIdAndDelete(req.params.id);
         if (!deletedMenu) {
@@ -66,4 +66,4 @@ exports.deleteMenuById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}

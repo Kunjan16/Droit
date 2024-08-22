@@ -1,7 +1,7 @@
-const BLOGSDATA = require('../../modles/webData/blogsDataModel');
+import BLOGSDATA from '../../modles/webData/blogsDataModel.js';
 
 // Create a new blog entry
-exports.createBlog = async (req, res) => {
+export async function createBlog(req, res) {
     try {
         const blogEntry = new BLOGSDATA({
             title: req.body.title,
@@ -15,20 +15,20 @@ exports.createBlog = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Get all blog entries
-exports.getAllBlogs = async (req, res) => {
+export async function getAllBlogs(req, res) {
     try {
         const blogEntries = await BLOGSDATA.find();
         res.status(200).json(blogEntries);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Get a blog entry by ID
-exports.getBlogById = async (req, res) => {
+export async function getBlogById(req, res) {
     try {
         const blogEntry = await BLOGSDATA.findById(req.params.id);
         if (!blogEntry) {
@@ -38,10 +38,10 @@ exports.getBlogById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Update a blog entry by ID
-exports.updateBlogById = async (req, res) => {
+export async function updateBlogById(req, res) {
     try {
         const updatedBlog = await BLOGSDATA.findByIdAndUpdate(
             req.params.id,
@@ -61,10 +61,10 @@ exports.updateBlogById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Delete a blog entry by ID
-exports.deleteBlogById = async (req, res) => {
+export async function deleteBlogById(req, res) {
     try {
         const deletedBlog = await BLOGSDATA.findByIdAndDelete(req.params.id);
         if (!deletedBlog) {
@@ -74,4 +74,4 @@ exports.deleteBlogById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}

@@ -4,6 +4,6 @@ function generateOtp() {
     return otp;
 }
 
-module.exports = {
+export {
     generateOtp,
 };

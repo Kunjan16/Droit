@@ -1,6 +1,6 @@
-const { google } = require('googleapis');
-const { authenticate } = require('@google-cloud/local-auth');
-const path = require('path');
+import  google from 'googleapis';
+import  authenticate from '@google-cloud/local-auth';
+import path from 'path';
 
 const SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
 const SPREADSHEET_ID = '1HDtLqhJVmUCh4dDg2SFXMSwqFajkVdF7E92Ld8v2eTY';
@@ -40,6 +40,6 @@ async function appendToHealthFormSheet(data) {
     }
 }
 
-module.exports = {
+export {
     appendToHealthFormSheet,
 };
