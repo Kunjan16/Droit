@@ -1,7 +1,7 @@
 import { useState } from "react";
 import ResidenceCity from "./ResidenceCity";
 import { postUserDetails } from "../../services/userDetailsServices";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { loginbanner } from "@/assets/images";
 import { lightBlueCircles, logo, vector } from "@/assets/signinimages";
 
@@ -93,7 +93,9 @@ export default function UserDetails() {
 				<img src={loginbanner} alt="login banner" />
 			</div>
 			<div className="w-full sm:w-2/3 lg:w-2/5 md:w-1/2 flex flex-col items-start sm:items-center mx-auto justify-center">
-				<img src={logo} alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px]" />
+				<Link to="/">
+					<img src={logo} alt="Logo" className="w-[125px] h-[30.09px] mt-[49px] mr-[21px]" />
+				</Link>
 				<img src={vector} alt="Vector" className="absolute top-0 right-0" />
 				<img src={lightBlueCircles} alt="Light Blue Circle" className="absolute bottom-0 left-0" />
 
@@ -107,16 +109,21 @@ export default function UserDetails() {
 						</p>
 					</div>
 					<div className="w-full mt-[26px]">
+						<label className="text-base text-white" htmlFor="dob">
+							Date of Birth
+						</label>
 						<input
 							type="date"
+							id="dob"
 							name="DOB"
 							placeholder="DOB"
 							onChange={handleDOBChange}
-							className={`w-full h-[58px] mt-[16px] p-2 text-white border ${
+							className={`w-full h-[58px] mt-[8px] p-2 text-white border ${
 								dobError ? "border-red-500" : "border-white/40"
 							} bg-[#5f6375] rounded-lg backdrop-blur-sm text-sm font-light font-['Poppins']`}
 						/>
 						{dobError && <p className="text-red-500 text-sm font-light font-['Poppins'] leading-loose mt-1">{dobError}</p>}
+
 						<ResidenceCity onChange={handleCityChange} />
 						{cityError && <p className="text-red-500 text-sm font-light font-['Poppins'] leading-loose mt-1">{cityError}</p>}
 						<p className="text-[#fefefe] text-left mt-[34px] text-sm font-bold font-['Poppins'] uppercase leading-loose">Gender</p>
@@ -125,6 +132,7 @@ export default function UserDetails() {
 							<label className="flex items-center space-x-2">
 								<input
 									type="radio"
+									id="city"
 									name="gender"
 									value="male"
 									onChange={handleGenderChange}

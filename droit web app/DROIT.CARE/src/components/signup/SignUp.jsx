@@ -261,6 +261,12 @@ export default function SignUp() {
 						</div>
 						{errors.confirmPassword && <p className="text-red-500 text-xs mt-1 font-medium">{errors.confirmPassword}</p>}
 					</div>
+					<button
+						onClick={handleSubmit}
+						className="mx-auto py-4 block mt-10 sensation-bold w-10/12 bg-gradient-to-r from-cyan-300 to-sky-700 rounded-full relative z-40 text-white text-base font-bold font-urbanist text-center"
+					>
+						Sign Up
+					</button>
 					<div className="p-2 flex items-center gap-[5px] mt-[7px]">
 						<div className="flex-grow border-t border-white/50"></div>
 						<span className="text-white text-base font-normal font-['Poppins']">Or</span>
@@ -273,12 +279,7 @@ export default function SignUp() {
 						<span className="text-black text-base font-bold font-sansation">Sign Up Google</span>
 						<img className="w-12" src={googleLogo} alt="Google" />
 					</div>
-					<button
-						onClick={handleSubmit}
-						className="mx-auto py-4 block mt-10 sensation-bold w-10/12 bg-gradient-to-r from-cyan-300 to-sky-700 rounded-full relative z-40 text-white text-base font-bold font-urbanist text-center"
-					>
-						Sign Up
-					</button>
+
 					<p className="text-center mb-5 mt-5">
 						<span className="text-white text-sm font-medium font-['Poppins']">Already have an account?</span>
 						<span

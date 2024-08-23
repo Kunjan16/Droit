@@ -195,8 +195,14 @@ export default function Login() {
 							}}
 							className="text-[#f4f4f4] text-sm font-semibold font-urbanist capitalize leading-snug ml-[60%] cursor-pointer mt-[16px] mr-[0%] relative z-40"
 						>
-							Forget Password?
+							Forgot Password?
 						</p>
+						<button
+							className="px-4 py-4 mt-5 sensation-bold w-10/12 bg-gradient-to-r from-cyan-300 to-sky-700 rounded-full relative z-40 text-white text-base font-bold font-urbanist text-center"
+							onClick={handleSubmit}
+						>
+							Login
+						</button>
 						<div className="flex items-center gap-[5px] mt-[15px]">
 							<div className="flex-grow border-t border-white/50"></div>
 							<span className="text-white text-base font-normal">Or</span>
@@ -209,12 +215,7 @@ export default function Login() {
 							<span className="text-black text-base font-bold font-sansation">Google</span>
 							<img className="w-12" src={googleLogo} alt="Google" />
 						</div>
-						<button
-							className="px-4 py-4 mt-5 sensation-bold w-10/12 bg-gradient-to-r from-cyan-300 to-sky-700 rounded-full relative z-40 text-white text-base font-bold font-urbanist text-center"
-							onClick={handleSubmit}
-						>
-							Login
-						</button>
+
 						<p className="text-center mb-[22px] relative z-40">
 							<span className="text-white text-sm font-medium font-['Poppins']">Don’t have an account?</span>
 							<span

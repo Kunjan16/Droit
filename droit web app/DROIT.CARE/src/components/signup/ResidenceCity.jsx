@@ -6,12 +6,15 @@ import PropTypes from "prop-types";
 
 const ResidenceCity = ({ onChange }) => {
 	return (
-		<div className="w-full h-[58px] mt-[18px]  bg-[#5f6375] text-white relative z-40 mr-[50px]">
+		<div className="w-full h-[58px] mt-[18px]   text-white relative z-40 mr-[50px]">
+			<label className="text-base text-white" htmlFor="city">
+				City of Residence
+			</label>
 			<select
 				id="city"
 				name="city"
 				onChange={(e) => onChange(e.target.value)}
-				className="block w-full p-4 border border-gray-300 bg-[#5f6375] rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+				className="block w-full p-4 mt-1 border border-gray-300 bg-[#5f6375] rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
 			>
 				<option value="">Select a city</option>
 				<optgroup label="Popular Cities">
