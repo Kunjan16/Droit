@@ -1,16 +1,16 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { logo } from "../../assets/images";
 import { SheetTrigger } from "@/components/ui/sheet";
 import { FaSearch, FaUserCircle } from "react-icons/fa";
 import { IoIosMenu } from "react-icons/io";
 import { useAuth } from "@/contexts/AuthContext";
-import SearchOverlay from "./SearchOverlay";
 
 const Navbar = () => {
-	const { user, logout, isAuthenticated, isOpen, setIsOpen } = useAuth();
+	const { user, logout, isAuthenticated } = useAuth();
+	const navigate = useNavigate();
 
 	const handleSeachOpen = () => {
-		setIsOpen((prev) => !prev);
+		navigate("/search");
 	};
 
 	return (
@@ -57,7 +57,6 @@ const Navbar = () => {
 			</ul>
 			<button className="py-2 px-1 mr-4 relative  md:block hidden bg-white rounded-lg">
 				<FaSearch className="w-12" onClick={handleSeachOpen} />
-				<SearchOverlay isOpen={isOpen} setIsOpen={setIsOpen} />
 			</button>
 			{!isAuthenticated && (
 				<Link to="/login">
