@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
 		}
 	}, [navigate]);
 
-	const authenticateUser = async (storedUser, token) => {
+	const authenticateUser = async (storedUser) => {
 		if (storedUser) {
 			try {
 				const { data } = await checkUserDetails(storedUser.id);
