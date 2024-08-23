@@ -1,5 +1,6 @@
-const UserDetails = require("../modles/userDetails"); // Adjust the path as needed
-const User = require("../modles/userDataModel"); // Adjust the path as needed
+import UserDetails from "../modles/userDetails.js";
+import User from "../modles/userDataModel.js";
+
 
 const addUserDetails = async (req, res) => {
 	const data = {
@@ -129,7 +130,7 @@ const updateProfile = async (req, res) => {
 	}
 };
 
-module.exports = {
+export default {
 	addUserDetails,
 	getUserDetails,
 	updateDetails,
