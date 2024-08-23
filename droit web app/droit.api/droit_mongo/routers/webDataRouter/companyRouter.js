@@ -1,20 +1,20 @@
-const express = require('express');
-const router = express.Router();
-const companyDataController = require('../../controllers/webDataControllers/companyController');
+import { Router } from 'express';
+const router = Router();
+import { createCompanyData, getAllCompanyData, getCompanyDataById, updateCompanyData, deleteCompanyData } from '../../controllers/webDataControllers/companyController.js';
 
 // Create a new company data entry
-router.post('/company-data', companyDataController.createCompanyData);
+router.post('/company-data', createCompanyData);
 
 // Get all company data entries
-router.get('/company-data', companyDataController.getAllCompanyData);
+router.get('/company-data', getAllCompanyData);
 
 // Get a single company data entry by ID
-router.get('/company-data/:id', companyDataController.getCompanyDataById);
+router.get('/company-data/:id', getCompanyDataById);
 
 // Update a company data entry by ID
-router.put('/company-data/:id', companyDataController.updateCompanyData);
+router.put('/company-data/:id', updateCompanyData);
 
 // Delete a company data entry by ID
-router.delete('/company-data/:id', companyDataController.deleteCompanyData);
+router.delete('/company-data/:id', deleteCompanyData);
 
-module.exports = router;
+export default router;

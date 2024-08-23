@@ -83,7 +83,6 @@ const updateDetails = async (req, res) => {
 };
 
 const updateProfile = async (req, res) => {
-	console.log("*********************************");
 	const userId = req.params.userId;
 	const { dob, cityOfResidence, gender, name, email } = req.body;
 

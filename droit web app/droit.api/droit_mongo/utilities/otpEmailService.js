@@ -1,4 +1,4 @@
-const nodeEmailer = require('nodemailer');
+import nodeEmailer from 'nodemailer';
 
 var transport = nodeEmailer.createTransport({
     service: 'gmail',
@@ -25,4 +25,4 @@ const sendEmail = async (to, subject, text) => {
   };
 
 
-  module.exports = { sendEmail };
+  export { sendEmail };

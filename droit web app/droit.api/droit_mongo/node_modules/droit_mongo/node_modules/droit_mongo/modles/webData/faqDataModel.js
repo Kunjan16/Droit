@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 const faqSchema = new Schema({
     question: {
@@ -12,5 +12,5 @@ const faqSchema = new Schema({
     }
 });
 
-const FAQ = mongoose.model('FAQ', faqSchema);
-module.exports = FAQ;
+const FAQ = model('FAQ', faqSchema);
+export default FAQ;

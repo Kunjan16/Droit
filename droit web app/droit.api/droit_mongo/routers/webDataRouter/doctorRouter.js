@@ -1,20 +1,20 @@
-const express = require('express');
-const router = express.Router();
-const doctorController = require('../../controllers/webDataControllers/doctorController');
+import { Router } from 'express';
+const router = Router();
+import { createDoctor, getAllDoctors, getDoctorById, updateDoctorById, deleteDoctorById } from '../../controllers/webDataControllers/doctorController.js';
 
 // Create a new doctor
-router.post('/doctors', doctorController.createDoctor);
+router.post('/doctors', createDoctor);
 
 // Get all doctors
-router.get('/doctors', doctorController.getAllDoctors);
+router.get('/doctors', getAllDoctors);
 
 // Get a specific doctor by ID
-router.get('/doctors/:id', doctorController.getDoctorById);
+router.get('/doctors/:id', getDoctorById);
 
 // Update a specific doctor by ID
-router.put('/doctors/:id', doctorController.updateDoctorById);
+router.put('/doctors/:id', updateDoctorById);
 
 // Delete a specific doctor by ID
-router.delete('/doctors/:id', doctorController.deleteDoctorById);
+router.delete('/doctors/:id', deleteDoctorById);
 
-module.exports = router;
+export default router;

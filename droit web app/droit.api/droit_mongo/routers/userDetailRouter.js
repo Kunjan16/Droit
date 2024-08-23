@@ -1,5 +1,8 @@
-const router = require("express").Router();
-const userDetailsController = require("../controllers/userDetailsController");
+import { Router } from "express";
+
+const router = Router();
+
+import userDetailsController from "../controllers/userDetailsController.js";
 
 // Route to add user details
 router.post("/addUserDetails", userDetailsController.addUserDetails);

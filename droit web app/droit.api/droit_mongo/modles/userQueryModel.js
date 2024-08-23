@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose, { model } from 'mongoose';
 const { Schema } = mongoose;
 
 // Define the schema for UserQueryDetails
@@ -33,6 +33,6 @@ const userQueryDetailsSchema = new Schema({
 });
 
 // Create the model from the schema
-const UserQueryDetails = mongoose.model('UserQueryDetails', userQueryDetailsSchema);
+const UserQueryDetails = model('UserQueryDetails', userQueryDetailsSchema);
 
-module.exports = UserQueryDetails;
+export default UserQueryDetails;

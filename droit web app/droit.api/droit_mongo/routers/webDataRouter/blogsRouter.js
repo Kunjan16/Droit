@@ -1,20 +1,20 @@
-const express = require('express');
-const router = express.Router();
-const blogsController = require('../../controllers/webDataControllers/blogsController');
+import { Router } from 'express';
+const router = Router();
+import { createBlog, getAllBlogs, getBlogById, updateBlogById, deleteBlogById } from '../../controllers/webDataControllers/blogsController.js';
 
 // Create a new blog entry
-router.post('/blogs', blogsController.createBlog);
+router.post('/blogs', createBlog);
 
 // Get all blog entries
-router.get('/blogs', blogsController.getAllBlogs);
+router.get('/blogs', getAllBlogs);
 
 // Get a blog entry by ID
-router.get('/blogs/:id', blogsController.getBlogById);
+router.get('/blogs/:id', getBlogById);
 
 // Update a blog entry by ID
-router.put('/blogs/:id', blogsController.updateBlogById);
+router.put('/blogs/:id', updateBlogById);
 
 // Delete a blog entry by ID
-router.delete('/blogs/:id', blogsController.deleteBlogById);
+router.delete('/blogs/:id', deleteBlogById);
 
-module.exports = router;
+export default router;

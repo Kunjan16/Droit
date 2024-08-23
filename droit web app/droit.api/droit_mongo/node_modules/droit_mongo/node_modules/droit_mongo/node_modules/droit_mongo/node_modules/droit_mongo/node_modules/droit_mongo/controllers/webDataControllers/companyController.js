@@ -1,7 +1,7 @@
-const CompanyData = require('../../modles/webData/companyDetailModel');
+import CompanyData from '../../modles/webData/companyDetailModel.js';
 
 // Create new company data entry
-exports.createCompanyData = async (req, res) => {
+export async function createCompanyData(req, res) {
     try {
         const newCompanyData = new CompanyData(req.body);
         await newCompanyData.save();
@@ -9,20 +9,20 @@ exports.createCompanyData = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error creating company data', error: error.message });
     }
-};
+}
 
 // Get all company data entries
-exports.getAllCompanyData = async (req, res) => {
+export async function getAllCompanyData(req, res) {
     try {
         const companyData = await CompanyData.find();
         res.status(200).json({ data: companyData });
     } catch (error) {
         res.status(500).json({ message: 'Error fetching company data', error: error.message });
     }
-};
+}
 
 // Get a single company data entry by ID
-exports.getCompanyDataById = async (req, res) => {
+export async function getCompanyDataById(req, res) {
     try {
         const companyData = await CompanyData.findById(req.params.id);
         if (!companyData) {
@@ -32,10 +32,10 @@ exports.getCompanyDataById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error fetching company data', error: error.message });
     }
-};
+}
 
 // Update company data by ID
-exports.updateCompanyData = async (req, res) => {
+export async function updateCompanyData(req, res) {
     try {
         const updatedCompanyData = await CompanyData.findByIdAndUpdate(
             req.params.id,
@@ -49,10 +49,10 @@ exports.updateCompanyData = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error updating company data', error: error.message });
     }
-};
+}
 
 // Delete company data by ID
-exports.deleteCompanyData = async (req, res) => {
+export async function deleteCompanyData(req, res) {
     try {
         const deletedCompanyData = await CompanyData.findByIdAndDelete(req.params.id);
         if (!deletedCompanyData) {
@@ -62,4 +62,4 @@ exports.deleteCompanyData = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error deleting company data', error: error.message });
     }
-};
+}

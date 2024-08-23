@@ -1,6 +1,6 @@
-const { google } = require('googleapis');
-const { authenticate } = require('@google-cloud/local-auth');
-const path = require('path');
+import google from 'googleapis';
+import  authenticate from '@google-cloud/local-auth';
+import path from 'path';
 
 const SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
 const SPREADSHEET_ID = '1Tg_HUg6atN6xhbJli5V1BMAjmTt-FILP2KJajPRObPw';
@@ -40,6 +40,6 @@ async function appendToSheet(data) {
   }
 }
 
-module.exports = {
+export{
   appendToSheet,
 };

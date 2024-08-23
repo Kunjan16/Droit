@@ -1,7 +1,10 @@
-const router = require('express').Router();
+import { Router } from 'express';
 
-const queryController = require('../controllers/userQueryController');
+const router = Router();
+
+
+import queryController from '../controllers/userQueryController.js';
 
 router.post('/uploadQuery',queryController.addUserQuery);
 
-module.exports = router;
+export default router;

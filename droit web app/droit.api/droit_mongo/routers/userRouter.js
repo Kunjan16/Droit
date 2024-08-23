@@ -1,6 +1,9 @@
-const router = require('express').Router();
+import { Router } from 'express';
 
-const userController = require('../controllers/userController');
+const router = Router();
+
+
+import userController from '../controllers/userController.js';
 
 // Route to create a new user
 router.post('/create-user', userController.addUser);
@@ -17,4 +20,4 @@ router.get('/get-user/:email', userController.getUserDetails);
 // Route to verify a user's email
 router.patch('/verify-user', userController.updateVerificationStatus);
 
-module.exports = router;
+export default router;
