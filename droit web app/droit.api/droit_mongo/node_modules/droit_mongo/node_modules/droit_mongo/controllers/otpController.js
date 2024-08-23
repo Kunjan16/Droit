@@ -1,7 +1,7 @@
-const { generateOtp } = require('../utilities/genrate_otp');
-const { sendEmail } = require('../utilities/otpEmailService');
-const Otp = require('../modles/otpModel'); // Updated path if necessary
-const User = require('../modles/userDataModel'); // Ensure this path is correct
+import { generateOtp } from '../utilities/genrate_otp.js';
+import { sendEmail } from '../utilities/otpEmailService.js';
+import Otp from '../modles/otpModel.js'; // Updated path if necessary
+import User from '../modles/userDataModel.js'; // Ensure this path is correct
 
 // Add OTP
 const addOtp = async (otp, userId) => {
@@ -108,7 +108,7 @@ const updateOtp = async (req, res) => {
   }
 };
 
-module.exports = {
+export default {
   addOtp,
   deleteOtp,
   getOtpDetails,

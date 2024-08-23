@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 const SpecializationDataModel = new Schema({
     specialization: [
@@ -77,6 +77,6 @@ const SpecializationDataModel = new Schema({
     ]
 });
 
-const SpecializationModel = mongoose.model('SpecializationData', SpecializationDataModel);
+const SpecializationModel = model('SpecializationData', SpecializationDataModel);
 
-module.exports = SpecializationModel;
+export default SpecializationModel;

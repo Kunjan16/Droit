@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 const FooterDataModel = new Schema({
     description: {
@@ -39,5 +39,5 @@ const FooterDataModel = new Schema({
     },
 });
 
-const FooterData = mongoose.model('FooterData', FooterDataModel);
-module.exports = FooterData;
+const FooterData = model('FooterData', FooterDataModel);
+export default FooterData;

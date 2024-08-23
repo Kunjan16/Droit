@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 const newsDataSchema = new Schema({
     title: {
@@ -21,5 +21,5 @@ const newsDataSchema = new Schema({
 
 });
 
-const NEWSDATA = mongoose.model('NEWSDATA', newsDataSchema);
-module.exports = NEWSDATA;
+const NEWSDATA = model('NEWSDATA', newsDataSchema);
+export default NEWSDATA;

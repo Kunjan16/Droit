@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 const reviewSchema = new Schema({
     review: {
@@ -20,5 +20,5 @@ const reviewSchema = new Schema({
     }
 });
 
-const REVIEW = mongoose.model('REVIEW', reviewSchema);
-module.exports = REVIEW;
+const REVIEW = model('REVIEW', reviewSchema);
+export default REVIEW;

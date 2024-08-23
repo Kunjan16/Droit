@@ -1,20 +1,20 @@
-const express = require('express');
-const router = express.Router();
-const menuController = require('../../controllers/webDataControllers/menuController');
+import { Router } from 'express';
+const router = Router();
+import { createMenu, getAllMenus, getMenuById, updateMenuById, deleteMenuById } from '../../controllers/webDataControllers/menuController.js';
 
 // Create a new menu entry
-router.post('/menus', menuController.createMenu);
+router.post('/menus', createMenu);
 
 // Get all menu entries
-router.get('/menus', menuController.getAllMenus);
+router.get('/menus', getAllMenus);
 
 // Get a menu entry by ID
-router.get('/menus/:id', menuController.getMenuById);
+router.get('/menus/:id', getMenuById);
 
 // Update a menu entry by ID
-router.put('/menus/:id', menuController.updateMenuById);
+router.put('/menus/:id', updateMenuById);
 
 // Delete a menu entry by ID
-router.delete('/menus/:id', menuController.deleteMenuById);
+router.delete('/menus/:id', deleteMenuById);
 
-module.exports = router;
+export default router;

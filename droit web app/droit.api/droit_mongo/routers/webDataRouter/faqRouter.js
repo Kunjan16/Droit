@@ -1,20 +1,20 @@
-const express = require('express');
-const router = express.Router();
-const faqController = require('../../controllers/webDataControllers/faqController');
+import { Router } from 'express';
+const router = Router();
+import { createFAQ, getAllFAQs, getFAQById, updateFAQById, deleteFAQById } from '../../controllers/webDataControllers/faqController.js';
 
 // Create a new FAQ
-router.post('/faqs', faqController.createFAQ);
+router.post('/faqs', createFAQ);
 
 // Get all FAQs
-router.get('/faqs', faqController.getAllFAQs);
+router.get('/faqs', getAllFAQs);
 
 // Get a specific FAQ by ID
-router.get('/faqs/:id', faqController.getFAQById);
+router.get('/faqs/:id', getFAQById);
 
 // Update a specific FAQ by ID
-router.put('/faqs/:id', faqController.updateFAQById);
+router.put('/faqs/:id', updateFAQById);
 
 // Delete a specific FAQ by ID
-router.delete('/faqs/:id', faqController.deleteFAQById);
+router.delete('/faqs/:id', deleteFAQById);
 
-module.exports = router;
+export default router;

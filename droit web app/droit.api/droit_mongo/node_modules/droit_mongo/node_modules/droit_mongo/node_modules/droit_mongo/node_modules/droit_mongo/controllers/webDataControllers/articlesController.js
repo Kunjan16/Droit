@@ -1,7 +1,7 @@
-const ArticleDATA = require('../../modles/webData/articlesDataModel');
+import ArticleDATA from '../../modles/webData/articlesDataModel.js';
 
 // Create a new article entry
-exports.createArticle = async (req, res) => {
+export async function createArticle(req, res) {
     try {
         const articleEntry = new ArticleDATA({
             title: req.body.title,
@@ -15,20 +15,20 @@ exports.createArticle = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Get all article entries
-exports.getAllArticles = async (req, res) => {
+export async function getAllArticles(req, res) {
     try {
         const articleEntries = await ArticleDATA.find();
         res.status(200).json(articleEntries);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Get an article entry by ID
-exports.getArticleById = async (req, res) => {
+export async function getArticleById(req, res) {
     try {
         const articleEntry = await ArticleDATA.findById(req.params.id);
         if (!articleEntry) {
@@ -38,10 +38,10 @@ exports.getArticleById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Update an article entry by ID
-exports.updateArticleById = async (req, res) => {
+export async function updateArticleById(req, res) {
     try {
         const updatedArticle = await ArticleDATA.findByIdAndUpdate(
             req.params.id,
@@ -61,10 +61,10 @@ exports.updateArticleById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}
 
 // Delete an article entry by ID
-exports.deleteArticleById = async (req, res) => {
+export async function deleteArticleById(req, res) {
     try {
         const deletedArticle = await ArticleDATA.findByIdAndDelete(req.params.id);
         if (!deletedArticle) {
@@ -74,4 +74,4 @@ exports.deleteArticleById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
-};
+}

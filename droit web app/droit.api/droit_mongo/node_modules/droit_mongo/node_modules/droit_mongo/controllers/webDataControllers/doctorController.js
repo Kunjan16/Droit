@@ -1,7 +1,7 @@
-const DOCTOR = require('../../modles/webData/doctorModel');
+import DOCTOR from '../../modles/webData/doctorModel.js';
 
 // Create a new doctor
-exports.createDoctor = async (req, res) => {
+export async function createDoctor(req, res) {
     try {
         const newDoctor = new DOCTOR(req.body);
         const savedDoctor = await newDoctor.save();
@@ -9,20 +9,20 @@ exports.createDoctor = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error creating doctor', error });
     }
-};
+}
 
 // Get all doctors
-exports.getAllDoctors = async (req, res) => {
+export async function getAllDoctors(req, res) {
     try {
         const doctors = await DOCTOR.find();
         res.status(200).json(doctors);
     } catch (error) {
         res.status(500).json({ message: 'Error fetching doctors', error });
     }
-};
+}
 
 // Get a specific doctor by ID
-exports.getDoctorById = async (req, res) => {
+export async function getDoctorById(req, res) {
     try {
         const doctor = await DOCTOR.findById(req.params.id);
         if (!doctor) {
@@ -32,10 +32,10 @@ exports.getDoctorById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error fetching doctor', error });
     }
-};
+}
 
 // Update a specific doctor by ID
-exports.updateDoctorById = async (req, res) => {
+export async function updateDoctorById(req, res) {
     try {
         const updatedDoctor = await DOCTOR.findByIdAndUpdate(req.params.id, req.body, { new: true });
         if (!updatedDoctor) {
@@ -45,10 +45,10 @@ exports.updateDoctorById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error updating doctor', error });
     }
-};
+}
 
 // Delete a specific doctor by ID
-exports.deleteDoctorById = async (req, res) => {
+export async function deleteDoctorById(req, res) {
     try {
         const deletedDoctor = await DOCTOR.findByIdAndDelete(req.params.id);
         if (!deletedDoctor) {
@@ -58,4 +58,4 @@ exports.deleteDoctorById = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error deleting doctor', error });
     }
-};
+}

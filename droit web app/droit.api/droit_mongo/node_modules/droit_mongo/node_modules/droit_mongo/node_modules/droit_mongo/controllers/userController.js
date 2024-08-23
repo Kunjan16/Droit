@@ -1,16 +1,19 @@
-const mongoose = require('mongoose');
-const User = require('../modles/userDataModel'); // Ensure this path is correct
-const { generateOtp } = require('../utilities/genrate_otp');
-const addOtp = require('./otpController').addOtp;
-const sendEmail = require('../utilities/otpEmailService').sendEmail;
-const jwt = require('jsonwebtoken');
-const bcrypt = require('bcryptjs');
+import mongoose from 'mongoose';
+import User from '../modles/userDataModel.js'; // Ensure this path is correct
+import { generateOtp } from '../utilities/genrate_otp.js';
+import otpController from './otpController.js';
+
+const { addOtp } = otpController;
+
+import { sendEmail } from '../utilities/otpEmailService.js';
+import pkg from 'jsonwebtoken';
+
+const { sign, verify } = pkg; 
 
 const SECRET_KEY = 'Erdtsa85Rt'; // Use a more secure key in production
 
-
 const addUser = async (req, res) => {
-  const { name, email, password, is_verified } = req.body;
+  const { name, email,phone, password, is_verified } = req.body;
 
   try {
     // Check if user already exists
@@ -19,14 +22,12 @@ const addUser = async (req, res) => {
       return res.status(200).send({ status: false, message: 'User already exists' });
     }
 
-    // Hash the password
-    const hashedPassword = await bcrypt.hash(password, 10); // 10 is the salt rounds
-
     // Create a new user instance
     const newUser = new User({
       name,
       email,
-      password: hashedPassword, // Save the hashed password
+      phone,
+      password,
       is_verified: is_verified !== undefined ? is_verified : false,
     });
 
@@ -43,7 +44,7 @@ const addUser = async (req, res) => {
       await sendEmail(email, 'Verify your account', `Your OTP is ${otp}`);
 
       // Generate JWT token
-      const token = jwt.sign({ id: savedUser._id, email }, SECRET_KEY);
+      const token = sign({ id: savedUser._id, email }, SECRET_KEY);
 
       res.status(201).send({
         status: true,
@@ -93,12 +94,12 @@ const updatePassword = async (req, res) => {
     const user = await User.findOne({ email });
 
     if (!user) {
-      return res.status(404).send({ status: false, message: 'User not found' });
+      return res.status(200).send({ status: false, message: 'User not found' });
     }
 
     const expirationTime = Date.now() + 60 * 60 * 1000; // 1 hour in milliseconds
-    const token = jwt.sign({ email, exp: Math.floor(expirationTime / 1000) }, SECRET_KEY);
-    const resetLink = `https://droit.care/reset-password?token=${token}`;
+    const token = sign({ email, exp: Math.floor(expirationTime / 1000) }, SECRET_KEY);
+    const resetLink = `http://localhost:5173/reset-password?token=${token}`;
 
     await sendEmail(email, 'Password Reset Link', `Please use the following link to reset your password: ${resetLink}. The link is valid for 1 hour.`);
 
@@ -114,34 +115,26 @@ const resetPassword = async (req, res) => {
   const { token, password } = req.body;
 
   try {
-    // Verify the token
-    const decoded = jwt.verify(token, SECRET_KEY);
+    const decoded = verify(token, SECRET_KEY);
 
     const now = Math.floor(Date.now() / 1000); // Current time in seconds
     if (decoded.exp < now) {
-      return res.status(400).send({ status: false, message: 'Token has expired' });
+      return res.status(200).send({ status: false, message: 'Token has expired' });
     }
 
-    // Find the user by email
     const user = await User.findOne({ email: decoded.email });
     if (!user) {
-      return res.status(404).send({ status: false, message: 'User not found' });
+      return res.status(200).send({ status: false, message: 'User not found' });
     }
 
-    // Hash the new password
-    const hashedPassword = await bcrypt.hash(password, 10); // 10 is the salt rounds
-
-    // Update the user's password
-    user.password = hashedPassword;
+    user.password = password;
     await user.save();
-
     res.status(200).send({ status: true, message: 'Password updated successfully' });
   } catch (error) {
     console.error(error);
-    res.status(400).send({ status: false, message: 'Invalid token or an error occurred' });
+    res.status(200).send({ status: false, message: 'Invalid token or an error occurred' });
   }
 };
-
 
 // Controller to get user details by email
 const getUserDetails = async (req, res) => {
@@ -161,7 +154,7 @@ const getUserDetails = async (req, res) => {
   }
 };
 
-module.exports = {
+export default {
   addUser,
   updatePassword,
   resetPassword,

@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 const nurseSchema = new Schema({
     name: {
@@ -28,5 +28,5 @@ const nurseSchema = new Schema({
     }
 });
 
-const NURSE = mongoose.model('NURSE', nurseSchema);
-module.exports = NURSE;
+const NURSE = model('NURSE', nurseSchema);
+export default NURSE;

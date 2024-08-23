@@ -1,7 +1,7 @@
-const SpecializationModel = require('../../modles/webData/SpecializationPageData');
+import SpecializationModel from '../../modles/webData/SpecializationPageData.js';
 
 // Create a new specialization
-exports.createSpecialization = async (req, res) => {
+export async function createSpecialization(req, res) {
     try {
         const newSpecialization = new SpecializationModel(req.body);
         await newSpecialization.save();
@@ -9,20 +9,20 @@ exports.createSpecialization = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: 'Error creating specialization', error: error.message });
     }
-};
+}
 
 // Get all specializations
-exports.getAllSpecializations = async (req, res) => {
+export async function getAllSpecializations(req, res) {
     try {
         const specializations = await SpecializationModel.find();
         res.status(200).json({ data: specializations });
     } catch (error) {
         res.status(500).json({ message: 'Error fetching specializations', error: error.message });
     }
-};
+}
 
 // Get a single specialization by ID
-exports.getSpecializationById = async (req, res) => {
+export async function getSpecializationById(req, res) {
     try {
         const specialization = await SpecializationModel.findById(req.params.id);
         if (!specialization) {
@@ -32,10 +32,10 @@ exports.getSpecializationById = async (req, res) => {
     } catch (error) {
         res.status(500).json({status: false, message: 'Error fetching specialization', error: error.message });
     }
-};
+}
 
 // Update a specialization by ID
-exports.updateSpecialization = async (req, res) => {
+export async function updateSpecialization(req, res) {
     try {
         const updatedSpecialization = await SpecializationModel.findByIdAndUpdate(
             req.params.id,
@@ -49,10 +49,10 @@ exports.updateSpecialization = async (req, res) => {
     } catch (error) {
         res.status(500).json({status:false, message: 'Error updating specialization', error: error.message });
     }
-};
+}
 
 // Delete a specialization by ID
-exports.deleteSpecialization = async (req, res) => {
+export async function deleteSpecialization(req, res) {
     try {
         const deletedSpecialization = await SpecializationModel.findByIdAndDelete(req.params.id);
         if (!deletedSpecialization) {
@@ -62,4 +62,4 @@ exports.deleteSpecialization = async (req, res) => {
     } catch (error) {
         res.status(500).json({status: false, message: 'Error deleting specialization', error: error.message });
     }
-};
+}

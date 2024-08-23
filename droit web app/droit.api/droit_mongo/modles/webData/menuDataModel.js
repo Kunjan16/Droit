@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 const menuDataSchema = new Schema({
     genral: [
@@ -23,5 +23,5 @@ const menuDataSchema = new Schema({
 
 });
 
-const MenuDATA = mongoose.model('MenuDATA', menuDataSchema);
-module.exports = MenuDATA;
+const MenuDATA = model('MenuDATA', menuDataSchema);
+export default MenuDATA;

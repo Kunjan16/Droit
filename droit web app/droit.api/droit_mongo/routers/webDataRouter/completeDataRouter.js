@@ -1,9 +1,8 @@
-const express = require('express');
-const router = express.Router();
-const multiFetchController = require('../../controllers/webDataControllers/combinedDataController');
+import { Router } from 'express';
+const router = Router();
+import { getAllData } from '../../controllers/webDataControllers/combinedDataController.js';
 
 // API to fetch all data from multiple collections
-router.get('/fetch-all-data', multiFetchController.getAllData);
-router.get('/fetch-search-data',multiFetchController.getSearchData);
+router.get('/fetch-all-data', getAllData);
 
-module.exports = router;
+export default router;

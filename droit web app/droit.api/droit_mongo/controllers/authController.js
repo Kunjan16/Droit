@@ -1,10 +1,12 @@
-const express = require('express');
-const mongoose = require('mongoose');
-const jwt = require('jsonwebtoken');
-const User = require('../modles/userDataModel'); // Corrected typo in the path
-const bcrypt = require('bcryptjs');
-const router = express.Router();
-const SECRET_KEY = 'Erdtsa85Rt';
+import { Router } from 'express';
+import mongoose from 'mongoose';
+import pkg from 'jsonwebtoken';
+
+const { sign, verify } = pkg; 
+import User from '../modles/userDataModel.js'; // Corrected typo in the path
+
+const router = Router();
+
 // SignIn function
 const signIn = async (req, res) => {
     console.log('signing in');
@@ -23,16 +25,15 @@ const signIn = async (req, res) => {
         }
 
         // Check if password matches
-        const isMatch = await bcrypt.compare(password, user.password);
-        if (!isMatch) {
+        if (user.password !== password) {
             return res.status(200).json({ msg: "Username or Password is incorrect" });
         }
-        console.log("generating token");
+        console.log("genrating token");
         
         // Generate JWT token
-        const token = jwt.sign(
+        const token = sign(
             { id: user._id, email: user.email }, 
-            SECRET_KEY, // Use environment variable or default
+           'Erdtsa85Rt', // Use environment variable or default
             { expiresIn: '1h' } // Optionally set expiration time
         );
 
@@ -42,7 +43,7 @@ const signIn = async (req, res) => {
         console.error('Error during sign-in:', error);
         res.status(500).json({ msg: 'Server error' });
     }
-};
+}
 
 // Verify token middleware
 const verifyToken = (req, res, next) => {
@@ -54,7 +55,7 @@ const verifyToken = (req, res, next) => {
     }
 
     try {
-        const decoded = jwt.verify(token, SECRET_KEY);
+        const decoded = verify(token, 'Erdtsa85Rt');
         req.user = decoded;
         next();
     } catch (error) {
@@ -63,7 +64,7 @@ const verifyToken = (req, res, next) => {
     }
 };
 
-module.exports = {
+export default {
     signIn,
     verifyToken
 };
