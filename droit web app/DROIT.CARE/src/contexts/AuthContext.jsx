@@ -20,6 +20,7 @@ export const AuthProvider = ({ children }) => {
 		picture: "",
 	});
 	const [isAuthenticated, setIsAuthenticated] = useState(false);
+	const [isOpen, setIsOpen] = useState(false);
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -127,7 +128,7 @@ export const AuthProvider = ({ children }) => {
 		navigate("/"); // Redirect to login page
 	};
 
-	return <AuthContext.Provider value={{ user, isAuthenticated, setUser, logout }}>{children}</AuthContext.Provider>;
+	return <AuthContext.Provider value={{ user, isAuthenticated, setUser, logout, isOpen, setIsOpen }}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = () => useContext(AuthContext);

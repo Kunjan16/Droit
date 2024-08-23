@@ -4,9 +4,15 @@ import { SheetTrigger } from "@/components/ui/sheet";
 import { FaSearch, FaUserCircle } from "react-icons/fa";
 import { IoIosMenu } from "react-icons/io";
 import { useAuth } from "@/contexts/AuthContext";
+import SearchOverlay from "./SearchOverlay";
 
 const Navbar = () => {
-	const { user, logout, isAuthenticated } = useAuth();
+	const { user, logout, isAuthenticated, isOpen, setIsOpen } = useAuth();
+
+	const handleSeachOpen = () => {
+		setIsOpen((prev) => !prev);
+	};
+
 	return (
 		<header className="flex w-full items-center justify-between px-6 py-5 md:px-10">
 			<SheetTrigger className="cursor-pointer desktop:hidden rounded-full items-center justify-center" asChild>
@@ -49,8 +55,9 @@ const Navbar = () => {
 					</NavLink>
 				)}
 			</ul>
-			<button className="py-2 px-1 mr-4  md:block hidden bg-white rounded-lg">
-				<FaSearch className="w-12" />
+			<button className="py-2 px-1 mr-4 relative  md:block hidden bg-white rounded-lg">
+				<FaSearch className="w-12" onClick={handleSeachOpen} />
+				<SearchOverlay isOpen={isOpen} setIsOpen={setIsOpen} />
 			</button>
 			{!isAuthenticated && (
 				<Link to="/login">

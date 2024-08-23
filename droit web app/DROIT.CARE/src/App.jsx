@@ -7,6 +7,7 @@ import { IoLogoWhatsapp } from "react-icons/io";
 import { Toaster } from "./components/ui/toaster";
 import { Footer, Loader, Navbar, SearchBar, Sidebar } from "@/components/elements";
 import ScrollToTopButton from "./components/elements/ScrollToTop";
+import { useAuth } from "./contexts/AuthContext";
 
 // Lazy load components
 const Home = lazy(() => import("@/pages/Home"));
@@ -44,6 +45,7 @@ const LoadingFallback = () => <Loader />;
 
 const Layout = ({ children }) => {
 	const location = useLocation();
+	const { isOpen, setIsOpen } = useAuth();
 	const excludedRoutes = [
 		"/carousel",
 		"/form-submitted",
@@ -75,6 +77,9 @@ const Layout = ({ children }) => {
 				<Separator className="my-4 md:my-0 w-full bg-[#00000063] h-[1px] mx-auto" />
 			</div>
 			<Sidebar />
+			{isOpen && (
+				<div onClick={() => setIsOpen(false)} className="fixed top-0 left-0 opacity-45 z-40 cursor-pointer w-full h-full  bg-black "></div>
+			)}
 			{children}
 			<Footer />
 
