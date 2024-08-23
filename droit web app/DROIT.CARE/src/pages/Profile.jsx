@@ -10,9 +10,12 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "react-toastify";
 import { Loader } from "@/components/elements";
+import axios from "axios";
+import { serverUrl } from "@/services/apiUrlConstants";
 
 function Profile() {
 	const { isAuthenticated, user } = useAuth();
+	const [loading, setLoading] = useState(false);
 	const navigate = useNavigate();
 	const [formData, setFormData] = useState({
 		gender: user?.gender,
@@ -22,6 +25,24 @@ function Profile() {
 		dob: user?.dob,
 		city: user?.city,
 	});
+
+	const updateProfile = async (item) => {
+		try {
+			setLoading(true);
+			const data = await axios.put(`${serverUrl}update-profile/${item._id}`, item, {
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${localStorage.getItem("token")}`,
+				},
+			});
+			console.log(data);
+			toast.success("Profile Updated ✔️");
+		} catch (error) {
+			console.error(error);
+		} finally {
+			setLoading(false);
+		}
+	};
 
 	useEffect(() => {
 		document.title = "Droit | Profile";
@@ -69,11 +90,18 @@ function Profile() {
 			return;
 		}
 
-		toast.success("Profile Updated ✔️");
-
 		// Submit form data
-		console.log("Form Data Submitted:", formData);
-		// Handle form submission logic here
+		// console.log("Form Data Submitted:", formData);
+		const profile = {
+			dob: formData.dob,
+			cityOfResidence: formData.city,
+			gender: formData.gender,
+			name: formData.name,
+			email: formData.email,
+			_id: user.userId,
+		};
+		console.log(profile);
+		updateProfile(profile);
 	};
 
 	if (!isAuthenticated) {
@@ -153,6 +181,8 @@ function Profile() {
 								type="email"
 								id="email"
 								name="email"
+								disabled
+								title="email can't be edited"
 								value={formData.email}
 								onChange={handleChange}
 								className="bg-transparent w-full rounded-b-md autofill:bg-transparent placeholder:text-gray-400 text-black text-base font-semibold px-3 pb-1 focus:outline-none outline-none"
@@ -198,8 +228,11 @@ function Profile() {
 							/>
 						</div>
 					</div>
-					<button className="py-3 px-6 text-white rounded-full mt-4 text-xl sensation-bold bg-gradient-to-tr from-[#5FD7ED] to-[#2369A9]">
-						Save Changes
+					<button
+						disabled={loading}
+						className="py-3 px-6 text-white rounded-full mt-4 text-xl sensation-bold bg-gradient-to-tr from-[#5FD7ED] to-[#2369A9]"
+					>
+						{loading ? "Loading..." : "Save Changes"}
 					</button>
 				</form>
 			</section>

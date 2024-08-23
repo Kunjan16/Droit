@@ -35,7 +35,7 @@ const Navbar = () => {
 					About Us
 				</NavLink>
 				<NavLink to="/specialities" className="text-base sensation-bold font-bold">
-					Specialties
+					Specialities
 				</NavLink>
 				<NavLink to="/testinomials" className="text-base sensation-bold font-bold">
 					Testimonials

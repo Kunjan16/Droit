@@ -55,7 +55,7 @@ const Sidebar = () => {
 					<Separator className="my-2 w-full bg-[#1F2B5B] h-[1px] mx-auto" />
 					<SheetClose asChild>
 						<NavLink to="/specialities" className="text-xl sensation-bold font-bold">
-							Specialties
+							Specialities
 						</NavLink>
 					</SheetClose>
 					<ul className="flex my-1 mb-2 gap-1 items-start justify-center flex-col pl-3">

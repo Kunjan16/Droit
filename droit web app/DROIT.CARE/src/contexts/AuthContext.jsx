@@ -44,15 +44,17 @@ export const AuthProvider = ({ children }) => {
 			try {
 				const { data } = await checkUserDetails(storedUser.id);
 				const userData = data || storedUser;
+				console.log(data);
 				setUser({
 					id: userData._id || storedUser.id,
-					name: storedUser.name,
-					email: storedUser.email,
-					gender: userData.gender,
-					dob: userData.dob,
-					city: userData.cityOfResidence,
-					contact: userData.contact || 7777777777,
-					picture: storedUser.picture,
+					userId: data?.userId,
+					name: storedUser?.name,
+					email: storedUser?.email,
+					gender: userData?.gender,
+					dob: userData?.dob,
+					city: userData?.cityOfResidence,
+					contact: userData?.contact || 7777777777,
+					picture: storedUser?.picture,
 				});
 				setIsAuthenticated(true);
 			} catch (error) {

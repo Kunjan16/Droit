@@ -53,7 +53,7 @@ import {
 	newborn,
 	documentation,
 } from "@/assets/images";
-import { Homepage1, doc6, doc4, women2, women1 } from "@/assets/webp";
+import { Homepage1, doc6, doc4, women2, women1 } from "@/assets/images";
 
 export const homeData = {
 	heroSection: {

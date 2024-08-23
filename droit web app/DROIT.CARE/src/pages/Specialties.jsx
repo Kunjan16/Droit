@@ -18,7 +18,7 @@ const Specialties = () => {
 			<Scroller SpecialtiesData={SpecialtiesData} />
 			<ServiceCorousel data={SpecialtiesData.corouselData} />
 			<section className="mt-12 px-5">
-				<h2 className="text-[32px] sensation-bold font-bold text-center md:text-5xl">Our Specialties</h2>
+				<h2 className="text-[32px] sensation-bold font-bold text-center md:text-5xl">Our Specialities</h2>
 				<p className="text-sm font-normal text-center my-6 max-w-xl mx-auto md:text-base">
 					Discover Droit Care&apos;s specialized healthcare tailored to your needs. We offer effective, result-oriented care through online
 					consultations and skilled nursing at home or our empanelled clinics. Enjoy a safe, new approach to healthcare, eliminating
