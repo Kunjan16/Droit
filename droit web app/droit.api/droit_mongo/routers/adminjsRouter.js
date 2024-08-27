@@ -172,7 +172,7 @@ const adminJsRouter = AdminJSExpress.buildAuthenticatedRouter(adminJs, {
     }
     return null; // Failed authentication
   },
-  cookiePassword: 'some-strong-cookie-password', // Use a strong cookie password
+  cookiePassword: 'droitTest@123', // Use a strong cookie password
 });
 
 export { adminJsRouter };
