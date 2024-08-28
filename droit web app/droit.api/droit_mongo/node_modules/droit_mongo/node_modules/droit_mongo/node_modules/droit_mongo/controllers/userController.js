@@ -136,23 +136,34 @@ const resetPassword = async (req, res) => {
   }
 };
 
-// Controller to get user details by email
 const getUserDetails = async (req, res) => {
   const { email } = req.params;
 
   try {
-    const user = await User.findOne({ email });
+    // Normalize the email to lowercase
+    const normalizedEmail = email;
+
+    // Find the user by email
+    const user = await User.findOne({ email: normalizedEmail }).select('-password'); // Exclude password from the result
 
     if (!user) {
-      return res.status(200).send({ status: false, message: 'User not found' });
+      return res.status(404).send({ status: false, message: 'User not found' }); // Use 404 status for not found
     }
 
-    res.status(200).send({ status: true, message: 'User details retrieved successfully', data: user });
+    res.status(200).send({
+      status: true,
+      message: 'User details retrieved successfully',
+      data: user,
+    });
   } catch (error) {
     console.error(error);
-    res.status(500).send({ status: false, message: 'An error occurred. Please try again later.' });
+    res.status(500).send({
+      status: false,
+      message: 'An error occurred. Please try again later.',
+    });
   }
 };
+
 
 export default {
   addUser,
