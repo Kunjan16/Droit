@@ -163,4 +163,4 @@ const adminJs = new AdminJS({
 
 const adminJsRouter = AdminJSExpress.buildRouter(adminJs);
 
-export { adminJsRouter };
+export default { adminJsRouter };

@@ -23,7 +23,7 @@ import blogRouter from './routers/webDataRouter/blogsRouter.js';
 import articleRouter from './routers/webDataRouter/articleRouter.js';
 import newsRouter from './routers/webDataRouter/newsRouter.js';
 import menuRouter from './routers/webDataRouter/menuRouter.js';
-
+import adminjsRouter from './routers/adminjsRouter.js';
 // Load environment variables
 dotenv.config();
 
@@ -49,7 +49,7 @@ mongoose.connect(dbURI, {
   .catch((err) => console.error('MongoDB connection error:', err));
 
 // Routes
-app.use('/admin', adminJsRouter); // AdminJS Router
+app.use('/admin', adminjsRouter); // AdminJS Router
 app.use('/api', healthFormRoutes);
 app.use('/api', otpRouter);
 app.use('/api', userRouter);
