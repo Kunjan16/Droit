@@ -49,7 +49,11 @@ mongoose.connect(dbURI, {
   .catch((err) => console.error('MongoDB connection error:', err));
 
 // Routes
-app.use('/admin', adminjsRouter); // AdminJS Router
+
+// AdminJS Router - No Authentication
+app.use('/admin', adminjsRouter); 
+
+// API Routes
 app.use('/api', healthFormRoutes);
 app.use('/api', otpRouter);
 app.use('/api', userRouter);

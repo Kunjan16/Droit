@@ -1,10 +1,10 @@
 import AdminJS from 'adminjs';
 import AdminJSExpress from '@adminjs/express';
-import { Database, Resource } from '@adminjs/mongoose'; // Import named exports
+import { Database, Resource } from '@adminjs/mongoose';
 import bcrypt from 'bcryptjs';
-import User from '../modles/userDataModel.js'; // Ensure the path is correct
-import HealthForm from '../modles/healthFormModel.js'; // Ensure this path is correct
-import UserDetails from '../modles/userDetails.js'; // Add UserDetails model
+import User from '../modles/userDataModel.js';
+import HealthForm from '../modles/healthFormModel.js';
+import UserDetails from '../modles/userDetails.js';
 import UserQuery from '../modles/userQueryModel.js';
 import ArticleModel from '../modles/webData/articlesDataModel.js';
 import BlogsModel from '../modles/webData/blogsDataModel.js';
@@ -21,10 +21,7 @@ import SpecializationModel from '../modles/webData/SpecializationPageData.js';
 import TestimonialModel from '../modles/webData/testamonialsDataModel.js';
 
 // Register the Mongoose adapter for AdminJS
-AdminJS.registerAdapter({
-  Database,
-  Resource,
-});
+AdminJS.registerAdapter({ Database, Resource });
 
 // Create AdminJS instance
 const adminJs = new AdminJS({
@@ -67,93 +64,63 @@ const adminJs = new AdminJS({
     },
     {
       resource: UserDetails, // Add UserDetails to AdminJS
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: UserQuery,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: ArticleModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: BlogsModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: CompanyModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: DoctorModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: FaqModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: FooterModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: HomeModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: MenuModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: NewsModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: NurseModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: ReviewsModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: SpecializationModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
     {
       resource: TestimonialModel,
-      options: {
-        properties: {},
-      },
+      options: {},
     },
   ],
   rootPath: '/admin',
