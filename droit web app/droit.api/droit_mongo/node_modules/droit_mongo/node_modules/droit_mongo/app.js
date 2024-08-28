@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 import cors from 'cors';
-import express from 'express';
+import e from 'express';
 import mongoose from 'mongoose';
 import healthFormRoutes from './routers/healthFormRouter.js';
 import otpRouter from './routers/otpRouter.js';
@@ -27,11 +27,11 @@ import adminjsRouter from './routers/adminjsRouter.js';
 // Load environment variables
 dotenv.config();
 
-const app = express();
+const app = e();
 
 // Middleware
 app.use(cors());
-app.use(express.json());
+app.use(e.json());
 
 // Database Connection
 const dbURI = process.env.DB_URI;

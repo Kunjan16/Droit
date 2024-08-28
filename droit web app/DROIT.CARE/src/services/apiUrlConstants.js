@@ -16,14 +16,6 @@ const logOut = `${serverUrl}logout`;
 const getSearchData = `${serverUrl}fetch-search-data`; //search data api
 const updateUserDetails = `${serverUrl}updaste-user-details/`; //send user id in params
 
-/**
-				 * sample data 
-				 * {
-						"dob": "1990-01-01",
-						"cityOfResidence": "New York",
-						"gender": "Male"
-					}*/
-
 export {
 	getUserData,
 	addHealthFormDetailApi,
