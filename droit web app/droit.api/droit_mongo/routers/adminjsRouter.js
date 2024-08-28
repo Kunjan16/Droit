@@ -159,20 +159,26 @@ const adminJs = new AdminJS({
   rootPath: '/admin',
 });
 
-const ADMIN = {
-  email: 'droitlogin@gmail.com', // Your admin email
-  password: 'droit@123', // Your admin password
-};
+// Build the router
 
-// Build the authenticated router
-const adminJsRouter = AdminJSExpress.buildAuthenticatedRouter(adminJs, {
-  authenticate: async (email, password) => {
-    if (email === ADMIN.email && password === ADMIN.password) {
-      return true; // Successful authentication
-    }
-    return null; // Failed authentication
-  },
-  cookiePassword: 'droitTest@123', // Use a strong cookie password
-});
+const adminJsRouter = AdminJSExpress.buildRouter(adminJs);
+
+
+
+// const ADMIN = {
+//   email: 'droitlogin@gmail.com', // Your admin email
+//   password: 'droit@123', // Your admin password
+// };
+
+// // Build the authenticated router
+// const adminJsRouter = AdminJSExpress.buildAuthenticatedRouter(adminJs, {
+//   authenticate: async (email, password) => {
+//     if (email === ADMIN.email && password === ADMIN.password) {
+//       return true; // Successful authentication
+//     }
+//     return null; // Failed authentication
+//   },
+//   cookiePassword: 'droitTest@123', // Use a strong cookie password
+// });
 
 export { adminJsRouter };
