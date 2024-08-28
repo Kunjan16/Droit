@@ -2,7 +2,6 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import express from 'express';
 import mongoose from 'mongoose';
-import { adminJsRouter } from './routers/adminjsRouter.js'; // Import the AdminJS router
 import healthFormRoutes from './routers/healthFormRouter.js';
 import otpRouter from './routers/otpRouter.js';
 import userRouter from './routers/userRouter.js';
@@ -24,6 +23,7 @@ import articleRouter from './routers/webDataRouter/articleRouter.js';
 import newsRouter from './routers/webDataRouter/newsRouter.js';
 import menuRouter from './routers/webDataRouter/menuRouter.js';
 import adminjsRouter from './routers/adminjsRouter.js';
+
 // Load environment variables
 dotenv.config();
 

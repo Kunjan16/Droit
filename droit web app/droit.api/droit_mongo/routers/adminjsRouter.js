@@ -159,8 +159,7 @@ const adminJs = new AdminJS({
   rootPath: '/admin',
 });
 
-// Build the router
-
+// Build the router without authentication
 const adminJsRouter = AdminJSExpress.buildRouter(adminJs);
 
-export default { adminJsRouter };
+export default adminJsRouter;
