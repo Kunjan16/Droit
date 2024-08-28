@@ -5,6 +5,20 @@ import bcrypt from 'bcryptjs';
 import User from '../modles/userDataModel.js'; // Ensure the path is correct
 import HealthForm from '../modles/healthFormModel.js'; // Ensure this path is correct
 import UserDetails from '../modles/userDetails.js'; // Add UserDetails model
+import UserQuery from '../modles/userQueryModel.js';
+import ArticleModel from '../modles/webData/articlesDataModel.js';
+import BlogsModel from '../modles/webData/blogsDataModel.js';
+import CompanyModel from '../modles/webData/companyDetailModel.js';
+import DoctorModel from '../modles/webData/doctorModel.js';
+import FaqModel from '../modles/webData/faqDataModel.js';
+import FooterModel from '../modles/webData/FooterData.js';
+import HomeModel from '../modles/webData/HomePageDataModel.js';
+import MenuModel from '../modles/webData/menuDataModel.js';
+import NewsModel from '../modles/webData/newsDataModel.js';
+import NurseModel from '../modles/webData/nurseDataModel.js';
+import ReviewsModel from '../modles/webData/reviewDataModel.js';
+import SpecializationModel from '../modles/webData/SpecializationPageData.js';
+import TestimonialModel from '../modles/webData/testamonialsDataModel.js';
 
 // Register the Mongoose adapter for AdminJS
 AdminJS.registerAdapter({
@@ -54,15 +68,99 @@ const adminJs = new AdminJS({
     {
       resource: UserDetails, // Add UserDetails to AdminJS
       options: {
-        properties: {
-        },
+        properties: {},
+      },
+    },
+    {
+      resource: UserQuery,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: ArticleModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: BlogsModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: CompanyModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: DoctorModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: FaqModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: FooterModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: HomeModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: MenuModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: NewsModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: NurseModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: ReviewsModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: SpecializationModel,
+      options: {
+        properties: {},
+      },
+    },
+    {
+      resource: TestimonialModel,
+      options: {
+        properties: {},
       },
     },
   ],
   rootPath: '/admin',
 });
 
-// Build and export the AdminJS router
+// Build the router
+
 const adminJsRouter = AdminJSExpress.buildRouter(adminJs);
 
 export { adminJsRouter };
