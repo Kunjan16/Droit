@@ -41,10 +41,7 @@ if (!dbURI) {
   process.exit(1); // Exit the process if the DB_URI is not set
 }
 
-mongoose.connect(dbURI, { 
-  useNewUrlParser: true, 
-  useUnifiedTopology: true 
-})
+mongoose.connect(dbURI)
   .then(() => console.log('Connected to MongoDB Atlas'))
   .catch((err) => console.error('MongoDB connection error:', err));
 
