@@ -22,7 +22,7 @@ import blogRouter from './routers/webDataRouter/blogsRouter.js';
 import articleRouter from './routers/webDataRouter/articleRouter.js';
 import newsRouter from './routers/webDataRouter/newsRouter.js';
 import menuRouter from './routers/webDataRouter/menuRouter.js';
-import adminjsRouter from './routers/adminjsRouter.js';
+// import adminjsRouter from './routers/adminjsRouter.js';
 
 // Load environment variables
 dotenv.config();
@@ -51,7 +51,7 @@ mongoose.connect(dbURI, {
 // Routes
 
 // AdminJS Router - No Authentication
-app.use('/admin', adminjsRouter); 
+// app.use('/admin', adminjsRouter); 
 
 // API Routes
 app.use('/api', healthFormRoutes);
