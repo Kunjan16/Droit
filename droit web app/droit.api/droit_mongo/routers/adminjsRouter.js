@@ -124,9 +124,28 @@ const adminJs = new AdminJS({
     },
   ],
   rootPath: '/admin',
+  branding: {
+    companyName: 'Droit',
+    softwareBrothers: false, // Optionally hide AdminJS logo
+  },
 });
 
+const ADMIN = {
+  email: 'droitlogin@gmail.com',
+  password: 'droit@123', // replace with your secure password
+};
+
 // Build the router without authentication
-const adminJsRouter = AdminJSExpress.buildRouter(adminJs);
+const adminJsRouter = AdminJSExpress.buildAuthenticatedRouter(adminJs,{
+  authenticate: async (email, password) => {
+    console.log(password);
+    
+    if (email === ADMIN.email && password == ADMIN.password) {
+      return ADMIN;
+    }
+    return null;
+  },
+  cookiePassword: 'droit@123',
+});
 
 export default adminJsRouter;
