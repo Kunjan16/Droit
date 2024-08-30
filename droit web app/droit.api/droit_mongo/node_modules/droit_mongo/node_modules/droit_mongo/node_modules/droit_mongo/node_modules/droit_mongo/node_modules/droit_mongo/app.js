@@ -48,7 +48,7 @@ mongoose.connect(dbURI)
 // Routes
 
 // AdminJS Router - No Authentication
-app.use('/admin', adminJsRouter); 
+app.use('/adminjs', adminJsRouter); 
 
 // API Routes
 app.use('/api', healthFormRoutes);
