@@ -22,7 +22,7 @@ import blogRouter from './routers/webDataRouter/blogsRouter.js';
 import articleRouter from './routers/webDataRouter/articleRouter.js';
 import newsRouter from './routers/webDataRouter/newsRouter.js';
 import menuRouter from './routers/webDataRouter/menuRouter.js';
-import adminJsRouter from './routers/adminjsRouter.js';
+import {adminJsRouter} from './routers/adminjsRouter.js';
 
 // Load environment variables
 dotenv.config();
@@ -45,6 +45,8 @@ mongoose.connect(dbURI)
   .then(() => console.log('Connected to MongoDB Atlas'))
   .catch((err) => console.error('MongoDB connection error:', err));
 
+
+  
 // Routes
 
 // AdminJS Router - No Authentication
