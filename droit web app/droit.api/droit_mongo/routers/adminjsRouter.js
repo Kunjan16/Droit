@@ -135,17 +135,29 @@ const ADMIN = {
   password: 'droit@123', // replace with your secure password
 };
 
+
+
 // Build the router without authentication
-const adminJsRouter = AdminJSExpress.buildAuthenticatedRouter(adminJs,{
+const adminJsRouter = AdminJSExpress.buildAuthenticatedRouter(adminJs, {
   authenticate: async (email, password) => {
     console.log(password);
-    
+
     if (email === ADMIN.email && password == ADMIN.password) {
       return ADMIN;
     }
     return null;
   },
   cookiePassword: 'droit@123',
-});
+  cookieName: 'droitAdmin',
+  cookieSecure: false,
+  cookieDomain: 'droit.care',
+
+},
+  null,
+  {
+    resave: false,
+    saveUninitialized: false
+  }
+);
 
 export default adminJsRouter;
