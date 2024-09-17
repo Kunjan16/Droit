@@ -1,8 +1,7 @@
 import dotenv from 'dotenv';
 import cors from 'cors';
-import express from 'express';
+import e from 'express';
 import mongoose from 'mongoose';
-import { adminJsRouter } from './routers/adminjsRouter.js'; // Import the AdminJS router
 import healthFormRoutes from './routers/healthFormRouter.js';
 import otpRouter from './routers/otpRouter.js';
 import userRouter from './routers/userRouter.js';
@@ -23,15 +22,18 @@ import blogRouter from './routers/webDataRouter/blogsRouter.js';
 import articleRouter from './routers/webDataRouter/articleRouter.js';
 import newsRouter from './routers/webDataRouter/newsRouter.js';
 import menuRouter from './routers/webDataRouter/menuRouter.js';
+import {adminJs, adminJsRouter} from './routers/adminjsRouter.js';
 
 // Load environment variables
 dotenv.config();
 
-const app = express();
+
+
+const app = e();
 
 // Middleware
 app.use(cors());
-app.use(express.json());
+app.use(e.json());
 
 // Database Connection
 const dbURI = process.env.DB_URI;
@@ -41,15 +43,18 @@ if (!dbURI) {
   process.exit(1); // Exit the process if the DB_URI is not set
 }
 
-mongoose.connect(dbURI, { 
-  useNewUrlParser: true, 
-  useUnifiedTopology: true 
-})
+mongoose.connect(dbURI)
   .then(() => console.log('Connected to MongoDB Atlas'))
   .catch((err) => console.error('MongoDB connection error:', err));
 
+
+  
 // Routes
-app.use('/admin', adminJsRouter); // AdminJS Router
+
+// AdminJS Router - No Authentication
+app.use(adminJs.options.rootPath,adminJsRouter); 
+
+// API Routes
 app.use('/api', healthFormRoutes);
 app.use('/api', otpRouter);
 app.use('/api', userRouter);

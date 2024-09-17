@@ -1,5 +1,5 @@
-const serverUrl = "http://localhost:3000/api/";
-// const serverUrl = "https://droit.care/api/";
+// const serverUrl = "http://localhost:3000/api/";
+const serverUrl = "https://droit.care/api/";
 
 const addHealthFormDetailApi = `${serverUrl}submitHealthForm`;
 const createUser = `${serverUrl}create-user`;
@@ -15,14 +15,6 @@ const getOTP = `${serverUrl}verification-otp`;
 const logOut = `${serverUrl}logout`;
 const getSearchData = `${serverUrl}fetch-search-data`; //search data api
 const updateUserDetails = `${serverUrl}updaste-user-details/`; //send user id in params
-
-/**
-				 * sample data 
-				 * {
-						"dob": "1990-01-01",
-						"cityOfResidence": "New York",
-						"gender": "Male"
-					}*/
 
 export {
 	getUserData,
