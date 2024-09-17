@@ -1,5 +1,5 @@
 import { email, instagram, location, logo, phone } from "@/assets/images";
-import { FaLinkedin, FaWhatsapp } from "react-icons/fa6";
+import { FaLinkedin, FaWhatsapp, FaYoutube } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -32,6 +32,14 @@ const Footer = () => {
 							}}
 						>
 							<FaLinkedin className="text-lg md:text-2xl" />
+						</button>
+						<button
+							className="w-[34px] md:w-[50px] md:h-[50px] h-[34px] rounded-full bg-[#0fb1e320] flex items-center justify-center"
+							onClick={() => {
+								window.open("https://youtube.com/@droitcare?si=FkfRMuZVSj-PLeF2", "_blank");
+							}}
+						>
+							<FaYoutube className="text-lg md:text-2xl" />
 						</button>
 						{/* <img src={linkedin} alt="" className="" /> */}
 						{/* <img src={facebook} alt="" className="" /> */}
