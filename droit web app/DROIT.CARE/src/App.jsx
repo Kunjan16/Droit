@@ -126,12 +126,6 @@ function App() {
 						<Route path="/google-check" element={<GoogelLoginCheck />} />
 						<Route path="/google-check-signup" element={<GoogelLoginCheckSignUp />} />
 						{/* vibhu routes ends  */}
-						<Route path="/admin" element={<AdminLayout />}>
-							<Route path="home/data/update" element={<AddBlog />} />
-							<Route path="blog/new" element={<AddBlog />} />
-							<Route path="doctor/new" element={<AddDoctors />} />
-						</Route>
-
 						<Route path="/error/404" element={<Error />} />
 						<Route path="*" element={<Navigate to="/error/404" />} />
 					</Routes>
