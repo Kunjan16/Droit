@@ -23,10 +23,6 @@ const Testinomials = lazy(() => import("@/pages/Testinomials"));
 const Profile = lazy(() => import("@/pages/Profile"));
 const Error = lazy(() => import("@/pages/Error"));
 
-const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
-const AddBlog = lazy(() => import("./pages/admin/AddBlog"));
-const AddDoctors = lazy(() => import("./pages/admin/AddDoctors"));
-
 const Carousel = lazy(() => import("./components/quickcheckin/Carousel"));
 const FinalScreen = lazy(() => import("./components/quickcheckin/FinalScreen"));
 
@@ -126,12 +122,6 @@ function App() {
 						<Route path="/google-check" element={<GoogelLoginCheck />} />
 						<Route path="/google-check-signup" element={<GoogelLoginCheckSignUp />} />
 						{/* vibhu routes ends  */}
-						<Route path="/admin" element={<AdminLayout />}>
-							<Route path="home/data/update" element={<AddBlog />} />
-							<Route path="blog/new" element={<AddBlog />} />
-							<Route path="doctor/new" element={<AddDoctors />} />
-						</Route>
-
 						<Route path="/error/404" element={<Error />} />
 						<Route path="*" element={<Navigate to="/error/404" />} />
 					</Routes>
